@@ -8,7 +8,7 @@
 :root{--bg:#faf6ee;--card:#fff;--ink:#2a2118;--mut:#7a6c5a;--line:#e6dccb;--acc:#9b4a1b}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]){--bg:#171310;--card:#221c17;--ink:#f1e7d8;--mut:#a89883;--line:#3a3027;--acc:#e8935a;color-scheme:dark}}
 html[data-theme=dark]{--bg:#171310;--card:#221c17;--ink:#f1e7d8;--mut:#a89883;--line:#3a3027;--acc:#e8935a;color-scheme:dark}html[data-theme=light]{color-scheme:light}
-.bar #tb{flex:0 0 48px;font-size:18px;line-height:1}a{color:var(--acc)}
+.bar #tb{flex:0 0 auto;padding:9px 14px;white-space:nowrap}a{color:var(--acc)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans Tamil",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 main{max-width:680px;margin:0 auto;padding:14px 14px 70px}
@@ -19,10 +19,10 @@ h1{font-size:22px;margin:14px 0 2px}h2{font-size:18px;margin:26px 0 4px;color:va
 .sub{color:var(--mut);font-size:13px}.ref{color:var(--mut);font-size:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:5px 7px;text-align:left}
-[data-l]{display:none}body.en [data-l=en],body.ta [data-l=ta]{display:block}body.en span[data-l=en],body.ta span[data-l=ta]{display:inline}
+[data-l]{display:none}body.en [data-l=en],body.ta [data-l=ta]{display:block}body.en span[data-l=en],body.ta span[data-l=ta]{display:inline}body.en th[data-l=en],body.en td[data-l=en],body.ta th[data-l=ta],body.ta td[data-l=ta]{display:table-cell}table{display:block;overflow-x:auto}
 ul{padding-left:20px}li{margin:3px 0}
 </style><script>try{var v=localStorage.getItem('pakshi.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)}catch(e){}</script></head><body class="en"><main>
-<div class="bar"><button id="be" class="on">English</button><button id="bt">எளிய தமிழ்</button><button id="tb" type="button" aria-label="Light / dark">☀</button></div>
+<div class="bar"><button id="be" class="on">English</button><button id="bt">எளிய தமிழ்</button><button id="tb" type="button" aria-label="Light / dark">☾ Dark</button></div>
 <p style="margin:10px 0 0"><a href="./">← <span data-l="en">Open the Pancha Pakshi calculator</span><span data-l="ta">பஞ்சபட்சி கணிப்பானைத் திறக்கவும்</span></a></p>
 <h1 data-l="en">Pancha Pakshi: the core rules in plain words</h1><h1 data-l="ta">பஞ்சபட்சி: முக்கிய விதிகள் எளிய தமிழில்</h1>
 <p class="sub" data-l="en">Based on Bogar's Pancha Pakshi Sastiram (1934 edition, Roja Muthiah Research Library scan). This is a plain-language explanation of the rules, not a word-for-word translation. Page numbers refer to the printed book. Where the book has misprints, that is noted.</p>
@@ -228,7 +228,7 @@ function set(l){b.className=l;be.classList.toggle('on',l==='en');bt.classList.to
 be.onclick=()=>set('en');bt.onclick=()=>set('ta');
 const tb=document.getElementById('tb'),H=document.documentElement;
 const eff=()=>{const a=H.getAttribute('data-theme');return a||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
-function paint(){tb.textContent=eff()==='dark'?'☀':'☾';tb.setAttribute('aria-label',eff()==='dark'?'Switch to light mode':'Switch to dark mode')}
+function paint(){tb.textContent=eff()==='dark'?'☀ Light':'☾ Dark';tb.setAttribute('aria-label',eff()==='dark'?'Switch to light mode':'Switch to dark mode')}
 tb.onclick=()=>{const n=eff()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('pakshi.theme',n)}catch(e){}paint()};paint();
 try{const L=localStorage.getItem('pakshi.booklang');if(L==='ta')set('ta')}catch(e){}
 be.addEventListener('click',()=>{try{localStorage.setItem('pakshi.booklang','en')}catch(e){}});bt.addEventListener('click',()=>{try{localStorage.setItem('pakshi.booklang','ta')}catch(e){}});
