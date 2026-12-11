@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8f3d12">
+<script>try{var __t=localStorage.getItem("pakshi.theme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t}catch(e){}</script>
 <meta name="description" content="Pancha Pakshi (பஞ்சபட்சி) in Tamil, Telugu, Kannada, Malayalam, Hindi and English. Find your birth bird and the best times of the day, based on Bogar's Pancha Pakshi Sastiram.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pancha Pakshi">
@@ -9,8 +10,9 @@
 <style>
 :root{--bg:#f5efe3;--surf:#fffdf8;--surf2:#f9f3e7;--ink:#241b12;--mut:#6b5d4b;--line:#e3d7c2;--acc:#8f3d12;--acc2:#c2631f;--onq:#fff;
 --best:#167a43;--good:#3f7d22;--ok:#e0a526;--avoid:#5b6b86;--warn:#b42318;--shadow:0 1px 2px rgba(60,40,10,.06),0 6px 20px rgba(60,40,10,.07)}
-@media(prefers-color-scheme:dark){:root{--bg:#120e0a;--surf:#1d1711;--surf2:#251d15;--ink:#f3e9da;--mut:#b3a38d;--line:#37291f;--acc:#f0a06a;--acc2:#e8935a;--onq:#0e130d;
---best:#4cc783;--good:#9ccf74;--ok:#e8b64a;--avoid:#a9b8d4;--warn:#f0746a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]){--bg:#120e0a;--surf:#1d1711;--surf2:#251d15;--ink:#f3e9da;--mut:#b3a38d;--line:#37291f;--acc:#f0a06a;--acc2:#e8935a;--onq:#0e130d;
+--best:#4cc783;--good:#9ccf74;--ok:#e8b64a;--avoid:#a9b8d4;--warn:#f0746a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}html[data-theme=dark]{--bg:#120e0a;--surf:#1d1711;--surf2:#251d15;--ink:#f3e9da;--mut:#b3a38d;--line:#37291f;--acc:#f0a06a;--acc2:#e8935a;--onq:#0e130d;
+--best:#4cc783;--good:#9ccf74;--ok:#e8b64a;--avoid:#a9b8d4;--warn:#f0746a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,summary{font:inherit;color:inherit}
@@ -23,7 +25,7 @@ button,input,select,summary{font:inherit;color:inherit}
 main{max-width:720px;margin:0 auto;padding:14px 16px calc(48px + env(safe-area-inset-bottom))}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px;font-weight:600;font-size:14px}
 .btn:hover{border-color:var(--acc2)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sm{min-height:36px;padding:6px 10px;font-size:13px}
-@media(prefers-color-scheme:dark){.btn.pri{color:#1a0e05}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .btn.pri{color:#1a0e05}}html[data-theme=dark] .btn.pri{color:#1a0e05}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
 .card h2{margin:0 0 4px;font-size:18px}.card .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 8px}.sec h3{margin:0;font-size:15px;letter-spacing:.2px}.sec span{font-size:12px;color:var(--mut)}
@@ -33,15 +35,15 @@ input,select{width:100%;padding:11px 12px;min-height:46px;border:1px solid var(-
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:4px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 8px;min-height:44px;font-weight:600;cursor:pointer;font-size:14px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:var(--shadow)}
-@media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#1a0e05}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .seg button[aria-pressed=true]{color:#1a0e05}}html[data-theme=dark] .seg button[aria-pressed=true]{color:#1a0e05}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surf2);cursor:pointer;font-size:14px;min-height:40px}
-.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}@media(prefers-color-scheme:dark){.chip.on{color:#1a0e05}}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}@media(prefers-color-scheme:dark){html:not([data-theme=light]) .chip.on{color:#1a0e05}}html[data-theme=dark] .chip.on{color:#1a0e05}
 .hint{font-size:13px;color:var(--mut);margin-top:8px}.hint.warn{color:var(--warn);font-weight:600}
 details.adv{margin-top:12px}.lsel{width:auto;min-height:36px;padding:4px 8px;font-size:13px;border-radius:12px;font-weight:600}details.adv>summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:600;padding:6px 0}
 details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-child{border:0}details.faq summary{font-weight:700;cursor:pointer;font-size:15px}details.faq p{margin:8px 0 2px;line-height:1.55;font-size:14.5px;opacity:.8}
 </style></head><body>
 <header class="top"><div class="in"><div class="logo" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></div><div class="brand"><b>பஞ்சபட்சி</b><span data-i="hdrSub">Five-bird timing from Bogar's Sastiram</span></div>
-<select id="langSel" aria-label="Language / மொழி" class="lsel"><option value="en">English</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option></select></div></header>
+<select id="langSel" aria-label="Language / மொழி" class="lsel"><option value="en">English</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option></select><button class="iconbtn" id="themeBtn" type="button" aria-label="Light / dark"></button></div></header>
 <main data-tab="today">
 <section class="card p p-me" id="setup">
 <h2 data-i="setupTitle">Find your bird</h2><p class="sub" data-i="setupSub">Your details stay on this device. You can change them any time.</p>
@@ -64,6 +66,7 @@ details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-chil
 <details class="adv"><summary data-i="adv">Advanced settings</summary>
 <div class="row"><div><label for="pk" data-i="pkL">Fortnight</label><select id="pk"><option value="auto">Auto (from the moon)</option><option value="wx">Waxing · பூர்வபட்சம்</option><option value="wn">Waning · அமரபட்சம்</option></select></div>
 <div><label for="sm" data-i="smL">Day length</label><select id="sm"><option value="real">Real sunrise–sunset</option><option value="fixed">Book's fixed 6:00–18:00</option></select></div></div></details>
+<label id="thl" data-i="themeT">Appearance</label><div class="seg thm" role="group" aria-labelledby="thl"><button type="button" data-th="auto" aria-pressed="true" data-i="thAuto">Auto</button><button type="button" data-th="light" aria-pressed="false" data-i="thLight">Light</button><button type="button" data-th="dark" aria-pressed="false" data-i="thDark">Dark</button></div>
 <label id="tszl" data-i="textSize">Text size</label><div class="seg tsz" role="group" aria-labelledby="tszl"><button type="button" data-z="0" aria-pressed="true" style="font-size:14px">A</button><button type="button" data-z="1" aria-pressed="false" style="font-size:17px">A</button><button type="button" data-z="2" aria-pressed="false" style="font-size:21px">A</button></div>
 <div style="margin-top:20px;display:flex;gap:10px"><button class="btn pri" id="saveBtn" type="button" style="flex:1" data-i="showDay">Show the day</button><button class="btn" id="delBtn" type="button" hidden data-i="remove">Remove</button></div>
 </section>
@@ -76,7 +79,7 @@ details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-chil
 <style>
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 4px}.bar input{flex:1 1 100%;width:auto}.bar .btn{flex:1 1 0}
 .hero{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(140deg,#7a320e,#b85a1d 70%,#d98a3a);box-shadow:var(--shadow);margin:12px 0}
-@media(prefers-color-scheme:dark){.hero{background:linear-gradient(140deg,#3d1d0c,#6a3213 70%,#8a5320)}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .hero{background:linear-gradient(140deg,#3d1d0c,#6a3213 70%,#8a5320)}}html[data-theme=dark] .hero{background:linear-gradient(140deg,#3d1d0c,#6a3213 70%,#8a5320)}
 .hero .who{display:flex;gap:14px;align-items:center}.hero .ic{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:40px;flex:none}
 .hero small{display:block;font-size:12px;opacity:.85;letter-spacing:.4px;text-transform:uppercase}.hero h1{margin:0;font-size:26px;line-height:1.15}.hero h1 span{font-size:15px;font-weight:500;opacity:.9;margin-left:6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tag{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-size:12px}
@@ -174,7 +177,7 @@ main[data-tab=today] .p-today,main[data-tab=plan] .p-plan,main[data-tab=day] .p-
 .tile{border-radius:var(--r-lg);padding:14px;gap:8px;min-height:132px;transition:transform var(--t-fast) var(--ease)}
 .tile .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--surf));color:var(--c)}
 .tile.q-ok .ic{color:#8a5a00}
-@media(prefers-color-scheme:dark){.tile.q-ok .ic{color:var(--ok)}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .tile.q-ok .ic{color:var(--ok)}}html[data-theme=dark] .tile.q-ok .ic{color:var(--ok)}
 .tile b{font-size:15px}.tile small{font-size:var(--fs-xs)}
 .gentle{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-md)}.gentle .i{color:var(--good);margin-top:2px}
 .pill .i{vertical-align:-2px}
@@ -189,7 +192,7 @@ main[data-tab=today] .p-today,main[data-tab=plan] .p-plan,main[data-tab=day] .p-
 details.per{border-radius:var(--r-md)}
 details.per>summary::after{content:"";width:18px;height:18px;margin-left:4px;flex:none;background:currentColor;color:var(--mut);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
 .nowtag{display:inline-block;font-size:11px;font-weight:700;background:var(--acc);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
-@media(prefers-color-scheme:dark){.nowtag{color:#1a0e05}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .nowtag{color:#1a0e05}}html[data-theme=dark] .nowtag{color:#1a0e05}
 .tl h4 span:first-child{display:inline-flex;align-items:center;gap:6px}
 details.faq{border-bottom:1px solid var(--line)}details.faq summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
 details.faq summary::-webkit-details-marker{display:none}
@@ -211,6 +214,8 @@ textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius
 .empty-card p{color:var(--mut);margin:6px 0 16px}
 .tsz button{font-weight:700}
 @media(min-width:900px){body{background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--acc2) 14%,transparent),transparent),var(--bg)}main{max-width:720px}}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;flex:none}.iconbtn:active{background:var(--surf2)}
 </style>
 <script>
 const LANGS=['en','ta','te','kn','ml','hi'],LOC=['en-IN','ta-IN','te-IN','kn-IN','ml-IN','hi-IN'];
@@ -362,6 +367,11 @@ expBtn:["Download calendar file","நாள்காட்டிக் கோப
 expDone:["events saved.","நிகழ்வுகள் சேமிக்கப்பட்டன.","ఈవెంట్‌లు సేవ్ అయ్యాయి.","ಈವೆಂಟ್‌ಗಳು ಉಳಿಸಲಾಗಿದೆ.","ഇവന്റുകൾ സേവ് ചെയ്തു.","इवेंट सहेजे गए।"],
 expHow:["Open the file to add them. In Google Calendar on a computer: Settings, then Import & export.","சேர்க்க கோப்பைத் திறக்கவும். கணினியில் Google Calendar: Settings, பிறகு Import & export.","జోడించడానికి ఫైల్ తెరవండి. కంప్యూటర్‌లో Google Calendar: Settings, తర్వాత Import & export.","ಸೇರಿಸಲು ಫೈಲ್ ತೆರೆಯಿರಿ. ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Google Calendar: Settings, ನಂತರ Import & export.","ചേർക്കാൻ ഫയൽ തുറക്കുക. കമ്പ്യൂട്ടറിൽ Google Calendar: Settings, പിന്നെ Import & export.","जोड़ने के लिए फ़ाइल खोलें। कंप्यूटर पर Google Calendar: Settings, फिर Import & export।"],
 expNone:["No upcoming good times to add.","சேர்க்க நல்ல நேரங்கள் இல்லை.","జోడించడానికి మంచి సమయాలు లేవు.","ಸೇರಿಸಲು ಒಳ್ಳೆಯ ಸಮಯಗಳಿಲ್ಲ.","ചേർക്കാൻ നല്ല സമയങ്ങളില്ല.","जोड़ने के लिए कोई अच्छा समय नहीं।"],
+themeT:["Appearance","தோற்றம்","రూపం","ಸ್ವರೂಪ","രൂപം","दिखावट"],
+thAuto:["Auto","தானியங்கி","ఆటో","ಸ್ವಯಂ","സ്വയം","स्वतः"],
+thLight:["Light","பகல்","లైట్","ಲೈಟ್","ലൈറ്റ്","लाइट"],
+thDark:["Dark","இரவு","డార్క్","ಡಾರ್ಕ್","ഡാർക്ക്","डार्क"],
+themeBtn:["Switch light or dark mode","ஒளி / இருள் பயன்முறையை மாற்று","లైట్ / డార్క్ మోడ్ మార్చండి","ಲೈಟ್ / ಡಾರ್ಕ್ ಮೋಡ್ ಬದಲಿಸಿ","ലൈറ്റ് / ഡാർക്ക് മോഡ് മാറ്റുക","लाइट / डार्क मोड बदलें"],
 tabToday:["Today","இன்று","ఈ రోజు","ಇಂದು","ഇന്ന്","आज"],
 tabPlan:["Calendar","நாள்காட்டி","క్యాలెండర్","ಕ್ಯಾಲೆಂಡರ್","കലണ്ടർ","कैलेंडर"],
 tabDay:["Day","நாள்","రోజు","ದಿನ","ദിനം","दिन"],
@@ -928,8 +938,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live)run(
 const _run=run;run=function(){const keep=[...document.querySelectorAll('details.per[open]')].map(d=>d.id);const y=window.scrollY;if(live){const d=$('dt');if(d)d.value=toLocal(new Date())}_run();keep.forEach(id=>{const d=$(id);if(d)d.open=true});window.scrollTo(0,y)};
 $('notes').innerHTML=`<details><summary id="nsum"></summary><p id="nlang"></p><p>Your bird comes from your birth star (27 stars in 5 groups, with a different bird per group for people born in the waxing or waning fortnight) or, alternatively, from the first sound of your name. The calendar chart then uses today's fortnight. Day and night are each split into 5 periods (each 6 nazhigai ≈ 2h24m at 12h days). The chart gives your bird one of five states per period: <i>ruling</i> is strongest, then <i>eating</i>; <i>walking</i> is acceptable only in the waning fortnight; <i>sleeping</i> and <i>dying</i> are weak. Each period is subdivided into 5 sub-periods (சூட்சுமம்) starting from the main state. Friends and enemies (book p.159): your bird's two enemy birds and two friend birds are shown for each period; if an enemy is in a stronger state than yours (strength order: dying < sleeping < walking < eating < ruling), I lower the rating one step. (That step is my reading of the book's rule that work done while enemy birds are strong fails.) Ratings: Best = main and sub state both ruling/eating; Good = good main state; Average = walking in waxing; Avoid = sleeping or dying.</p><p>• Based on the 1934 edition's tables; some printed headers and durations contain misprints (the Sun/Tue chart headers are swapped; one waning-night chart, n48, disagrees with the book's own weekday rule). I used the book's duration table (p.158) and the rotation pattern.</p><p>• Fortnight is taken from the moon's phase at sunrise (computed, not an almanac); near a tithi boundary use the override. Sunrise/sunset are computed for the city; times are shown in this device's time zone (set to IST).</p><p>• The book prints the star-to-bird table (pp. 43 and 55) inside its question-answering (ஆரூடம்) sections; using it for the birth bird follows common practice, and the book's name-sound method is the other option. Birth star is computed from the moon's position (checked to ~0.05° against an ephemeris, Lahiri ayanamsa); near a star boundary, verify. I have not transcribed the book's results for each of the 25 sub-state combinations, so this tells you <i>when</i> your bird is strong, not detailed predictions.</p><p>• Treat this as a traditional timing aid, not medical, legal or financial advice.</p><p id="npriv"></p></details>`;
 function notesText(){$('nsum').textContent=U('notesSum');$('nlang').textContent=U('notesLang');$('npriv').textContent=U('privacy')}
-const _apply=applyStatic;applyStatic=function(){_apply();notesText();installUI()};
+const _apply=applyStatic;applyStatic=function(){_apply();notesText();installUI();applyTheme()};
 
+
+// ---- theme: auto / light / dark
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+const themePref=()=>{try{const v=localStorage.getItem('pakshi.theme');return v==='light'||v==='dark'?v:'auto'}catch(e){return 'auto'}};
+const effTheme=()=>{const p=themePref();return p==='auto'?(mqDark.matches?'dark':'light'):p};
+function applyTheme(){const p=themePref(),e=effTheme(),r=document.documentElement;
+ if(p==='auto')r.removeAttribute('data-theme');else r.dataset.theme=p;
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=e==='dark'?'#120e0a':'#8f3d12';
+ const b=$('themeBtn');if(b){b.innerHTML=ic(e==='dark'?'sun':'moon',20);b.setAttribute('aria-label',U('themeBtn'))}
+ document.querySelectorAll('.thm button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===p))}
+function setTheme(v){try{if(v==='auto')localStorage.removeItem('pakshi.theme');else localStorage.setItem('pakshi.theme',v)}catch(e){}applyTheme()}
+$('themeBtn').onclick=()=>setTheme(effTheme()==='dark'?'light':'dark');
+document.querySelector('.thm').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.th)};
+mqDark.addEventListener&&mqDark.addEventListener('change',applyTheme);
 // ---- install, share app, backup
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
