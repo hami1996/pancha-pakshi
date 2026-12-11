@@ -1347,7 +1347,7 @@ async function remToggle(){const m=$('remMsg');m.textContent='';
  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
  if(p!=='granted'){m.textContent=U('remDenied');return}
  try{localStorage.setItem('pakshi.rem','1')}catch(e){}remUI();remTick();remSync()}
-async function remShow(title,body,tag){try{const sh=JSON.parse(localStorage.getItem('pakshi.remshown')||'[]');if(tag&&!sh.includes(tag)){sh.push(tag);localStorage.setItem('pakshi.remshown',JSON.stringify(sh.slice(-60)))}}catch(e){}try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'});return}}catch(e){}try{new Notification(title,{body,tag,icon:'icons/icon-192.png'})}catch(e){}}
+async function remShow(title,body,tag){try{const sh=JSON.parse(localStorage.getItem('pakshi.remshown')||'[]');if(tag&&!sh.includes(tag)){sh.push(tag);localStorage.setItem('pakshi.remshown',JSON.stringify(sh.slice(-60)))}}catch(e){}try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/badge-96.png'});return}}catch(e){}try{new Notification(title,{body,tag,icon:'icons/icon-192.png'})}catch(e){}}
 const remRng=(a,b)=>{const f=ms=>T(ms).replace(/^0(?=\d)/,'');let x=f(a),y=f(b);const m=y.match(/\s*[^\d\s:.]+\.?$/),n=x.match(/\s*[^\d\s:.]+\.?$/);if(m&&n&&m[0]===n[0])x=x.slice(0,-n[0].length);return x+'–'+y};
 
 // ---- scheduled reminders for when the app is closed (IndexedDB + service worker)
@@ -1371,7 +1371,7 @@ async function remSync(){try{
  await idbSet('q',list.map(x=>({...x,done:shown.includes(x.tag)})));
  const reg=navigator.serviceWorker&&await navigator.serviceWorker.ready;if(!reg)return;
  try{if('periodicSync' in reg)await reg.periodicSync.register('pakshi-rem',{minInterval:6*3600*1000})}catch(e){}
- if(typeof TimestampTrigger!=='undefined'&&'showTrigger' in Notification.prototype){for(const x of list){if(x.at>now&&!shown.includes(x.tag))try{await reg.showNotification(x.title,{body:x.body,tag:x.tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',showTrigger:new TimestampTrigger(x.at)})}catch(e){}}}
+ if(typeof TimestampTrigger!=='undefined'&&'showTrigger' in Notification.prototype){for(const x of list){if(x.at>now&&!shown.includes(x.tag))try{await reg.showNotification(x.title,{body:x.body,tag:x.tag,icon:'icons/icon-192.png',badge:'icons/badge-96.png',showTrigger:new TimestampTrigger(x.at)})}catch(e){}}}
 }catch(e){}}
 const remDoneToday=()=>{try{return localStorage.getItem('pakshi.remday')===profiles[pi].label+'|'+new Date(nowF()).toDateString()}catch(e){return false}};
 function remDaily(){const nf=nowF(),d=new Date(nf);if(d.getHours()<6||remDoneToday())return;
