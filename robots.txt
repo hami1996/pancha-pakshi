@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hami1996.github.io/pancha-pakshi/sitemap.xml
