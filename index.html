@@ -1298,9 +1298,33 @@ async function remToggle(){const m=$('remMsg');m.textContent='';
  if(remOn()){try{localStorage.setItem('pakshi.rem','0')}catch(e){}remUI();return}
  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
  if(p!=='granted'){m.textContent=U('remDenied');return}
- try{localStorage.setItem('pakshi.rem','1')}catch(e){}remUI();remTick()}
-async function remShow(title,body,tag){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'});return}}catch(e){}try{new Notification(title,{body,tag,icon:'icons/icon-192.png'})}catch(e){}}
+ try{localStorage.setItem('pakshi.rem','1')}catch(e){}remUI();remTick();remSync()}
+async function remShow(title,body,tag){try{const sh=JSON.parse(localStorage.getItem('pakshi.remshown')||'[]');if(tag&&!sh.includes(tag)){sh.push(tag);localStorage.setItem('pakshi.remshown',JSON.stringify(sh.slice(-60)))}}catch(e){}try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'});return}}catch(e){}try{new Notification(title,{body,tag,icon:'icons/icon-192.png'})}catch(e){}}
 const remRng=(a,b)=>{const f=ms=>T(ms).replace(/^0(?=\d)/,'');let x=f(a),y=f(b);const m=y.match(/\s*[^\d\s:.]+\.?$/),n=x.match(/\s*[^\d\s:.]+\.?$/);if(m&&n&&m[0]===n[0])x=x.slice(0,-n[0].length);return x+'–'+y};
+
+// ---- scheduled reminders for when the app is closed (IndexedDB + service worker)
+function remRuns(r){const subs=r.plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start);const runs=[];
+ subs.forEach(s=>{const g=s.fq==='best'||s.fq==='good';if(!g)return;const L=runs[runs.length-1];if(L&&L.e>=s.start-1000){L.e=s.end;if(s.fq==='best')L.top=true;L.state=L.state||s.state}else runs.push({s:s.start,e:s.end,top:s.fq==='best',fq:s.fq,state:s.state})});return runs}
+function remBuildDay(off){const base=new Date(nowF());base.setHours(12,0,0,0);base.setDate(base.getDate()+off);const r=plan_(base.getTime());if(!r)return null;
+ const dayS=base.toDateString(),six=new Date(base);six.setHours(6,30,0,0);const lo=off===0?Math.max(nowF(),six.getTime()-1):six.getTime()-1;
+ const runs=remRuns(r).filter(x=>new Date(x.s).toDateString()===dayS&&new Date(x.s).getHours()>=5&&new Date(x.s).getHours()<22&&x.e>lo);
+ const pick=runs.slice().sort((a,b)=>(b.top-a.top)||a.s-b.s).slice(0,3).sort((a,b)=>a.s-b.s);if(!pick.length)return null;
+ const hy=U('remHype').split('|');
+ return {bird:r.bird,day:{at:toReal(six.getTime()),title:BIRDS[r.bird].icon+' '+nBird(r.bird)+' · '+U('remDayT'),body:pick.map(x=>(x.top?'🔥':'✨')+' '+remRng(x.s,x.e)).join('\n')+'\n'+hy[Math.floor(base.getTime()/864e5)%hy.length],tag:'day-'+dayS},
+  wins:runs.map(x=>({at:toReal(x.s)-600000,title:BIRDS[r.bird].icon+' '+QN(x.fq)+' · '+U('remMsg')+' 🔥',body:remRng(x.s,x.e)+' · '+stl(x.state),tag:'w-'+Math.round(x.s)}))}}
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open('pakshi-rem',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbSet(k,v){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('k','readwrite');tx.objectStore('k').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function remSync(){try{
+ if(!remOn()||!('Notification' in window)||Notification.permission!=='granted'||!window.indexedDB)return;
+ const items=[],each=remF()==='each';const days=each?3:10;
+ for(let o=0;o<days;o++){const b=remBuildDay(o);if(!b)continue;if(each)b.wins.forEach(w=>items.push(w));else if(!(o===0&&remDoneToday()))items.push(b.day)}
+ const now=Date.now(),list=items.filter(x=>x.at>now-72e5).sort((a,b)=>a.at-b.at);
+ let shown=[];try{shown=JSON.parse(localStorage.getItem('pakshi.remshown')||'[]')}catch(e){}
+ await idbSet('q',list.map(x=>({...x,done:shown.includes(x.tag)})));
+ const reg=navigator.serviceWorker&&await navigator.serviceWorker.ready;if(!reg)return;
+ try{if('periodicSync' in reg)await reg.periodicSync.register('pakshi-rem',{minInterval:6*3600*1000})}catch(e){}
+ if(typeof TimestampTrigger!=='undefined'&&'showTrigger' in Notification.prototype){for(const x of list){if(x.at>now&&!shown.includes(x.tag))try{await reg.showNotification(x.title,{body:x.body,tag:x.tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',showTrigger:new TimestampTrigger(x.at)})}catch(e){}}}
+}catch(e){}}
 const remDoneToday=()=>{try{return localStorage.getItem('pakshi.remday')===profiles[pi].label+'|'+new Date(nowF()).toDateString()}catch(e){return false}};
 function remDaily(){const nf=nowF(),d=new Date(nf);if(d.getHours()<6||remDoneToday())return;
  const r=plan_(nf);if(!r)return;const day0=d.toDateString();
@@ -1321,7 +1345,7 @@ function remTick(){if(!remOn()||!('Notification' in window)||Notification.permis
    const dt=toReal(s.start)-now;if(dt>0&&dt<=600000){const key=profiles[pi].label+'|'+Math.round(s.start);if(done[key])return;done[key]=now;
     remShow(BIRDS[r.bird].icon+' '+QN(s.fq)+' · '+U('remMsg')+' 🔥',remRng(s.start,s.end)+' · '+stl(s.state),key)}})}
  try{localStorage.setItem('pakshi.remdone',JSON.stringify(done))}catch(e){}}
-$('remFreq').onclick=e=>{const c=e.target.closest('[data-rf]');if(!c)return;try{localStorage.setItem('pakshi.remf',c.dataset.rf)}catch(e2){}remUI();remTick()};$('remBtn').onclick=remToggle;$('remTest').onclick=()=>remShow('🦉 Pancha Pakshi ✨',U('remTestMsg'),'test');setInterval(remTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remTick()});
+$('remFreq').onclick=e=>{const c=e.target.closest('[data-rf]');if(!c)return;try{localStorage.setItem('pakshi.remf',c.dataset.rf)}catch(e2){}remUI();remTick();remSync()};$('remBtn').onclick=remToggle;$('remTest').onclick=()=>remShow('🦉 Pancha Pakshi ✨',U('remTestMsg'),'test');setInterval(remTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){remTick();remSync()}});setTimeout(remSync,2500);
 // ---- install, share app, backup
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
