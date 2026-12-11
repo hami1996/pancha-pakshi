@@ -83,6 +83,7 @@ details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-chil
 <label id="thl" data-i="themeT">Appearance</label><div class="seg thm" role="group" aria-labelledby="thl"><button type="button" data-th="auto" aria-pressed="true" data-i="thAuto">Auto</button><button type="button" data-th="light" aria-pressed="false" data-i="thLight">Light</button><button type="button" data-th="dark" aria-pressed="false" data-i="thDark">Dark</button></div>
 <label id="tszl" data-i="textSize">Text size</label><div class="seg tsz" role="group" aria-labelledby="tszl"><button type="button" data-z="0" aria-pressed="true" style="font-size:14px">A</button><button type="button" data-z="1" aria-pressed="false" style="font-size:17px">A</button><button type="button" data-z="2" aria-pressed="false" style="font-size:21px">A</button></div>
 <div style="margin-top:20px;display:flex;gap:10px"><button class="btn pri" id="saveBtn" type="button" style="flex:1" data-i="showDay">Show the day</button><button class="btn" id="delBtn" type="button" hidden data-i="remove">Remove</button></div>
+<p class="hint warn" id="setErr" role="alert" hidden></p>
 </section>
 <section class="card p p-me" id="install"><h2 data-i="instT">Install the app</h2><p class="sub" id="instP"></p><div class="acts"><button class="btn pri" id="instBtn" type="button" hidden data-i="instBtn">Install</button><button class="btn" id="shareApp" type="button" data-i="shareApp">Share this app</button></div></section>
 <section class="card p p-me" id="backup"><h2 data-i="bkT">Save and move your names</h2><p class="sub" data-i="bkP"></p><textarea id="bkTxt" rows="3" spellcheck="false" aria-label="Backup code"></textarea><div class="acts"><button class="btn" id="bkCopy" type="button" data-i="bkCopy">Make backup code</button><button class="btn" id="bkRestore" type="button" data-i="bkRestore">Restore from code</button></div><p class="hint" id="bkMsg" role="status"></p></section>
@@ -372,6 +373,7 @@ cancelB:["Cancel","ரத்து","రద్దు","ರದ್ದು","റദ�
 famAdd:["＋ Add a person","＋ ஒருவரைச் சேர்","＋ ఒకరిని జోడించండి","＋ ಒಬ್ಬರನ್ನು ಸೇರಿಸಿ","＋ ഒരാളെ ചേർക്കുക","＋ व्यक्ति जोड़ें"],
 famHint:["Save your family and friends once (name and birth details). Then see everyone's day here without typing again.","குடும்பம், நண்பர்களின் பெயர், பிறந்த விவரங்களை ஒருமுறை சேமியுங்கள். பிறகு மீண்டும் தட்டச்சு செய்யாமல் அனைவரின் நாளையும் இங்கே பாருங்கள்.","కుటుంబం, స్నేహితుల పేరు, పుట్టిన వివరాలను ఒకసారి సేవ్ చేయండి. మళ్లీ టైప్ చేయకుండా అందరి రోజును ఇక్కడ చూడండి.","ಕುಟುಂಬ, ಸ್ನೇಹಿತರ ಹೆಸರು, ಹುಟ್ಟಿದ ವಿವರಗಳನ್ನು ಒಮ್ಮೆ ಉಳಿಸಿ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡದೆ ಎಲ್ಲರ ದಿನವನ್ನು ಇಲ್ಲಿ ನೋಡಿ.","കുടുംബത്തിന്റെയും കൂട്ടുകാരുടെയും പേരും ജനനവിവരങ്ങളും ഒരിക്കൽ സേവ് ചെയ്യുക. വീണ്ടും ടൈപ്പ് ചെയ്യാതെ എല്ലാവരുടെയും ദിവസം ഇവിടെ കാണാം.","परिवार और दोस्तों का नाम और जन्म विवरण एक बार सहेजें। फिर बिना दोबारा टाइप किए सबका दिन यहाँ देखें।"],
 addMax:["You can save up to 30 people. Remove someone in the Me tab to add more.","30 பேர் வரை சேமிக்கலாம். மேலும் சேர்க்க 'நான்' தாவலில் ஒருவரை நீக்குங்கள்.","30 మంది వరకు సేవ్ చేయవచ్చు. మరింత జోడించడానికి 'నేను' ట్యాబ్‌లో ఒకరిని తొలగించండి.","30 ಜನರವರೆಗೆ ಉಳಿಸಬಹುದು. ಇನ್ನಷ್ಟು ಸೇರಿಸಲು 'ನಾನು' ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಒಬ್ಬರನ್ನು ತೆಗೆಯಿರಿ.","30 പേരെ വരെ സേവ് ചെയ്യാം. കൂടുതൽ ചേർക്കാൻ 'ഞാൻ' ടാബിൽ ഒരാളെ നീക്കുക.","30 लोगों तक सहेज सकते हैं। और जोड़ने के लिए 'मैं' टैब में किसी को हटाएँ।"],
+enterNow:["Enter my details","என் விவரங்களை உள்ளிடு","నా వివరాలు నమోదు చేయి","ನನ್ನ ವಿವರ ನಮೂದಿಸಿ","എന്റെ വിവരങ്ങൾ നൽകുക","मेरा विवरण दर्ज करें"],
 famSub:["tap a name to open","பெயரைத் தொடவும்","పేరు తాకండి","ಹೆಸರು ಒತ್ತಿ","പേരിൽ തൊടുക","नाम छुएँ"],
 disc:["Traditional guidance, not a guarantee.","பாரம்பரிய வழிகாட்டல், உறுதிமொழி அல்ல.","సంప్రదాయ మార్గదర్శకం, హామీ కాదు.","ಸಾಂಪ್ರದಾಯಿಕ ಮಾರ್ಗದರ್ಶನ, ಖಾತರಿಯಲ್ಲ.","പരമ്പരാഗത മാർഗ്ഗനിർദ്ദേശം, ഉറപ്പല്ല.","पारंपरिक मार्गदर्शन, गारंटी नहीं।"],
 calT:["Calendar","நாள்காட்டி","క్యాలెండర్","ಕ್ಯಾಲೆಂಡರ್","കലണ്ടർ","कैलेंडर"],
@@ -720,7 +722,12 @@ const toLocal=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T
 const T=ms=>new Date(ms).toLocaleTimeString(LOC[li()],{hour:'2-digit',minute:'2-digit',hour12:true});
 const mins=ms=>{const m=Math.max(0,Math.round(ms/60000));return m>=60?`${Math.floor(m/60)} ${U('uh')} ${m%60} ${U('um')}`:`${m} ${U('um')}`};
 const stl=s=>nState(s);
-$('saveBtn').onclick=()=>{save();run();go('today')};
+function setErr(msg,el){const e=$('setErr');e.hidden=!msg;e.textContent=msg||'';if(msg&&el){el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}}
+$('saveBtn').onclick=()=>{
+ if(mode==='star'&&!$('bd').value){setErr(U('welNeedBd'),$('bd'));return}
+ if(mode==='name'&&!$('nm').value.trim()){setErr(U('welNeedName'),$('nm'));return}
+ setErr('');save();run();go('today')};
+['bd','nm'].forEach(i=>$(i).addEventListener('input',()=>{setErr('');if(i==='bd'){save();run()}}));
 // ---- activities
 const ACT=[
  {k:'start',ic:'zap',m:{rule:3,eat:2,walk:1,sleep:0,die:0}},
@@ -924,7 +931,7 @@ function familyHTML(t){
 function run(){
  const dtEl=$('dt');const at=new Date(dtEl?dtEl.value:Date.now()).getTime();
  const t=isNaN(at)?Date.now():at;
- const r=plan_(t);if(!r){$('view').innerHTML=['today','plan','day'].map(k=>`<div class="p p-${k}"><div class="card empty-card"><div class="big">${ic('user',30)}</div><h2>${U('pleaseEnter')}</h2><p>${U('setupSub')}</p><button class="btn pri" type="button" data-go="me">${U('tabMe')}</button></div></div>`).join('');document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('me'));return}
+ const r=plan_(t);if(!r){$('view').innerHTML=['today','plan','day'].map(k=>`<div class="p p-${k}"><div class="card empty-card"><div class="big">${ic('user',30)}</div><h2>${U('pleaseEnter')}</h2><p>${U('setupSub')}</p><button class="btn pri" type="button" data-go="me">${U('enterNow')}</button></div></div>`).join('');document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('wName').value=profiles[pi].label&&profiles[pi].label!=='Me'?profiles[pi].label:'';$('wErr').textContent='';wSetMode('star');$('welcome').hidden=false;document.body.style.overflow='hidden'});return}
  $('starinfo').innerHTML=r.info;
  const {day,kind,bird,why,plan}=r;const B=BIRDS[bird];
  const cur=plan.find(p=>t>=p.start&&t<p.end)||plan[0];
