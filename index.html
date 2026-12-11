@@ -52,7 +52,7 @@ details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-chil
 <div class="seg" role="group" aria-labelledby="wml" id="wSeg"><button type="button" data-wm="star" aria-pressed="true" data-i="welHave">Birth date and time</button><button type="button" data-wm="name" aria-pressed="false" data-i="welNot">I don't know it</button></div>
 <div id="wStar"><label for="wBd" data-i="bdL">Date and time of birth</label><input type="datetime-local" id="wBd"></div>
 <p class="note" id="wNameNote" data-i="welNameNote" hidden></p>
-<label for="wCity" data-i="cityL">Nearest city</label><select id="wCity"></select>
+<div id="wCityBox"><label for="wCity" data-i="cityL">Nearest city</label><select id="wCity"></select></div>
 <p class="err" id="wErr" role="alert"></p>
 <button class="btn pri go" id="wGo" type="button" data-i="welGo">Find my bird</button></div>
 <button class="skip" id="wSkip" type="button" data-i="welSkip">Skip for now</button>
@@ -366,6 +366,12 @@ bkOk:["Backup code made and copied. Keep it somewhere safe.","காப்பு
 bkDone:["Restored. Your names are back.","மீட்டெடுக்கப்பட்டது. உங்கள் பெயர்கள் திரும்பி வந்தன.","పునరుద్ధరించబడింది. మీ పేర్లు తిరిగి వచ్చాయి.","ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಹೆಸರುಗಳು ಮರಳಿ ಬಂದಿವೆ.","പുനഃസ്ഥാപിച്ചു. നിങ്ങളുടെ പേരുകൾ തിരിച്ചെത്തി.","वापस आ गया। आपके नाम लौट आए हैं।"],
 bkBad:["That code does not look right. Please paste the whole code.","இந்தக் குறியீடு சரியில்லை. முழுக் குறியீட்டையும் ஒட்டவும்.","ఈ కోడ్ సరిగా లేదు. పూర్తి కోడ్ అతికించండి.","ಈ ಕೋಡ್ ಸರಿಯಿಲ್ಲ. ಪೂರ್ಣ ಕೋಡ್ ಅಂಟಿಸಿ.","ഈ കോഡ് ശരിയല്ല. മുഴുവൻ കോഡും പേസ്റ്റ് ചെയ്യുക.","यह कोड सही नहीं लग रहा। पूरा कोड चिपकाएँ।"],
 famT:["Everyone today","இன்று அனைவரும்","ఈ రోజు అందరూ","ಇಂದು ಎಲ್ಲರೂ","ഇന്ന് എല്ലാവരും","आज सब"],
+addT:["Add a person","ஒருவரைச் சேர்","ఒకరిని జోడించండి","ಒಬ್ಬರನ್ನು ಸೇರಿಸಿ","ഒരാളെ ചേർക്കുക","एक व्यक्ति जोड़ें"],
+addSave:["Save person","சேமிக்கவும்","సేవ్ చేయండి","ಉಳಿಸಿ","സേവ് ചെയ്യുക","सहेजें"],
+cancelB:["Cancel","ரத்து","రద్దు","ರದ್ದು","റദ്ദാക്കുക","रद्द करें"],
+famAdd:["＋ Add a person","＋ ஒருவரைச் சேர்","＋ ఒకరిని జోడించండి","＋ ಒಬ್ಬರನ್ನು ಸೇರಿಸಿ","＋ ഒരാളെ ചേർക്കുക","＋ व्यक्ति जोड़ें"],
+famHint:["Save your family and friends once (name and birth details). Then see everyone's day here without typing again.","குடும்பம், நண்பர்களின் பெயர், பிறந்த விவரங்களை ஒருமுறை சேமியுங்கள். பிறகு மீண்டும் தட்டச்சு செய்யாமல் அனைவரின் நாளையும் இங்கே பாருங்கள்.","కుటుంబం, స్నేహితుల పేరు, పుట్టిన వివరాలను ఒకసారి సేవ్ చేయండి. మళ్లీ టైప్ చేయకుండా అందరి రోజును ఇక్కడ చూడండి.","ಕುಟುಂಬ, ಸ್ನೇಹಿತರ ಹೆಸರು, ಹುಟ್ಟಿದ ವಿವರಗಳನ್ನು ಒಮ್ಮೆ ಉಳಿಸಿ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡದೆ ಎಲ್ಲರ ದಿನವನ್ನು ಇಲ್ಲಿ ನೋಡಿ.","കുടുംബത്തിന്റെയും കൂട്ടുകാരുടെയും പേരും ജനനവിവരങ്ങളും ഒരിക്കൽ സേവ് ചെയ്യുക. വീണ്ടും ടൈപ്പ് ചെയ്യാതെ എല്ലാവരുടെയും ദിവസം ഇവിടെ കാണാം.","परिवार और दोस्तों का नाम और जन्म विवरण एक बार सहेजें। फिर बिना दोबारा टाइप किए सबका दिन यहाँ देखें।"],
+addMax:["You can save up to 30 people. Remove someone in the Me tab to add more.","30 பேர் வரை சேமிக்கலாம். மேலும் சேர்க்க 'நான்' தாவலில் ஒருவரை நீக்குங்கள்.","30 మంది వరకు సేవ్ చేయవచ్చు. మరింత జోడించడానికి 'నేను' ట్యాబ్‌లో ఒకరిని తొలగించండి.","30 ಜನರವರೆಗೆ ಉಳಿಸಬಹುದು. ಇನ್ನಷ್ಟು ಸೇರಿಸಲು 'ನಾನು' ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಒಬ್ಬರನ್ನು ತೆಗೆಯಿರಿ.","30 പേരെ വരെ സേവ് ചെയ്യാം. കൂടുതൽ ചേർക്കാൻ 'ഞാൻ' ടാബിൽ ഒരാളെ നീക്കുക.","30 लोगों तक सहेज सकते हैं। और जोड़ने के लिए 'मैं' टैब में किसी को हटाएँ।"],
 famSub:["tap a name to open","பெயரைத் தொடவும்","పేరు తాకండి","ಹೆಸರು ಒತ್ತಿ","പേരിൽ തൊടുക","नाम छुएँ"],
 disc:["Traditional guidance, not a guarantee.","பாரம்பரிய வழிகாட்டல், உறுதிமொழி அல்ல.","సంప్రదాయ మార్గదర్శకం, హామీ కాదు.","ಸಾಂಪ್ರದಾಯಿಕ ಮಾರ್ಗದರ್ಶನ, ಖಾತರಿಯಲ್ಲ.","പരമ്പരാഗത മാർഗ്ഗനിർദ്ദേശം, ഉറപ്പല്ല.","पारंपरिक मार्गदर्शन, गारंटी नहीं।"],
 calT:["Calendar","நாள்காட்டி","క్యాలెండర్","ಕ್ಯಾಲೆಂಡರ್","കലണ്ടർ","कैलेंडर"],
@@ -704,7 +710,7 @@ document.querySelector('#setup .seg').onclick=e=>{const m=e.target.dataset.m;if(
 ['bd','ns','pk','sm'].forEach(i=>$(i).onchange=()=>{save();run()});
 $('city').onchange=()=>{if($('city').value==='__gps'){if(!navigator.geolocation){alert(U('gpsFail'));$('city').value='Chennai';return}navigator.geolocation.getCurrentPosition(p=>{GPS=[p.coords.latitude,p.coords.longitude];try{localStorage.setItem('pakshi.gps',JSON.stringify(GPS))}catch(e){}Object.keys(pcache).forEach(k=>delete pcache[k]);save();run()},()=>{alert(U('gpsFail'));$('city').value='Bangalore';save();run()},{timeout:8000})}else{save();run()}};
 $('lbl').oninput=()=>{save();fillWho()};
-$('who').onchange=()=>{save();const v=$('who').value;if(v==='new'){profiles.push({label:U('newName'),mode:'star',bd:'',ns:'auto',nm:'',vow:'அ'});pi=profiles.length-1}else pi=+v;applyProfile(profiles[pi]);fillWho();save();run()};
+$('who').onchange=()=>{save();const v=$('who').value;if(v==='new'){$('who').value=pi;openAdd();return}else pi=+v;applyProfile(profiles[pi]);fillWho();save();run()};
 $('delBtn').onclick=()=>{if(profiles.length<2)return;if(!confirm(U('confirmRm')))return;profiles.splice(pi,1);pi=0;applyProfile(profiles[0]);fillWho();save();run()};
 $('langSel').onchange=()=>{lang=$('langSel').value;applyStatic();save();run()};
 function setZoom(z){zoom=z;document.body.style.zoom=[1,1.15,1.3][z];document.querySelectorAll('.tsz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z))}
@@ -904,14 +910,16 @@ function plan_(at,pr){pr=pr||{mode,bd:$('bd').value,ns:$('ns').value,vow};
  return {day,kind,bird,why,info,plan};
 }
 
+const MAXP=30;
 function familyHTML(t){
- if(profiles.length<2)return '';
+ const addB=`<button type="button" class="btn" id="addP" style="width:100%;margin-top:6px">${U('famAdd')}</button>`;
+ if(profiles.length<2)return `<div class="sec"><h3>${U('famT')}</h3><span>${profiles.length} / ${MAXP}</span></div><div class="card fams" style="margin-top:0;padding:12px 14px"><p class="sub" style="margin:0 0 10px">${U('famHint')}</p>${addB}</div>`;
  const rows=profiles.map((p,i)=>{const r=(i===pi)?plan_(t):plan_(t,p);if(!r)return '';
   const subs=r.plan.flatMap(x=>x.subs).sort((a,b)=>a.start-b.start);
   const sub=subs.find(s=>t>=s.start&&t<s.end)||subs[0];
   const nxg=subs.find(s=>s.start>t&&(s.fq==='best'||s.fq==='good'));
   return `<button type="button" class="fam ${i===pi?'on':''}" data-pi="${i}" aria-pressed="${i===pi}"><span class="fi" aria-hidden="true">${BIRDS[r.bird].icon}</span><span class="ft"><b>${p.label.replace(/</g,'&lt;')}</b><small>${nBird(r.bird)} · ${nxg?U('nextGood')+' '+T(nxg.start):U('noneShort')}</small></span><span class="pill q-${sub.fq}">${SYM[sub.fq]} ${QN(sub.fq)}</span></button>`}).join('');
- return `<div class="sec"><h3>${U('famT')}</h3><span>${U('famSub')}</span></div><div class="card fams" style="margin-top:0;padding:6px 10px">${rows}</div>`;
+ return `<div class="sec"><h3>${U('famT')}</h3><span>${profiles.length} / ${MAXP}</span></div><div class="card fams" style="margin-top:0;padding:6px 10px">${rows}<div style="padding:6px 0 4px">${addB}</div></div>`;
 }
 function run(){
  const dtEl=$('dt');const at=new Date(dtEl?dtEl.value:Date.now()).getTime();
@@ -953,6 +961,7 @@ function run(){
  const segs={};h.split(/@@(\w+)@@/).forEach((v,i,a)=>{if(i%2===1)segs[v]=a[i+1]});
  const CLS={bar:'today day',today:'today',plan:'plan',day:'day',learn:'learn'};
  $('view').innerHTML=Object.keys(CLS).map(k=>`<div class="p ${CLS[k].split(' ').map(x=>'p-'+x).join(' ')}">${segs[k]||''}</div>`).join('');renderPlanner();
+ const ap=$('addP');if(ap)ap.onclick=openAdd;
  document.querySelectorAll('.fam').forEach(b=>b.onclick=()=>{save();pi=+b.dataset.pi;applyProfile(profiles[pi]);fillWho();save();run()});
  $('shareBtn').onclick=async()=>{const txt=shareText({plan,sub,t,bird});try{if(navigator.share){await navigator.share({text:txt})}else{await navigator.clipboard.writeText(txt);$('shareBtn').textContent='✓ '+U('copied')}}catch(e){}};
  $('cardBtn').onclick=()=>makeCard({plan,sub,t,bird,day});
@@ -985,6 +994,19 @@ $('themeBtn').onclick=()=>setTheme(effTheme()==='dark'?'light':'dark');
 document.querySelector('.thm').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.th)};
 mqDark.addEventListener&&mqDark.addEventListener('change',applyTheme);
 
+
+let wAdd=false;
+function wTexts(add){const m={welT:add?'addT':'welT',welGo:add?'addSave':'welGo',welSkip:add?'cancelB':'welSkip',welSub:add?'famHint':'welSub'};
+ document.querySelectorAll('#welcome [data-i]').forEach(e=>{const k=e.dataset.i;if(k in m){e.dataset.i=m[k];e.textContent=U(m[k])}});
+ // after switching, dataset keys may have moved: normalise by element id
+ $('welT').dataset.i=add?'addT':'welT';$('welT').textContent=U(add?'addT':'welT');
+ $('wGo').dataset.i=add?'addSave':'welGo';$('wGo').textContent=U(add?'addSave':'welGo');
+ $('wSkip').dataset.i=add?'cancelB':'welSkip';$('wSkip').textContent=U(add?'cancelB':'welSkip');
+ const sub=document.querySelector('#welcome .lead');sub.dataset.i=add?'famHint':'welSub';sub.textContent=U(add?'famHint':'welSub');
+ $('wCityBox').hidden=add;$('wLang').hidden=add;document.querySelector('#welcome .priv').hidden=add}
+function openAdd(){if(profiles.length>=MAXP){alert(U('addMax'));return}
+ save();wAdd=true;wTexts(true);$('wName').value='';$('wBd').value='';$('wErr').textContent='';wSetMode('star');
+ $('welcome').hidden=false;document.body.style.overflow='hidden';$('welcome').scrollTop=0}
 // ---- first-run welcome
 let wmode='star';
 function applyWel(){const w=$('welcome');if(!w)return;
@@ -993,15 +1015,16 @@ function applyWel(){const w=$('welcome');if(!w)return;
 function wSetMode(m){wmode=m;document.querySelectorAll('#wSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wm===m));$('wStar').hidden=m!=='star';$('wNameNote').hidden=m!=='name';$('wErr').textContent=''}
 $('wSeg').onclick=e=>{const m=e.target.dataset.wm;if(m)wSetMode(m)};
 $('wLang').onchange=()=>{lang=$('wLang').value;applyStatic();save()};
-function closeWelcome(){$('welcome').hidden=true;document.body.style.overflow=''}
-$('wSkip').onclick=()=>{closeWelcome();save();go('me')};
+function closeWelcome(){$('welcome').hidden=true;document.body.style.overflow='';if(wAdd){wAdd=false;wTexts(false)}}
+$('wSkip').onclick=()=>{const was=wAdd;closeWelcome();if(!was){save();go('me')}};
 $('wGo').onclick=()=>{const nm=$('wName').value.trim(),bd=$('wBd').value;
  if(wmode==='star'&&!bd){$('wErr').textContent=U('welNeedBd');$('wBd').focus();return}
  if(wmode==='name'&&!nm){$('wErr').textContent=U('welNeedName');$('wName').focus();return}
- const label=nm||'Me';
+ const label=nm||(wAdd?U('newName'):'Me');
+ if(wAdd){profiles.push({label,mode:'star',bd:'',ns:'auto',nm:'',vow:'அ'});pi=profiles.length-1}
  if(wmode==='star')applyProfile({label,mode:'star',bd,ns:'auto',nm:'',vow:'அ'});
  else{const d=detect(nm);applyProfile({label,mode:'name',bd:'',ns:'auto',nm,vow:d?norm(d):'அ'})}
- $('city').value=$('wCity').value;profiles[pi]=readProfile();fillWho();save();run();closeWelcome();go('today')};
+ if(!wAdd)$('city').value=$('wCity').value;profiles[pi]=readProfile();fillWho();save();run();closeWelcome();go('today')};
 // ---- install, share app, backup
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
