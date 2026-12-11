@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f3d12">
+<meta name="description" content="Pancha Pakshi (பஞ்சபட்சி) in Tamil, Telugu, Kannada, Malayalam, Hindi and English. Find your birth bird and the best times of the day, based on Bogar's Pancha Pakshi Sastiram.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pancha Pakshi">
+<meta property="og:title" content="Pancha Pakshi"><meta property="og:description" content="Find your bird and your best times today. Six languages, works offline."><meta property="og:image" content="icons/icon-512.png"><meta property="og:type" content="website">
+<title>Pancha Pakshi Calculator (பஞ்சபட்சி)</title>
+<style>
+:root{--bg:#f5efe3;--surf:#fffdf8;--surf2:#f9f3e7;--ink:#241b12;--mut:#6b5d4b;--line:#e3d7c2;--acc:#8f3d12;--acc2:#c2631f;--onq:#fff;
+--best:#167a43;--good:#3f7d22;--ok:#e0a526;--avoid:#5b6b86;--warn:#b42318;--shadow:0 1px 2px rgba(60,40,10,.06),0 6px 20px rgba(60,40,10,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#120e0a;--surf:#1d1711;--surf2:#251d15;--ink:#f3e9da;--mut:#b3a38d;--line:#37291f;--acc:#f0a06a;--acc2:#e8935a;--onq:#0e130d;
+--best:#4cc783;--good:#9ccf74;--ok:#e8b64a;--avoid:#a9b8d4;--warn:#f0746a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,summary{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:21px;box-shadow:var(--shadow)}
+.brand{flex:1;min-width:0}.brand b{display:block;font-size:17px;line-height:1.2}@media(max-width:480px){.brand span{display:none}.top .in{gap:8px;padding:8px 12px}.top .btn.sm{padding:6px 9px;min-width:40px}}.brand span{display:block;font-size:12px;color:var(--mut)}
+main{max-width:720px;margin:0 auto;padding:14px 16px calc(48px + env(safe-area-inset-bottom))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--acc2)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sm{min-height:36px;padding:6px 10px;font-size:13px}
+@media(prefers-color-scheme:dark){.btn.pri{color:#1a0e05}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:18px}.card .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 8px}.sec h3{margin:0;font-size:15px;letter-spacing:.2px}.sec span{font-size:12px;color:var(--mut)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surf2);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.row{grid-template-columns:1fr}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:10px 8px;min-height:44px;font-weight:600;cursor:pointer;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#1a0e05}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surf2);cursor:pointer;font-size:14px;min-height:40px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}@media(prefers-color-scheme:dark){.chip.on{color:#1a0e05}}
+.hint{font-size:13px;color:var(--mut);margin-top:8px}.hint.warn{color:var(--warn);font-weight:600}
+details.adv{margin-top:12px}.lsel{width:auto;min-height:36px;padding:4px 8px;font-size:13px;border-radius:12px;font-weight:600}details.adv>summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:600;padding:6px 0}
+details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-child{border:0}details.faq summary{font-weight:700;cursor:pointer;font-size:15px}details.faq p{margin:8px 0 2px;line-height:1.55;font-size:14.5px;opacity:.8}
+</style></head><body>
+<header class="top"><div class="in"><div class="logo" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></div><div class="brand"><b>பஞ்சபட்சி</b><span data-i="hdrSub">Five-bird timing from Bogar's Sastiram</span></div>
+<select id="langSel" aria-label="Language / மொழி" class="lsel"><option value="en">English</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option></select></div></header>
+<main data-tab="today">
+<section class="card p p-me" id="setup">
+<h2 data-i="setupTitle">Find your bird</h2><p class="sub" data-i="setupSub">Your details stay on this device. You can change them any time.</p>
+<div class="row"><div><label for="who" data-i="who">Whose chart?</label><select id="who"></select></div><div><label for="lbl" data-i="lbl">Name for this chart</label><input id="lbl" data-ip="lblPh" placeholder="e.g. Amma, Me, Kavin" autocomplete="off"></div></div>
+<label id="mdl" data-i="how">How should we find the bird?</label>
+<div class="seg" role="group" aria-labelledby="mdl"><button type="button" data-m="star" aria-pressed="true" data-i="mStar">Birth star</button><button type="button" data-m="name" aria-pressed="false" data-i="mName">Name sound</button></div>
+<select id="md" hidden><option value="star">star</option><option value="name">name</option></select>
+<div id="starbox">
+<div class="row"><div><label for="bd" data-i="bdL">Date &amp; time of birth</label><input type="datetime-local" id="bd" value="1996-01-01T12:00"></div>
+<div><label for="ns" data-i="mStar">Birth star</label><select id="ns"></select></div></div>
+<div id="starinfo" class="hint"></div>
+</div>
+<div id="namebox">
+<label for="nm" data-i="nameL">Your name (any script)</label>
+<input id="nm" placeholder="e.g. Hamilton or ஹாமில்டன்" autocomplete="off">
+<label data-i="vowL">First vowel sound (tap to correct)</label>
+<div class="chips" id="vow"></div>
+</div>
+<label for="city" data-i="cityL">Nearest city (for sunrise and sunset)</label><select id="city"></select>
+<details class="adv"><summary data-i="adv">Advanced settings</summary>
+<div class="row"><div><label for="pk" data-i="pkL">Fortnight</label><select id="pk"><option value="auto">Auto (from the moon)</option><option value="wx">Waxing · பூர்வபட்சம்</option><option value="wn">Waning · அமரபட்சம்</option></select></div>
+<div><label for="sm" data-i="smL">Day length</label><select id="sm"><option value="real">Real sunrise–sunset</option><option value="fixed">Book's fixed 6:00–18:00</option></select></div></div></details>
+<label id="tszl" data-i="textSize">Text size</label><div class="seg tsz" role="group" aria-labelledby="tszl"><button type="button" data-z="0" aria-pressed="true" style="font-size:14px">A</button><button type="button" data-z="1" aria-pressed="false" style="font-size:17px">A</button><button type="button" data-z="2" aria-pressed="false" style="font-size:21px">A</button></div>
+<div style="margin-top:20px;display:flex;gap:10px"><button class="btn pri" id="saveBtn" type="button" style="flex:1" data-i="showDay">Show the day</button><button class="btn" id="delBtn" type="button" hidden data-i="remove">Remove</button></div>
+</section>
+<section class="card p p-me" id="install"><h2 data-i="instT">Install the app</h2><p class="sub" id="instP"></p><div class="acts"><button class="btn pri" id="instBtn" type="button" hidden data-i="instBtn">Install</button><button class="btn" id="shareApp" type="button" data-i="shareApp">Share this app</button></div></section>
+<section class="card p p-me" id="backup"><h2 data-i="bkT">Save and move your names</h2><p class="sub" data-i="bkP"></p><textarea id="bkTxt" rows="3" spellcheck="false" aria-label="Backup code"></textarea><div class="acts"><button class="btn" id="bkCopy" type="button" data-i="bkCopy">Make backup code</button><button class="btn" id="bkRestore" type="button" data-i="bkRestore">Restore from code</button></div><p class="hint" id="bkMsg" role="status"></p></section>
+<section id="view" aria-live="polite"></section>
+<div class="card p p-learn" id="notes"></div>
+</main>
+<nav class="nav" aria-label="Main"><div class="in"><a href="#today" data-tab="today"><span class="ni"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span data-i="tabToday">Today</span></a><a href="#plan" data-tab="plan"><span class="ni"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span data-i="tabPlan">Plan</span></a><a href="#day" data-tab="day"><span class="ni"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span data-i="tabDay">Day</span></a><a href="#learn" data-tab="learn"><span class="ni"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span data-i="tabLearn">Learn</span></a><a href="#me" data-tab="me"><span class="ni"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i="tabMe">Me</span></a></div></nav>
+<style>
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 4px}.bar input{flex:1 1 100%;width:auto}.bar .btn{flex:1 1 0}
+.hero{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(140deg,#7a320e,#b85a1d 70%,#d98a3a);box-shadow:var(--shadow);margin:12px 0}
+@media(prefers-color-scheme:dark){.hero{background:linear-gradient(140deg,#3d1d0c,#6a3213 70%,#8a5320)}}
+.hero .who{display:flex;gap:14px;align-items:center}.hero .ic{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:40px;flex:none}
+.hero small{display:block;font-size:12px;opacity:.85;letter-spacing:.4px;text-transform:uppercase}.hero h1{margin:0;font-size:26px;line-height:1.15}.hero h1 span{font-size:15px;font-weight:500;opacity:.9;margin-left:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tag{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-size:12px}
+.now{margin-top:16px;background:rgba(0,0,0,.22);border-radius:16px;padding:14px}
+.now .l{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.now .st{font-size:24px;font-weight:700;line-height:1.2}.now .st small{text-transform:none;font-size:13px;opacity:.85;letter-spacing:0;font-weight:500}
+.prog{height:8px;border-radius:6px;background:rgba(255,255,255,.2);margin:12px 0 6px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;border-radius:6px}
+.now .m{display:flex;justify-content:space-between;font-size:13px;opacity:.92;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--c);color:var(--onq);white-space:nowrap}
+.q-best{--c:var(--best)}.q-good{--c:var(--good)}.q-ok{--c:var(--ok)}.pill.q-ok{color:#2a1d05}.q-avoid{--c:var(--avoid)}
+.hero .pill{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.fr{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px}.fr b{opacity:.85;font-weight:600}
+.alert{margin-top:12px;background:rgba(255,255,255,.14);border-left:4px solid #ffd2a0;padding:8px 12px;border-radius:8px;font-size:13px}
+.win{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.win:first-child{border-top:0}
+.win .t{flex:1}.win .t b{display:block}.win .t span{font-size:13px;color:var(--mut)}
+.empty{color:var(--mut);font-size:14px}
+.tl{margin:4px 0 14px}.tl h4{margin:0 0 6px;font-size:13px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between}
+.track{position:relative;display:flex;gap:3px;height:46px}
+.seg2{flex:1 1 0;border:0;border-radius:9px;background:var(--c);color:var(--onq);cursor:pointer;font-size:12px;font-weight:700;padding:0;min-width:0;display:grid;place-items:center;line-height:1.1}
+.seg2.q-ok{color:#2a1d05}.seg2 small{display:block;font-weight:500;opacity:.85;font-size:10px}
+.mark{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px;pointer-events:none}.mark::before{content:"";position:absolute;top:-4px;left:-4px;border:5.5px solid transparent;border-top-color:var(--ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--c);vertical-align:-1px}
+details.per{background:var(--surf);border:1px solid var(--line);border-radius:14px;margin:8px 0;box-shadow:var(--shadow);overflow:hidden}details.per.now{border:2px solid var(--acc2)}
+details.per>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;min-height:56px}
+details.per>summary::-webkit-details-marker{display:none}details.per>summary::after{content:"▾";color:var(--mut);margin-left:4px;transition:transform .15s}details.per[open]>summary::after{transform:rotate(180deg)}
+.per .nm b{display:block;font-size:16px}.per .nm span{font-size:13px;color:var(--mut)}
+.pb{padding:2px 14px 14px;border-top:1px dashed var(--line)}.pb .co{font-size:13px;color:var(--mut);margin:10px 0}
+.sr{display:grid;grid-template-columns:128px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;font-size:14px}.sr.cur{background:var(--surf2);font-weight:700}
+.sr .tm{color:var(--mut);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.sr .bg{height:6px;border-radius:4px;background:var(--c)}
+#notes{font-size:13.5px;color:var(--mut)}#notes summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15px}#notes p{margin:10px 0}
+.pl .chips{margin:6px 0 4px}.pl .chip{font-size:13px;padding:8px 12px}
+.pl .chip small{display:block;font-size:11px;opacity:.75}
+.pick{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.pick:first-of-type{border-top:0}.pick .dt{width:52px;flex:none;text-align:center;line-height:1.1}.pick .dt b{display:block;font-size:22px}.pick .dt span{font-size:12px;color:var(--mut)}
+.pick .t{flex:1}.pick .t b{display:block;font-size:15px}.pick .t span{font-size:13px;color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.cal .h{font-size:11px;color:var(--mut);text-align:center}
+.cell{aspect-ratio:1;border-radius:10px;border:0;background:var(--c);color:var(--onq);display:grid;place-items:center;font-weight:700;font-size:14px;cursor:pointer;position:relative;padding:0;min-height:40px}
+.cell.q-ok{color:#2a1d05}.cell small{position:absolute;bottom:2px;font-size:9px;font-weight:600;opacity:.9}.cell.today{outline:3px solid var(--ink);outline-offset:1px}.cell.pad::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
+.cell.empty{background:none;cursor:default}
+.rowd{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}.rowd:first-child{border-top:0}
+.rowd .bar2{height:10px;border-radius:6px;background:var(--surf2);overflow:hidden}.rowd .bar2 i{display:block;height:100%;background:var(--c);border-radius:6px}
+.note{font-size:12.5px;color:var(--mut);margin-top:12px;line-height:1.45}
+.easy .tp{display:flex;gap:14px;align-items:center}.easy .light{width:60px;height:60px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:30px;background:var(--c);color:var(--onq);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.easy .light.q-ok{color:#2a1d05}.easy h2{font-size:20px;margin:0}.easy .say{font-size:16px;margin:2px 0 0}.easy .nx{margin-top:10px;font-size:14px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:560px){.tiles{grid-template-columns:1fr 1fr 1fr}}
+.tile{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--surf2);display:flex;flex-direction:column;gap:6px;min-height:118px}
+.tile .ic{font-size:26px;line-height:1}.tile b{font-size:15px;line-height:1.25}.tile small{font-size:12px;color:var(--mut);line-height:1.3}
+.tile .pill{align-self:flex-start}.tile.q-best,.tile.q-good{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.gentle{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surf2);font-size:14px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* ===== design system v2: tokens ===== */
+:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:26px;
+--t-fast:120ms;--t-base:200ms;--ease:cubic-bezier(.2,.7,.2,1);--navh:64px;
+--fs-xs:12px;--fs-sm:13.5px;--fs-md:16px;--fs-lg:19px;--fs-xl:24px;--fs-xxl:30px}
+.i{display:inline-block;vertical-align:-3px;flex:none}
+body{font-size:var(--fs-md);line-height:1.55}
+main{padding:var(--sp4) var(--sp4) calc(var(--navh) + var(--sp6) + env(safe-area-inset-bottom))}
+.top{border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:13px;color:#fff;box-shadow:var(--shadow)}
+.brand b{font-size:18px;letter-spacing:.1px}
+.lsel{min-height:40px;padding:6px 10px;border-radius:12px;background:var(--surf);border:1px solid var(--line);font-size:14px}
+/* tab panels */
+.p{display:none}
+main[data-tab=today] .p-today,main[data-tab=plan] .p-plan,main[data-tab=day] .p-day,main[data-tab=learn] .p-learn,main[data-tab=me] .p-me{display:block;animation:rise var(--t-base) var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surf) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--navh);padding:6px 2px;font-size:var(--fs-xs);font-weight:600;color:var(--mut);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.nav .ni{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background var(--t-base) var(--ease),color var(--t-base)}
+.nav a:active .ni{background:var(--surf2)}
+.nav a[aria-current=page]{color:var(--acc)}
+.nav a[aria-current=page] .ni{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.nav a:focus-visible{outline-offset:-4px}
+/* cards, buttons, type */
+.card{border-radius:var(--r-lg);padding:var(--sp4) 18px;margin:var(--sp4) 0}
+.card h2{font-size:var(--fs-lg);line-height:1.3}
+.btn{min-height:44px;border-radius:var(--r-md);gap:8px;transition:transform var(--t-fast) var(--ease),border-color var(--t-fast),background var(--t-fast)}
+.btn:active{background:var(--surf2);border-color:var(--acc2)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:14px}
+.btn.pri:active{filter:brightness(.92)}
+.bar .btn{padding:8px 10px}
+.bar input{min-height:48px}
+.sec{margin:var(--sp5) 2px var(--sp2)}.sec h3{font-size:var(--fs-md);font-weight:700}.sec span{font-size:var(--fs-xs)}
+/* hero polish */
+.hero{border-radius:var(--r-xl);padding:20px}
+.hero .ic{width:72px;height:72px;font-size:42px}
+.hero h1{font-size:var(--fs-xxl)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;font-size:var(--fs-xs)}
+.now{border-radius:var(--r-lg)}
+.prog i{transition:width var(--t-base) var(--ease)}
+/* easy card */
+.easy .light{width:64px;height:64px}
+.easy h2{font-size:var(--fs-lg)}.easy .say{font-size:var(--fs-md);font-weight:500}
+.tile{border-radius:var(--r-lg);padding:14px;gap:8px;min-height:132px;transition:transform var(--t-fast) var(--ease)}
+.tile .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--surf));color:var(--c)}
+.tile.q-ok .ic{color:#8a5a00}
+@media(prefers-color-scheme:dark){.tile.q-ok .ic{color:var(--ok)}}
+.tile b{font-size:15px}.tile small{font-size:var(--fs-xs)}
+.gentle{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-md)}.gentle .i{color:var(--good);margin-top:2px}
+.pill .i{vertical-align:-2px}
+.acts .btn{flex:1 1 140px}
+/* planner */
+.pl .chip{min-height:44px;border-radius:var(--r-md)}
+.chip{transition:background var(--t-fast),color var(--t-fast)}
+.pick{min-height:56px}
+.cell{min-height:44px}
+.rowd{min-height:52px}
+/* period rows */
+details.per{border-radius:var(--r-md)}
+details.per>summary::after{content:"";width:18px;height:18px;margin-left:4px;flex:none;background:currentColor;color:var(--mut);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.nowtag{display:inline-block;font-size:11px;font-weight:700;background:var(--acc);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+@media(prefers-color-scheme:dark){.nowtag{color:#1a0e05}}
+.tl h4 span:first-child{display:inline-flex;align-items:center;gap:6px}
+details.faq{border-bottom:1px solid var(--line)}details.faq summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--mut);transition:transform var(--t-fast)}details.faq[open] summary::after{content:"\2212"}
+details.faq p{opacity:1;color:var(--mut)}
+textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surf2);color:var(--ink);font:12px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+.fam{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;border-radius:12px}
+.fam:last-child{border-bottom:0}.fam.on{background:var(--surf2)}.fam:active{background:var(--surf2)}
+.fam .fi{width:44px;height:44px;border-radius:14px;background:var(--surf2);display:grid;place-items:center;font-size:24px;flex:none}.fam.on .fi{background:color-mix(in srgb,var(--acc) 16%,var(--surf))}
+.fam .ft{flex:1;min-width:0}.fam .ft b{display:block}.fam .ft small{color:var(--mut);font-size:var(--fs-xs)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}.mhead b{font-size:var(--fs-md)}.mhead .btn{min-width:48px;padding:8px}
+.cell.sel{box-shadow:0 0 0 3px var(--surf),0 0 0 5px var(--ink)}
+.seld{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp4);margin:var(--sp4) 0;box-shadow:var(--shadow)}
+.seld .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}.seld .sh b{display:block}.seld .sh small{color:var(--mut)}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-size:var(--fs-md);font-weight:500;color:var(--ink);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
+/* empty state + first run */
+.empty-card{text-align:center;padding:32px 20px}.empty-card .big{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--surf2);color:var(--acc)}
+.empty-card p{color:var(--mut);margin:6px 0 16px}
+.tsz button{font-weight:700}
+@media(min-width:900px){body{background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--acc2) 14%,transparent),transparent),var(--bg)}main{max-width:720px}}
+</style>
+<script>
+const LANGS=['en','ta','te','kn','ml','hi'],LOC=['en-IN','ta-IN','te-IN','kn-IN','ml-IN','hi-IN'];
+let lang='en';const li=()=>Math.max(0,LANGS.indexOf(lang));
+const D={
+hdrSub:["Five-bird timing from Bogar's Sastiram","போகர் சாஸ்திரத்தின் பஞ்சபட்சி நேரம்","బోగర్ శాస్త్రం ఆధారంగా పంచపక్షి సమయం","ಬೋಗರ್ ಶಾಸ್ತ್ರದ ಪಂಚಪಕ್ಷಿ ಸಮಯ","ബോഗർ ശാസ്ത്രത്തിലെ പഞ്ചപക്ഷി സമയം","बोगर शास्त्र पर आधारित पंचपक्षी समय"],
+setupTitle:["Find your bird","உங்கள் பறவையைக் கண்டறியுங்கள்","మీ పక్షిని కనుగొనండి","ನಿಮ್ಮ ಪಕ್ಷಿಯನ್ನು ಕಂಡುಹಿಡಿಯಿರಿ","നിങ്ങളുടെ പക്ഷിയെ കണ്ടെത്തുക","अपना पक्षी जानें"],
+setupSub:["Your details stay on this device. You can change them any time.","உங்கள் விவரங்கள் இந்தச் சாதனத்திலேயே இருக்கும். எப்போது வேண்டுமானாலும் மாற்றலாம்.","మీ వివరాలు ఈ పరికరంలోనే ఉంటాయి. ఎప్పుడైనా మార్చుకోవచ్చు.","ನಿಮ್ಮ ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲಿಯೇ ಇರುತ್ತವೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಾಯಿಸಬಹುದು.","നിങ്ങളുടെ വിവരങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കും. എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.","आपकी जानकारी इसी डिवाइस पर रहती है। आप कभी भी बदल सकते हैं।"],
+who:["Whose chart?","யாருடையது?","ఎవరిది?","ಯಾರದು?","ആരുടേത്?","किसका?"],
+lbl:["Name for this chart","இந்த விவரத்துக்கான பெயர்","ఈ వివరానికి పేరు","ಈ ವಿವರಕ್ಕೆ ಹೆಸರು","ഇതിനുള്ള പേര്","इसके लिए नाम"],
+lblPh:["e.g. Amma, Me, Kavin","எ.கா. அம்மா, நான், கவின்","ఉదా. అమ్మ, నేను","ಉದಾ. ಅಮ್ಮ, ನಾನು","ഉദാ. അമ്മ, ഞാൻ","जैसे माँ, मैं"],
+how:["How should we find the bird?","பறவையை எப்படிக் கண்டறிவது?","పక్షిని ఎలా కనుగొనాలి?","ಪಕ್ಷಿಯನ್ನು ಹೇಗೆ ಕಂಡುಹಿಡಿಯಬೇಕು?","പക്ഷിയെ എങ്ങനെ കണ്ടെത്താം?","पक्षी कैसे पता करें?"],
+mStar:["Birth star","நட்சத்திரம்","జన్మ నక్షత్రం","ಜನ್ಮ ನಕ್ಷತ್ರ","ജന്മനക്ഷത്രം","जन्म नक्षत्र"],
+mName:["Name sound","பெயர் ஒலி","పేరు ధ్వని","ಹೆಸರಿನ ಧ್ವನಿ","പേരിന്റെ ശബ്ദം","नाम की ध्वनि"],
+bdL:["Date & time of birth","பிறந்த தேதி, நேரம்","పుట్టిన తేదీ, సమయం","ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ","ജനന തീയതിയും സമയവും","जन्म तिथि और समय"],
+auto:["Auto from date of birth","பிறந்த தேதியிலிருந்து தானாக","పుట్టిన తేదీ నుండి ఆటో","ಹುಟ್ಟಿದ ದಿನಾಂಕದಿಂದ ಸ್ವಯಂ","ജനനതീയതിയിൽ നിന്ന് സ്വയം","जन्म तिथि से स्वतः"],
+nameL:["Your name (any script)","பெயர் (எந்த எழுத்திலும்)","పేరు (ఏ లిపిలోనైనా)","ಹೆಸರು (ಯಾವ ಲಿಪಿಯಲ್ಲಾದರೂ)","പേര് (ഏത് ലിപിയിലും)","नाम (किसी भी लिपि में)"],
+vowL:["First vowel sound (tap to correct)","முதல் உயிரொலி (தவறானால் தொடவும்)","మొదటి అచ్చు శబ్దం (సరిచేయడానికి తాకండి)","ಮೊದಲ ಸ್ವರ ಧ್ವನಿ (ತಿದ್ದಲು ಒತ್ತಿ)","ആദ്യ സ്വരശബ്ദം (തിരുത്താൻ തൊടുക)","पहली स्वर ध्वनि (सुधारने के लिए छुएँ)"],
+cityL:["Nearest city (for sunrise and sunset)","அருகிலுள்ள நகரம் (சூரிய உதயம், அஸ்தமனத்துக்கு)","దగ్గరి నగరం (సూర్యోదయం, సూర్యాస్తమయం కోసం)","ಹತ್ತಿರದ ನಗರ (ಸೂರ್ಯೋದಯ, ಸೂರ್ಯಾಸ್ತಕ್ಕಾಗಿ)","അടുത്തുള്ള നഗരം (സൂര്യോദയം, അസ്തമയം എന്നിവയ്ക്ക്)","निकटतम शहर (सूर्योदय-सूर्यास्त के लिए)"],
+adv:["Advanced settings","மேம்பட்ட அமைப்புகள்","అధునాతన సెట్టింగ్‌లు","ಸುಧಾರಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳು","വിപുലമായ ക്രമീകരണങ്ങൾ","उन्नत सेटिंग्स"],
+pkL:["Fortnight","பட்சம்","పక్షం","ಪಕ್ಷ","പക്ഷം","पक्ष"],
+pkAuto:["Auto (from the moon)","தானாக (சந்திரனிலிருந்து)","ఆటో (చంద్రుని ఆధారంగా)","ಸ್ವಯಂ (ಚಂದ್ರನ ಆಧಾರದಲ್ಲಿ)","സ്വയം (ചന്ദ്രനിൽ നിന്ന്)","स्वतः (चंद्रमा से)"],
+wx:["Waxing","வளர்பிறை","శుక్ల పక్షం","ಶುಕ್ಲ ಪಕ್ಷ","ശുക്ലപക്ഷം","शुक्ल पक्ष"],
+wn:["Waning","தேய்பிறை","కృష్ణ పక్షం","ಕೃಷ್ಣ ಪಕ್ಷ","കൃഷ്ണപക്ഷം","कृष्ण पक्ष"],
+smL:["Day length","பகல் நீளம்","పగటి నిడివి","ಹಗಲಿನ ಅವಧಿ","പകലിന്റെ ദൈർഘ്യം","दिन की अवधि"],
+smReal:["Real sunrise–sunset","உண்மையான சூரிய உதயம்–அஸ்தமனம்","నిజమైన సూర్యోదయం–అస్తమయం","ನಿಜವಾದ ಸೂರ್ಯೋದಯ–ಸೂರ್ಯಾಸ್ತ","യഥാർത്ഥ സൂര്യോദയം–അസ്തമയം","वास्तविक सूर्योदय–सूर्यास्त"],
+smFixed:["Book's fixed 6:00–18:00","நூலின் நிலையான 6:00–18:00","పుస్తకం ప్రకారం స్థిర 6:00–18:00","ಪುಸ್ತಕದ ಸ್ಥಿರ 6:00–18:00","പുസ്തകത്തിലെ നിശ്ചിത 6:00–18:00","पुस्तक का स्थिर 6:00–18:00"],
+showDay:["Show the day","நாளைக் காட்டு","రోజును చూపించు","ದಿನವನ್ನು ತೋರಿಸು","ദിവസം കാണിക്കുക","दिन दिखाएँ"],
+remove:["Remove","நீக்கு","తొలగించు","ತೆಗೆದುಹಾಕಿ","നീക്കം ചെയ്യുക","हटाएँ"],
+addPerson:["＋ Add another person","＋ மற்றொருவரைச் சேர்","＋ మరొకరిని జోడించు","＋ ಮತ್ತೊಬ್ಬರನ್ನು ಸೇರಿಸಿ","＋ മറ്റൊരാളെ ചേർക്കുക","＋ किसी और को जोड़ें"],
+confirmRm:["Remove this person from this device?","இவரை இந்தச் சாதனத்திலிருந்து நீக்கவா?","ఈ వ్యక్తిని ఈ పరికరం నుండి తొలగించాలా?","ಈ ವ್ಯಕ್ತಿಯನ್ನು ಈ ಸಾಧನದಿಂದ ತೆಗೆಯಬೇಕೆ?","ഈ വ്യക്തിയെ ഈ ഉപകരണത്തിൽ നിന്ന് നീക്കണോ?","इस व्यक्ति को इस डिवाइस से हटाएँ?"],
+newName:["Family member","குடும்ப உறுப்பினர்","కుటుంబ సభ్యుడు","ಕುಟುಂಬ ಸದಸ್ಯ","കുടുംബാംഗം","परिवार का सदस्य"],
+pleaseEnter:["Please enter the date and time of birth.","பிறந்த தேதி, நேரத்தை உள்ளிடவும்.","పుట్టిన తేదీ, సమయం నమోదు చేయండి.","ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ ನಮೂದಿಸಿ.","ജനന തീയതിയും സമയവും നൽകുക.","कृपया जन्म तिथि और समय भरें।"],
+computed:["Computed birth star","கணக்கிட்ட நட்சத்திரம்","లెక్కించిన నక్షత్రం","ಲೆಕ್ಕಿಸಿದ ನಕ್ಷತ್ರ","കണക്കാക്കിയ നക്ഷത്രം","गणना किया नक्षत्र"],
+edgeWarn:["⚠ The moon is within about 1° of a star boundary. Please confirm your star in your horoscope and pick it above. Your bird may change.","⚠ சந்திரன் நட்சத்திர எல்லைக்கு 1° அருகில் உள்ளது. உங்கள் ஜாதகத்தில் நட்சத்திரத்தை உறுதிசெய்து மேலே தேர்ந்தெடுக்கவும். பறவை மாறலாம்.","⚠ చంద్రుడు నక్షత్ర సరిహద్దుకు సుమారు 1° దగ్గరగా ఉన్నాడు. మీ జాతకంలో నక్షత్రాన్ని నిర్ధారించి పైన ఎంచుకోండి. మీ పక్షి మారవచ్చు.","⚠ ಚಂದ್ರ ನಕ್ಷತ್ರದ ಗಡಿಗೆ ಸುಮಾರು 1° ಹತ್ತಿರ ಇದ್ದಾನೆ. ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ ನಕ್ಷತ್ರವನ್ನು ಖಚಿತಪಡಿಸಿ ಮೇಲೆ ಆಯ್ಕೆಮಾಡಿ. ನಿಮ್ಮ ಪಕ್ಷಿ ಬದಲಾಗಬಹುದು.","⚠ ചന്ദ്രൻ നക്ഷത്ര അതിരിന് ഏകദേശം 1° അടുത്താണ്. നിങ്ങളുടെ ജാതകത്തിൽ നക്ഷത്രം ഉറപ്പാക്കി മുകളിൽ തിരഞ്ഞെടുക്കുക. പക്ഷി മാറിയേക്കാം.","⚠ चंद्रमा नक्षत्र की सीमा से लगभग 1° के भीतर है। कृपया अपनी कुंडली में नक्षत्र जाँचकर ऊपर चुनें। आपका पक्षी बदल सकता है।"],
+prevDay:["‹ Day","‹ நாள்","‹ రోజు","‹ ದಿನ","‹ ദിനം","‹ दिन"],
+nextDay:["Day ›","நாள் ›","రోజు ›","ದಿನ ›","ദിനം ›","दिन ›"],
+now:["Now","இப்போது","ఇప్పుడు","ಈಗ","ഇപ്പോൾ","अभी"],
+birdW:["Bird","பறவை","పక్షి","ಪಕ್ಷಿ","പക്ഷി","पक्षी"],
+bornWx:["Born in waxing moon","வளர்பிறையில் பிறந்தவர்","శుక్ల పక్షంలో జననం","ಶುಕ್ಲ ಪಕ್ಷದಲ್ಲಿ ಜನನ","ശുക്ലപക്ഷത്തിൽ ജനനം","शुक्ल पक्ष में जन्म"],
+bornWn:["Born in waning moon","தேய்பிறையில் பிறந்தவர்","కృష్ణ పక్షంలో జననం","ಕೃಷ್ಣ ಪಕ್ಷದಲ್ಲಿ ಜನನ","കൃഷ്ണപക്ഷത്തിൽ ജനനം","कृष्ण पक्ष में जन्म"],
+tithi:["Tithi","திதி","తిథి","ತಿಥಿ","തിഥി","तिथि"],
+resting:["Resting day","ஓய்வு நாள்","విశ్రాంతి రోజు","ವಿಶ್ರಾಂತಿ ದಿನ","വിശ്രമ ദിവസം","विश्राम का दिन"],
+subW:["sub-period","உள்-பகுதி","ఉప-భాగం","ಉಪ-ಭಾಗ","ഉപ-ഭാഗം","उप-अवधि"],
+mainP:["Main period","முதன்மைப் பகுதி","ప్రధాన భాగం","ಮುಖ್ಯ ಭಾಗ","പ്രധാന ഭാഗം","मुख्य अवधि"],
+left:["left","மீதம்","మిగిలింది","ಬಾಕಿ","ബാക്കി","शेष"],
+uh:["h","ம.","గం.","ಗಂ.","മ.","घं."],um:["min","நிமி","ని.","ನಿ.","മിനി.","मि."],
+nextW:["Next","அடுத்து","తర్వాత","ಮುಂದೆ","അടുത്തത്","अगला"],
+friends:["Friends","நட்பு","మిత్రులు","ಮಿತ್ರರು","മിത്രങ്ങൾ","मित्र"],
+enemies:["Enemies","பகை","శత్రువులు","ಶತ್ರುಗಳು","ശത്രുക്കൾ","शत्रु"],
+weakBird:["Today's weak bird","இன்றைய படுபட்சி","ఈ రోజు బలహీన పక్షి","ಇಂದಿನ ದುರ್ಬಲ ಪಕ್ಷಿ","ഇന്നത്തെ ദുർബല പക്ഷി","आज का कमज़ोर पक्षी"],
+beforeSr:["This time is before sunrise. The day starts at sunrise:","இது சூரிய உதயத்துக்கு முன். நாள் தொடங்குவது:","ఇది సూర్యోదయానికి ముందు. రోజు ప్రారంభం:","ಇದು ಸೂರ್ಯೋದಯಕ್ಕೆ ಮುಂಚೆ. ದಿನ ಪ್ರಾರಂಭ:","ഇത് സൂര്യോദയത്തിന് മുമ്പാണ്. ദിവസം തുടങ്ങുന്നത്:","यह सूर्योदय से पहले है। दिन शुरू होता है:"],
+q_best:["Best","மிக நன்று","అత్యుత్తమం","ಅತ್ಯುತ್ತಮ","ഏറ്റവും നല്ലത്","सर्वोत्तम"],
+q_good:["Good","நன்று","మంచిది","ಒಳ್ಳೆಯದು","നല്ലത്","अच्छा"],
+q_ok:["Average","மத்திமம்","మధ్యస్థం","ಸಾಧಾರಣ","ശരാശരി","सामान्य"],
+q_avoid:["Avoid","தவிர்","నివారించండి","ತಪ್ಪಿಸಿ","ഒഴിവാക്കുക","टालें"],
+title:["What suits this moment","இப்போது எதற்கு ஏற்றது","ఈ క్షణానికి ఏది సరిపోతుంది","ಈ ಕ್ಷಣಕ್ಕೆ ಯಾವುದು ಸೂಕ್ತ","ഈ നിമിഷത്തിന് യോജിച്ചത്","इस समय क्या ठीक रहेगा"],
+say_best:["Excellent time right now. A good moment for important things.","இப்போது மிகச் சிறந்த நேரம். முக்கியமான காரியங்களுக்கு ஏற்றது.","ఇప్పుడు అత్యుత్తమ సమయం. ముఖ్యమైన పనులకు మంచి సమయం.","ಈಗ ಅತ್ಯುತ್ತಮ ಸಮಯ. ಮುಖ್ಯವಾದ ಕೆಲಸಗಳಿಗೆ ಒಳ್ಳೆಯ ಸಮಯ.","ഇപ്പോൾ ഏറ്റവും നല്ല സമയം. പ്രധാന കാര്യങ്ങൾക്ക് അനുയോജ്യം.","अभी बहुत अच्छा समय है। ज़रूरी कामों के लिए ठीक रहेगा।"],
+say_good:["A good time. Fine to begin things.","நல்ல நேரம். காரியங்களைத் தொடங்கலாம்.","మంచి సమయం. పనులు మొదలుపెట్టవచ్చు.","ಒಳ್ಳೆಯ ಸಮಯ. ಕೆಲಸಗಳನ್ನು ಪ್ರಾರಂಭಿಸಬಹುದು.","നല്ല സമയം. കാര്യങ്ങൾ തുടങ്ങാം.","अच्छा समय है। काम शुरू कर सकते हैं।"],
+say_ok:["An average time. Keep to routine, lighter work.","மத்திமமான நேரம். வழக்கமான, இலகுவான வேலைகளுக்கு நல்லது.","సాధారణ సమయం. రోజువారీ, తేలికపాటి పనులకు మంచిది.","ಸಾಧಾರಣ ಸಮಯ. ದಿನನಿತ್ಯದ, ಹಗುರ ಕೆಲಸಗಳಿಗೆ ಒಳ್ಳೆಯದು.","ശരാശരി സമയം. പതിവ്, ലഘുവായ ജോലികൾക്ക് നല്ലത്.","सामान्य समय है। रोज़मर्रा के हल्के काम करें।"],
+say_avoid:["A slow time. Rest, pray or plan, and keep big decisions for a better time.","மெதுவான நேரம். ஓய்வு, வழிபாடு, திட்டமிடலுக்கு நல்லது; பெரிய முடிவுகளை நல்ல நேரத்துக்கு வையுங்கள்.","నెమ్మదైన సమయం. విశ్రాంతి, ప్రార్థన, ప్రణాళికకు మంచిది; పెద్ద నిర్ణయాలను మంచి సమయానికి వాయిదా వేయండి.","ನಿಧಾನ ಸಮಯ. ವಿಶ್ರಾಂತಿ, ಪ್ರಾರ್ಥನೆ, ಯೋಜನೆಗೆ ಒಳ್ಳೆಯದು; ದೊಡ್ಡ ನಿರ್ಧಾರಗಳನ್ನು ಒಳ್ಳೆಯ ಸಮಯಕ್ಕೆ ಬಿಡಿ.","മന്ദഗതിയിലുള്ള സമയം. വിശ്രമം, പ്രാർത്ഥന, ആസൂത്രണം എന്നിവയ്ക്ക് നല്ലത്; വലിയ തീരുമാനങ്ങൾ നല്ല സമയത്തേക്ക് മാറ്റിവയ്ക്കുക.","धीमा समय है। आराम, पूजा या योजना बनाने के लिए ठीक; बड़े फ़ैसले बेहतर समय के लिए रखें।"],
+nextGood:["Next good time","அடுத்த நல்ல நேரம்","తదుపరి మంచి సమయం","ಮುಂದಿನ ಒಳ್ಳೆಯ ಸಮಯ","അടുത്ത നല്ല സമയം","अगला अच्छा समय"],
+none:["No more good time before sunrise. Try tomorrow.","சூரிய உதயம் வரை நல்ல நேரம் இல்லை. நாளை பாருங்கள்.","సూర్యోదయం వరకు మంచి సమయం లేదు. రేపు చూడండి.","ಸೂರ್ಯೋದಯದವರೆಗೆ ಒಳ್ಳೆಯ ಸಮಯವಿಲ್ಲ. ನಾಳೆ ನೋಡಿ.","സൂര്യോദയം വരെ നല്ല സമയമില്ല. നാളെ നോക്കുക.","सूर्योदय तक कोई अच्छा समय नहीं। कल देखें।"],
+noneShort:["None left today","இன்று இல்லை","ఈ రోజు లేదు","ಇಂದು ಇಲ್ಲ","ഇന്ന് ഇല്ല","आज नहीं"],
+l_best:["Great","மிக நல்லது","అద్భుతం","ಅದ್ಭುತ","വളരെ നല്ലത്","बहुत अच्छा"],
+l_good:["Good","நல்லது","మంచిది","ಒಳ್ಳೆಯದು","നല്ലത്","अच्छा"],
+l_ok:["So-so","சுமார்","సాధారణం","ಸಾಧಾರಣ","ശരാശരി","ठीक-ठाक"],
+l_avoid:["Wait","காத்திருங்கள்","ఆగండి","ಕಾಯಿರಿ","കാത്തിരിക്കൂ","रुकें"],
+padu:["Today your bird is resting (Padu Pakshi). Take it gently and avoid rushing big decisions.","இன்று உங்கள் பறவை ஓய்வில் (படுபட்சி). நிதானமாக இருங்கள்; பெரிய முடிவுகளை அவசரப்படாதீர்கள்.","ఈ రోజు మీ పక్షి విశ్రాంతిలో ఉంది (పడుపక్షి). నెమ్మదిగా ఉండండి; పెద్ద నిర్ణయాలకు తొందర పడకండి.","ಇಂದು ನಿಮ್ಮ ಪಕ್ಷಿ ವಿಶ್ರಾಂತಿಯಲ್ಲಿದೆ (ಪಡುಪಕ್ಷಿ). ನಿಧಾನವಾಗಿರಿ; ದೊಡ್ಡ ನಿರ್ಧಾರಗಳಿಗೆ ಆತುರ ಬೇಡ.","ഇന്ന് നിങ്ങളുടെ പക്ഷി വിശ്രമത്തിലാണ് (പടുപക്ഷി). സാവധാനം പോകുക; വലിയ തീരുമാനങ്ങളിൽ തിടുക്കം വേണ്ട.","आज आपका पक्षी विश्राम में है (पडु पक्षी)। धीरे चलें; बड़े फ़ैसलों में जल्दबाज़ी न करें।"],
+share:["Share today","இன்றைய பலனைப் பகிர்","ఈ రోజు పంచుకోండి","ಇಂದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ","ഇന്നത്തേത് പങ്കിടുക","आज का हाल साझा करें"],
+copied:["Copied","நகலெடுக்கப்பட்டது","కాపీ అయింది","ನಕಲಿಸಲಾಗಿದೆ","പകർത്തി","कॉपी हो गया"],
+goodTimes:["Good times: ","நல்ல நேரங்கள்: ","మంచి సమయాలు: ","ಒಳ್ಳೆಯ ಸಮಯಗಳು: ","നല്ല സമയങ്ങൾ: ","अच्छे समय: "],
+actNote:["Activity ideas are simple suggestions based on the book's idea that ruling and eating are strong and sleeping and dying are weak. They are not quotations from the book.","செயல்பாட்டு யோசனைகள் எளிய பரிந்துரைகள்; அரசு, ஊண் வலிமை; துயில், மரணம் பலவீனம் என்ற நூலின் கருத்தை அடிப்படையாகக் கொண்டவை. நூலின் நேரடி வரிகள் அல்ல.","కార్యకలాప సూచనలు సాధారణ సలహాలు; పాలన, భోజనం బలమైనవి, నిద్ర, మరణం బలహీనమైనవి అనే గ్రంథ భావన ఆధారంగా ఇచ్చినవి. ఇవి గ్రంథంలోని మాటలు కావు.","ಚಟುವಟಿಕೆ ಸಲಹೆಗಳು ಸರಳ ಸೂಚನೆಗಳು; ಆಳ್ವಿಕೆ, ಆಹಾರ ಬಲಿಷ್ಠ, ನಿದ್ರೆ, ಮರಣ ದುರ್ಬಲ ಎಂಬ ಗ್ರಂಥದ ಕಲ್ಪನೆಯ ಆಧಾರದ ಮೇಲೆ. ಇವು ಗ್ರಂಥದ ಮಾತುಗಳಲ್ಲ.","പ്രവർത്തന നിർദ്ദേശങ്ങൾ ലളിതമായ ഉപദേശങ്ങളാണ്; ഭരണവും ഭക്ഷണവും ശക്തം, ഉറക്കവും മരണവും ദുർബലം എന്ന ഗ്രന്ഥത്തിലെ ആശയത്തെ ആധാരമാക്കിയത്. ഇവ ഗ്രന്ഥത്തിലെ വാക്കുകളല്ല.","गतिविधि सुझाव सरल सलाह हैं, जो पुस्तक के इस विचार पर आधारित हैं कि राज और भोजन बलवान तथा निद्रा और मृत्यु कमज़ोर हैं। ये पुस्तक के शब्द नहीं हैं।"],
+a_start:["Start something new","புதிய தொடக்கம்","కొత్త ప్రారంభం","ಹೊಸ ಆರಂಭ","പുതിയ തുടക്കം","नई शुरुआत"],
+d_start:["Projects, papers, interviews","புதிய வேலை, கையெழுத்து, நேர்காணல்","ప్రాజెక్టులు, సంతకాలు, ఇంటర్వ్యూలు","ಯೋಜನೆಗಳು, ಸಹಿ, ಸಂದರ್ಶನ","പുതിയ ജോലികൾ, ഒപ്പ്, ഇന്റർവ്യൂ","नए काम, हस्ताक्षर, इंटरव्यू"],
+a_money:["Money and shopping","பணம், வாங்குதல்","డబ్బు, షాపింగ్","ಹಣ, ಖರೀದಿ","പണം, ഷോപ്പിംഗ്","पैसा, खरीदारी"],
+d_money:["Buying, selling, deals","வாங்க, விற்க, பேரம்","కొనుగోలు, అమ్మకం, ఒప్పందాలు","ಖರೀದಿ, ಮಾರಾಟ, ವ್ಯವಹಾರ","വാങ്ങൽ, വിൽപ്പന, ഇടപാടുകൾ","खरीद, बिक्री, सौदे"],
+a_travel:["Travel and errands","பயணம், அலுவல்கள்","ప్రయాణం, పనులు","ಪ್ರಯಾಣ, ಕೆಲಸಗಳು","യാത്ര, ജോലികൾ","यात्रा, काम-काज"],
+d_travel:["Trips, visits, running around","பயணம், சந்திப்பு, வெளியே செல்ல","ప్రయాణాలు, సందర్శనలు, బయట పనులు","ಪ್ರಯಾಣ, ಭೇಟಿ, ಹೊರಗಿನ ಕೆಲಸ","യാത്ര, സന്ദർശനം, പുറത്തെ ജോലികൾ","सफ़र, मुलाक़ात, बाहर के काम"],
+a_study:["Study and focus","படிப்பு, கவனம்","చదువు, ఏకాగ్రత","ಓದು, ಏಕಾಗ್ರತೆ","പഠനം, ശ്രദ്ധ","पढ़ाई, ध्यान"],
+d_study:["Learning, exams, deep work","கற்றல், தேர்வு, கவனமான வேலை","నేర్చుకోవడం, పరీక్షలు, లోతైన పని","ಕಲಿಕೆ, ಪರೀಕ್ಷೆ, ಆಳವಾದ ಕೆಲಸ","പഠിക്കൽ, പരീക്ഷ, ആഴത്തിലുള്ള ജോലി","सीखना, परीक्षा, गहरा काम"],
+a_family:["Family and friends","குடும்பம், நண்பர்கள்","కుటుంబం, స్నేహితులు","ಕುಟುಂಬ, ಸ್ನೇಹಿತರು","കുടുംബം, സുഹൃത്തുക്കൾ","परिवार, दोस्त"],
+d_family:["Meals, visits, celebrations","உணவு, சந்திப்பு, விழா","భోజనాలు, సందర్శనలు, వేడుకలు","ಊಟ, ಭೇಟಿ, ಹಬ್ಬ","ഭക്ഷണം, സന്ദർശനം, ആഘോഷം","भोजन, मिलना-जुलना, उत्सव"],
+a_rest:["Rest and prayer","ஓய்வு, வழிபாடு","విశ్రాంతి, ప్రార్థన","ವಿಶ್ರಾಂತಿ, ಪ್ರಾರ್ಥನೆ","വിശ്രമം, പ്രാർത്ഥന","आराम, पूजा"],
+d_rest:["Quiet time, meditation, a nap","அமைதி, தியானம், சிறு ஓய்வு","ప్రశాంత సమయం, ధ్యానం, చిన్న నిద్ర","ಶಾಂತ ಸಮಯ, ಧ್ಯಾನ, ಸಣ್ಣ ನಿದ್ರೆ","ശാന്തമായ സമയം, ധ്യാനം, ചെറിയ ഉറക്കം","शांत समय, ध्यान, झपकी"],
+bestWin:["Best windows coming up","வரவிருக்கும் நல்ல நேரங்கள்","రాబోయే మంచి సమయాలు","ಮುಂಬರುವ ಒಳ್ಳೆಯ ಸಮಯಗಳು","വരാനിരിക്കുന്ന നല്ല സമയങ്ങൾ","आने वाले अच्छे समय"],
+untilSr:["until next sunrise","அடுத்த சூரிய உதயம் வரை","తదుపరి సూర్యోదయం వరకు","ಮುಂದಿನ ಸೂರ್ಯೋದಯದವರೆಗೆ","അടുത്ത സൂര്യോദയം വരെ","अगले सूर्योदय तक"],
+happening:["happening now","இப்போது நடக்கிறது","ఇప్పుడు జరుగుతోంది","ಈಗ ನಡೆಯುತ್ತಿದೆ","ഇപ്പോൾ നടക്കുന്നു","अभी चल रहा है"],
+glance:["Your day at a glance","இன்றைய நாள் ஒரே பார்வையில்","మీ రోజు ఒక్క చూపులో","ನಿಮ್ಮ ದಿನ ಒಂದು ನೋಟದಲ್ಲಿ","നിങ്ങളുടെ ദിവസം ഒറ്റനോട്ടത്തിൽ","आपका दिन एक नज़र में"],
+tapBlock:["tap a block for details","விவரத்துக்கு தொடவும்","వివరాల కోసం తాకండి","ವಿವರಕ್ಕೆ ಒತ್ತಿ","വിവരങ്ങൾക്ക് തൊടുക","विवरण के लिए छुएँ"],
+dayW:["Day","பகல்","పగలు","ಹಗಲು","പകൽ","दिन"],
+nightW:["Night","இரவு","రాత్రి","ರಾತ್ರಿ","രാത്രി","रात"],
+allP:["All periods","அனைத்துப் பகுதிகள்","అన్ని భాగాలు","ಎಲ್ಲಾ ಭಾಗಗಳು","എല്ലാ ഭാഗങ്ങളും","सभी अवधियाँ"],
+enemyStr:["* An enemy bird is stronger than yours here, so the rating is lowered one step.","* இங்கே பகைப் பறவை உங்கள் பறவையை விட வலிமையானது; அதனால் மதிப்பீடு ஒரு படி குறைக்கப்பட்டது.","* ఇక్కడ శత్రు పక్షి మీ పక్షి కంటే బలంగా ఉంది, కాబట్టి రేటింగ్ ఒక మెట్టు తగ్గింది.","* ಇಲ್ಲಿ ಶತ್ರು ಪಕ್ಷಿ ನಿಮ್ಮ ಪಕ್ಷಿಗಿಂತ ಬಲಿಷ್ಠ; ಆದ್ದರಿಂದ ರೇಟಿಂಗ್ ಒಂದು ಹಂತ ಕಡಿಮೆ.","* ഇവിടെ ശത്രുപക്ഷി നിങ്ങളുടേതിനേക്കാൾ ശക്തമാണ്; അതിനാൽ റേറ്റിംഗ് ഒരു പടി കുറച്ചു.","* यहाँ शत्रु पक्षी आपके पक्षी से बलवान है, इसलिए रेटिंग एक दर्जा घटाई गई।"],
+enemyWeak:["Enemy birds are weak (sleeping or dying): favourable.","பகைப் பறவைகள் பலவீனம் (துயில்/மரணம்): சாதகம்.","శత్రు పక్షులు బలహీనంగా ఉన్నాయి (నిద్ర లేదా మరణం): అనుకూలం.","ಶತ್ರು ಪಕ್ಷಿಗಳು ದುರ್ಬಲ (ನಿದ್ರೆ ಅಥವಾ ಮರಣ): ಅನುಕೂಲ.","ശത്രുപക്ഷികൾ ദുർബലമാണ് (ഉറക്കം/മരണം): അനുകൂലം.","शत्रु पक्षी कमज़ोर हैं (निद्रा या मृत्यु): अनुकूल।"],
+planAhead:["Plan ahead","முன்கூட்டியே திட்டமிடுங்கள்","ముందుగా ప్లాన్ చేయండి","ಮುಂಚಿತವಾಗಿ ಯೋಜಿಸಿ","മുൻകൂട്ടി ആസൂത്രണം ചെയ്യുക","पहले से योजना बनाएँ"],
+planSub:["best days for a time of day","நாளின் நேரத்துக்கேற்ற சிறந்த நாட்கள்","రోజులోని సమయానికి ఉత్తమ రోజులు","ದಿನದ ಸಮಯಕ್ಕೆ ಉತ್ತಮ ದಿನಗಳು","ദിവസത്തിലെ സമയത്തിനനുസരിച്ച് മികച്ച ദിവസങ്ങൾ","दिन के समय के अनुसार सबसे अच्छे दिन"],
+whenNeed:["When do you need it?","எப்போது தேவை?","ఎప్పుడు కావాలి?","ಯಾವಾಗ ಬೇಕು?","എപ്പോഴാണ് ആവശ്യം?","कब चाहिए?"],
+morning:["Morning","காலை","ఉదయం","ಬೆಳಿಗ್ಗೆ","രാവിലെ","सुबह"],
+afternoon:["Afternoon","மதியம்","మధ్యాహ్నం","ಮಧ್ಯಾಹ್ನ","ഉച്ച","दोपहर"],
+evening:["Evening","மாலை","సాయంత్రం","ಸಂಜೆ","വൈകുന്നേരം","शाम"],
+n7:["Next 7 days","அடுத்த 7 நாட்கள்","తదుపరి 7 రోజులు","ಮುಂದಿನ 7 ದಿನಗಳು","അടുത്ത 7 ദിവസം","अगले 7 दिन"],
+n30:["Next 30 days","அடுத்த 30 நாட்கள்","తదుపరి 30 రోజులు","ಮುಂದಿನ 30 ದಿನಗಳು","അടുത്ത 30 ദിവസം","अगले 30 दिन"],
+topPicks:["Top picks","சிறந்த தேர்வுகள்","ఉత్తమ ఎంపికలు","ಉತ್ತಮ ಆಯ್ಕೆಗಳು","മികച്ച തിരഞ്ഞെടുപ്പുകൾ","सर्वश्रेष्ठ चुनाव"],
+dayByDay:["Day by day","நாள் வாரியாக","రోజు వారీగా","ದಿನದಿಂದ ದಿನಕ್ಕೆ","ദിവസം തോറും","दिन-ब-दिन"],
+strong:["strong stretch","வலுவான நேரம்","బలమైన సమయం","ಬಲವಾದ ಅವಧಿ","ശക്തമായ സമയം","मज़बूत समय"],
+weakAll:["Weak all through this part of the day","நாளின் இந்தப் பகுதி முழுவதும் பலவீனம்","రోజులోని ఈ భాగమంతా బలహీనం","ದಿನದ ಈ ಭಾಗವೆಲ್ಲಾ ದುರ್ಬಲ","ദിവസത്തിന്റെ ഈ ഭാഗം മുഴുവൻ ദുർബലം","दिन के इस हिस्से में पूरे समय कमज़ोर"],
+noStrong:["No strong window","வலுவான நேரம் இல்லை","బలమైన సమయం లేదు","ಬಲವಾದ ಅವಧಿ ಇಲ್ಲ","ശക്തമായ സമയമില്ല","कोई मज़बूत समय नहीं"],
+planNote:["The % shows how much of that part of the day your bird is strong. Whole-day totals are almost the same every day, so pick the part of the day you need. Tap a day to open it.","சதவீதம் என்பது நாளின் அந்தப் பகுதியில் உங்கள் பறவை எவ்வளவு வலுவாக உள்ளது என்பதைக் காட்டுகிறது. முழு நாள் கூட்டுத்தொகை ஒவ்வொரு நாளும் கிட்டத்தட்ட ஒன்றே; எனவே தேவையான நேரத்தைத் தேர்ந்தெடுங்கள். நாளைத் தொட்டால் திறக்கும்.","శాతం ఆ సమయంలో మీ పక్షి ఎంత బలంగా ఉందో చూపుతుంది. రోజంతా మొత్తం దాదాపు ప్రతిరోజూ ఒకేలా ఉంటుంది; కాబట్టి మీకు కావలసిన సమయాన్ని ఎంచుకోండి. రోజును తాకితే తెరుచుకుంటుంది.","ಶೇಕಡಾ ಆ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಪಕ್ಷಿ ಎಷ್ಟು ಬಲವಾಗಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಇಡೀ ದಿನದ ಒಟ್ಟು ಬಹುತೇಕ ಪ್ರತಿದಿನ ಒಂದೇ; ಆದ್ದರಿಂದ ನಿಮಗೆ ಬೇಕಾದ ಸಮಯವನ್ನು ಆರಿಸಿ. ದಿನವನ್ನು ಒತ್ತಿದರೆ ತೆರೆಯುತ್ತದೆ.","ശതമാനം ആ സമയത്ത് നിങ്ങളുടെ പക്ഷി എത്ര ശക്തമാണെന്ന് കാണിക്കുന്നു. ദിവസം മുഴുവനുള്ള ആകെത്തുക മിക്കവാറും എല്ലാ ദിവസവും ഒരുപോലെയാണ്; അതിനാൽ ആവശ്യമുള്ള സമയം തിരഞ്ഞെടുക്കുക. ദിവസത്തിൽ തൊട്ടാൽ തുറക്കും.","प्रतिशत दिखाता है कि दिन के उस हिस्से में आपका पक्षी कितना बलवान है। पूरे दिन का योग लगभग हर दिन एक-सा रहता है, इसलिए जिस समय की ज़रूरत हो वह चुनें। किसी दिन को छूकर खोलें।"],
+dotNote:["dot = weak bird day","புள்ளி = படுபட்சி நாள்","చుక్క = బలహీన పక్షి రోజు","ಚುಕ್ಕೆ = ದುರ್ಬಲ ಪಕ್ಷಿ ದಿನ","പുള്ളി = ദുർബല പക്ഷി ദിനം","बिंदु = कमज़ोर पक्षी का दिन"],
+notesSum:["How it works and honest caveats","எப்படி வேலை செய்கிறது, வரம்புகள்","ఇది ఎలా పనిచేస్తుంది, పరిమితులు","ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮಿತಿಗಳು","ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു, പരിമിതികൾ","यह कैसे काम करता है और सीमाएँ"],
+notesLang:["The detailed notes below are in English.","விரிவான குறிப்புகள் ஆங்கிலத்தில் உள்ளன.","వివరమైన గమనికలు ఇంగ్లీష్‌లో ఉన్నాయి.","ವಿವರವಾದ ಟಿಪ್ಪಣಿಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿವೆ.","വിശദമായ കുറിപ്പുകൾ ഇംഗ്ലീഷിലാണ്.","विस्तृत नोट्स अंग्रेज़ी में हैं।"],
+privacy:["This page keeps your details only in this browser. It does not send anything anywhere.","இந்தப் பக்கம் உங்கள் விவரங்களை இந்த உலாவியில் மட்டுமே வைத்திருக்கும்; எதையும் வேறு எங்கும் அனுப்பாது.","ఈ పేజీ మీ వివరాలను ఈ బ్రౌజర్‌లో మాత్రమే ఉంచుతుంది; ఎక్కడికీ పంపదు.","ಈ ಪುಟ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇಡುತ್ತದೆ; ಎಲ್ಲಿಯೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.","ഈ പേജ് നിങ്ങളുടെ വിവരങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു; ഒന്നും എവിടെയും അയയ്ക്കുന്നില്ല.","यह पेज आपकी जानकारी केवल इसी ब्राउज़र में रखता है; कहीं नहीं भेजता।"],
+simpleOn:["Simple view","எளிய காட்சி","సరళ వీక్షణ","ಸರಳ ನೋಟ","ലളിത കാഴ്ച","सरल दृश्य"],
+fullOn:["Full details","முழு விவரம்","పూర్తి వివరాలు","ಪೂರ್ಣ ವಿವರ","പൂർണ്ണ വിവരം","पूरा विवरण"],
+card:["Share card","படம் பகிர்","కార్డ్ పంచుకోండి","ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಿ","കാർഡ് പങ്കിടുക","कार्ड साझा करें"],
+cardSaved:["Card saved","படம் சேமிக்கப்பட்டது","కార్డ్ సేవ్ అయింది","ಕಾರ್ಡ್ ಉಳಿಸಲಾಗಿದೆ","കാർഡ് സേവ് ചെയ്തു","कार्ड सेव हो गया"],
+moreInfo:["Want the full timeline and all periods? Tap “Full details” above.","முழு நேர அட்டவணை வேண்டுமா? மேலே “முழு விவரம்” தொடவும்.","పూర్తి టైమ్‌లైన్ కావాలా? పైన “పూర్తి వివరాలు” తాకండి.","ಪೂರ್ಣ ಸಮಯ ಪಟ್ಟಿ ಬೇಕೇ? ಮೇಲೆ “ಪೂರ್ಣ ವಿವರ” ಒತ್ತಿ.","പൂർണ്ണ സമയപ്പട്ടിക വേണോ? മുകളിൽ “പൂർണ്ണ വിവരം” തൊടുക.","पूरी समय-सारणी चाहिए? ऊपर “पूरा विवरण” छुएँ।"],
+instT:["Install the app","செயலியை நிறுவுங்கள்","యాప్‌ను ఇన్‌స్టాల్ చేయండి","ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ","ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക","ऐप इंस्टॉल करें"],
+instBtn:["Install","நிறுவு","ఇన్‌స్టాల్","ಇನ್‌ಸ್ಟಾಲ್","ഇൻസ്റ്റാൾ","इंस्टॉल"],
+instP:["Add it to your home screen or desktop. It opens like an app and works offline.","முகப்புத் திரை அல்லது டெஸ்க்டாப்பில் சேருங்கள். செயலி போலத் திறக்கும்; இணையம் இல்லாமலும் வேலை செய்யும்.","హోమ్ స్క్రీన్ లేదా డెస్క్‌టాప్‌కు జోడించండి. యాప్‌లా తెరుచుకుంటుంది; ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది.","ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಅಥವಾ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಸೇರಿಸಿ. ಆ್ಯಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ; ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.","ഹോം സ്ക്രീനിലോ ഡെസ്ക്ടോപ്പിലോ ചേർക്കുക. ആപ്പ് പോലെ തുറക്കും; ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും.","होम स्क्रीन या डेस्कटॉप पर जोड़ें। यह ऐप की तरह खुलता है और ऑफ़लाइन भी चलता है।"],
+instIos:["On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen”.","iPhone/iPad: Safari-இல் Share தொட்டு “Add to Home Screen” தேர்ந்தெடுக்கவும்.","iPhone/iPad: Safariలో Share తాకి “Add to Home Screen” ఎంచుకోండి.","iPhone/iPad: Safariಯಲ್ಲಿ Share ಒತ್ತಿ “Add to Home Screen” ಆರಿಸಿ.","iPhone/iPad: Safariയിൽ Share തൊട്ട് “Add to Home Screen” തിരഞ്ഞെടുക്കുക.","iPhone/iPad: Safari में Share दबाएँ, फिर “Add to Home Screen” चुनें।"],
+instOther:["Open the browser menu (⋮ or the install icon in the address bar) and choose “Install app” or “Add to Home screen”.","உலாவி மெனுவை (⋮ அல்லது முகவரிப் பட்டையின் நிறுவு குறி) திறந்து “Install app” அல்லது “Add to Home screen” தேர்ந்தெடுக்கவும்.","బ్రౌజర్ మెనూ (⋮ లేదా అడ్రస్ బార్‌లోని ఇన్‌స్టాల్ గుర్తు) తెరిచి “Install app” లేదా “Add to Home screen” ఎంచుకోండి.","ಬ್ರೌಸರ್ ಮೆನು (⋮ ಅಥವಾ ವಿಳಾಸ ಪಟ್ಟಿಯ ಇನ್‌ಸ್ಟಾಲ್ ಚಿಹ್ನೆ) ತೆರೆದು “Install app” ಅಥವಾ “Add to Home screen” ಆರಿಸಿ.","ബ്രൗസർ മെനു (⋮ അല്ലെങ്കിൽ അഡ്രസ് ബാറിലെ ഇൻസ്റ്റാൾ ചിഹ്നം) തുറന്ന് “Install app” അല്ലെങ്കിൽ “Add to Home screen” തിരഞ്ഞെടുക്കുക.","ब्राउज़र मेनू (⋮ या एड्रेस बार का इंस्टॉल आइकन) खोलें और “Install app” या “Add to Home screen” चुनें।"],
+instDone:["Installed. You are using the app.","நிறுவப்பட்டுள்ளது. நீங்கள் செயலியைப் பயன்படுத்துகிறீர்கள்.","ఇన్‌స్టాల్ అయింది. మీరు యాప్‌ను వాడుతున్నారు.","ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ನೀವು ಆ್ಯಪ್ ಬಳಸುತ್ತಿದ್ದೀರಿ.","ഇൻസ്റ്റാൾ ചെയ്തു. നിങ്ങൾ ആപ്പ് ഉപയോഗിക്കുന്നു.","इंस्टॉल हो गया। आप ऐप इस्तेमाल कर रहे हैं।"],
+shareApp:["Share this app","இந்தச் செயலியைப் பகிர்","ఈ యాప్‌ను పంచుకోండి","ಈ ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ","ഈ ആപ്പ് പങ്കിടുക","यह ऐप साझा करें"],
+bkT:["Save and move your names","பெயர்களைச் சேமி, மாற்று","పేర్లను సేవ్ చేయండి, తరలించండి","ಹೆಸರುಗಳನ್ನು ಉಳಿಸಿ, ವರ್ಗಾಯಿಸಿ","പേരുകൾ സൂക്ഷിക്കുക, മാറ്റുക","नाम सहेजें और दूसरे फ़ोन पर ले जाएँ"],
+bkP:["Your saved names stay on this device and are there every time you open the app. To use them on another phone or laptop, make a backup code, send it to yourself, and paste it there.","சேமித்த பெயர்கள் இந்தச் சாதனத்தில் இருக்கும்; ஒவ்வொரு முறை திறக்கும்போதும் கிடைக்கும். வேறு போன் அல்லது லேப்டாப்பில் பயன்படுத்த, காப்பு குறியீட்டை உருவாக்கி உங்களுக்கே அனுப்பி அங்கே ஒட்டவும்.","సేవ్ చేసిన పేర్లు ఈ పరికరంలో ఉంటాయి; ప్రతిసారి యాప్ తెరిచినప్పుడు కనిపిస్తాయి. మరో ఫోన్ లేదా ల్యాప్‌టాప్‌లో వాడాలంటే బ్యాకప్ కోడ్ చేసి మీకే పంపి అక్కడ అతికించండి.","ಉಳಿಸಿದ ಹೆಸರುಗಳು ಈ ಸಾಧನದಲ್ಲಿರುತ್ತವೆ; ಪ್ರತಿ ಬಾರಿ ಆ್ಯಪ್ ತೆರೆದಾಗ ಸಿಗುತ್ತವೆ. ಬೇರೆ ಫೋನ್ ಅಥವಾ ಲ್ಯಾಪ್‌ಟಾಪ್‌ನಲ್ಲಿ ಬಳಸಲು ಬ್ಯಾಕಪ್ ಕೋಡ್ ಮಾಡಿ ನಿಮಗೇ ಕಳುಹಿಸಿ ಅಲ್ಲಿ ಅಂಟಿಸಿ.","സൂക്ഷിച്ച പേരുകൾ ഈ ഉപകരണത്തിൽ ഉണ്ടാകും; ഓരോ തവണ ആപ്പ് തുറക്കുമ്പോഴും ലഭിക്കും. മറ്റൊരു ഫോണിലോ ലാപ്ടോപ്പിലോ ഉപയോഗിക്കാൻ ബാക്കപ്പ് കോഡ് ഉണ്ടാക്കി സ്വയം അയച്ച് അവിടെ പേസ്റ്റ് ചെയ്യുക.","सहेजे गए नाम इसी डिवाइस पर रहते हैं और हर बार ऐप खोलने पर मिलते हैं। दूसरे फ़ोन या लैपटॉप पर उपयोग के लिए बैकअप कोड बनाएँ, खुद को भेजें और वहाँ चिपकाएँ।"],
+bkCopy:["Make backup code","காப்பு குறியீடு உருவாக்கு","బ్యాకప్ కోడ్ చేయండి","ಬ್ಯಾಕಪ್ ಕೋಡ್ ಮಾಡಿ","ബാക്കപ്പ് കോഡ് ഉണ്ടാക്കുക","बैकअप कोड बनाएँ"],
+bkRestore:["Restore from code","குறியீட்டிலிருந்து மீட்டெடு","కోడ్ నుండి పునరుద్ధరించండి","ಕೋಡ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ","കോഡിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക","कोड से वापस लाएँ"],
+bkOk:["Backup code made and copied. Keep it somewhere safe.","காப்பு குறியீடு உருவாக்கி நகலெடுக்கப்பட்டது. பத்திரமாக வைத்துக்கொள்ளுங்கள்.","బ్యాకప్ కోడ్ తయారై కాపీ అయింది. భద్రంగా ఉంచండి.","ಬ್ಯಾಕಪ್ ಕೋಡ್ ಮಾಡಿ ನಕಲಿಸಲಾಗಿದೆ. ಸುರಕ್ಷಿತವಾಗಿಡಿ.","ബാക്കപ്പ് കോഡ് ഉണ്ടാക്കി പകർത്തി. സുരക്ഷിതമായി സൂക്ഷിക്കുക.","बैकअप कोड बन गया और कॉपी हो गया। इसे सुरक्षित रखें।"],
+bkDone:["Restored. Your names are back.","மீட்டெடுக்கப்பட்டது. உங்கள் பெயர்கள் திரும்பி வந்தன.","పునరుద్ధరించబడింది. మీ పేర్లు తిరిగి వచ్చాయి.","ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಹೆಸರುಗಳು ಮರಳಿ ಬಂದಿವೆ.","പുനഃസ്ഥാപിച്ചു. നിങ്ങളുടെ പേരുകൾ തിരിച്ചെത്തി.","वापस आ गया। आपके नाम लौट आए हैं।"],
+bkBad:["That code does not look right. Please paste the whole code.","இந்தக் குறியீடு சரியில்லை. முழுக் குறியீட்டையும் ஒட்டவும்.","ఈ కోడ్ సరిగా లేదు. పూర్తి కోడ్ అతికించండి.","ಈ ಕೋಡ್ ಸರಿಯಿಲ್ಲ. ಪೂರ್ಣ ಕೋಡ್ ಅಂಟಿಸಿ.","ഈ കോഡ് ശരിയല്ല. മുഴുവൻ കോഡും പേസ്റ്റ് ചെയ്യുക.","यह कोड सही नहीं लग रहा। पूरा कोड चिपकाएँ।"],
+famT:["Everyone today","இன்று அனைவரும்","ఈ రోజు అందరూ","ಇಂದು ಎಲ್ಲರೂ","ഇന്ന് എല്ലാവരും","आज सब"],
+famSub:["tap a name to open","பெயரைத் தொடவும்","పేరు తాకండి","ಹೆಸರು ಒತ್ತಿ","പേരിൽ തൊടുക","नाम छुएँ"],
+disc:["Traditional guidance, not a guarantee.","பாரம்பரிய வழிகாட்டல், உறுதிமொழி அல்ல.","సంప్రదాయ మార్గదర్శకం, హామీ కాదు.","ಸಾಂಪ್ರದಾಯಿಕ ಮಾರ್ಗದರ್ಶನ, ಖಾತರಿಯಲ್ಲ.","പരമ്പരാഗത മാർഗ്ഗനിർദ്ദേശം, ഉറപ്പല്ല.","पारंपरिक मार्गदर्शन, गारंटी नहीं।"],
+calT:["Calendar","நாள்காட்டி","క్యాలెండర్","ಕ್ಯಾಲೆಂಡರ್","കലണ്ടർ","कैलेंडर"],
+prevM:["Previous month","முந்தைய மாதம்","గత నెల","ಹಿಂದಿನ ತಿಂಗಳು","മുൻ മാസം","पिछला महीना"],
+nextM:["Next month","அடுத்த மாதம்","తదుపరి నెల","ಮುಂದಿನ ತಿಂಗಳು","അടുത്ത മാസം","अगला महीना"],
+openDay:["Open full day","முழு நாளைத் திற","పూర్తి రోజు తెరవండి","ಪೂರ್ಣ ದಿನ ತೆರೆಯಿರಿ","മുഴുവൻ ദിവസം തുറക്കുക","पूरा दिन खोलें"],
+bestMonth:["Best days this month","இம்மாதத்தின் சிறந்த நாட்கள்","ఈ నెలలో ఉత్తమ రోజులు","ಈ ತಿಂಗಳ ಉತ್ತಮ ದಿನಗಳು","ഈ മാസത്തെ മികച്ച ദിവസങ്ങൾ","इस महीने के सबसे अच्छे दिन"],
+expT:["Add to your calendar","உங்கள் நாள்காட்டியில் சேர்","మీ క్యాలెండర్‌కు జోడించండి","ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ","നിങ്ങളുടെ കലണ്ടറിൽ ചേർക്കുക","अपने कैलेंडर में जोड़ें"],
+expP:["Download your good times as a calendar file and import it into Google, Apple or Outlook calendar. Make a new calendar for it and colour it green. These events never mark you as busy.","உங்கள் நல்ல நேரங்களை நாள்காட்டிக் கோப்பாகப் பதிவிறக்கி Google, Apple அல்லது Outlook நாள்காட்டியில் சேருங்கள். தனி நாள்காட்டி உருவாக்கி பச்சை நிறம் கொடுங்கள். இவை உங்களை பிஸியாகக் காட்டாது.","మీ మంచి సమయాలను క్యాలెండర్ ఫైల్‌గా డౌన్‌లోడ్ చేసి Google, Apple లేదా Outlook క్యాలెండర్‌లో చేర్చండి. దానికి కొత్త క్యాలెండర్ చేసి ఆకుపచ్చ రంగు ఇవ్వండి. ఇవి మిమ్మల్ని బిజీగా చూపవు.","ನಿಮ್ಮ ಒಳ್ಳೆಯ ಸಮಯಗಳನ್ನು ಕ್ಯಾಲೆಂಡರ್ ಫೈಲ್ ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ Google, Apple ಅಥವಾ Outlook ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ. ಅದಕ್ಕೆ ಹೊಸ ಕ್ಯಾಲೆಂಡರ್ ಮಾಡಿ ಹಸಿರು ಬಣ್ಣ ಕೊಡಿ. ಇವು ನಿಮ್ಮನ್ನು ಬ್ಯುಸಿ ಎಂದು ತೋರಿಸುವುದಿಲ್ಲ.","നിങ്ങളുടെ നല്ല സമയങ്ങൾ കലണ്ടർ ഫയലായി ഡൗൺലോഡ് ചെയ്ത് Google, Apple അല്ലെങ്കിൽ Outlook കലണ്ടറിൽ ചേർക്കുക. അതിന് പുതിയ കലണ്ടർ ഉണ്ടാക്കി പച്ച നിറം നൽകുക. ഇവ നിങ്ങളെ തിരക്കിലായി കാണിക്കില്ല.","अपने अच्छे समय को कैलेंडर फ़ाइल के रूप में डाउनलोड करें और Google, Apple या Outlook कैलेंडर में जोड़ें। इसके लिए नया कैलेंडर बनाकर हरा रंग दें। ये आपको व्यस्त नहीं दिखाते।"],
+expRem:["Remind me 10 minutes before","10 நிமிடம் முன் நினைவூட்டு","10 నిమిషాల ముందు గుర్తు చేయండి","10 ನಿಮಿಷ ಮೊದಲು ನೆನಪಿಸಿ","10 മിനിറ്റ് മുമ്പ് ഓർമ്മിപ്പിക്കുക","10 मिनट पहले याद दिलाएँ"],
+expSlow:["Also add slow times (grey)","மெதுவான நேரங்களையும் சேர் (சாம்பல்)","నెమ్మది సమయాలు కూడా జోడించండి (బూడిద)","ನಿಧಾನ ಸಮಯಗಳನ್ನೂ ಸೇರಿಸಿ (ಬೂದು)","മന്ദ സമയങ്ങളും ചേർക്കുക (ചാരനിറം)","धीमे समय भी जोड़ें (धूसर)"],
+expRange:["How far ahead","எவ்வளவு நாட்கள்","ఎంత ముందుకు","ಎಷ್ಟು ಮುಂದೆ","എത്ര ദിവസം","कितने दिन आगे"],
+exp30:["30 days","30 நாட்கள்","30 రోజులు","30 ದಿನಗಳು","30 ദിവസം","30 दिन"],
+exp60:["60 days","60 நாட்கள்","60 రోజులు","60 ದಿನಗಳು","60 ദിവസം","60 दिन"],
+expBtn:["Download calendar file","நாள்காட்டிக் கோப்பைப் பதிவிறக்கு","క్యాలెండర్ ఫైల్ డౌన్‌లోడ్","ಕ್ಯಾಲೆಂಡರ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್","കലണ്ടർ ഫയൽ ഡൗൺലോഡ്","कैलेंडर फ़ाइल डाउनलोड"],
+expDone:["events saved.","நிகழ்வுகள் சேமிக்கப்பட்டன.","ఈవెంట్‌లు సేవ్ అయ్యాయి.","ಈವೆಂಟ್‌ಗಳು ಉಳಿಸಲಾಗಿದೆ.","ഇവന്റുകൾ സേവ് ചെയ്തു.","इवेंट सहेजे गए।"],
+expHow:["Open the file to add them. In Google Calendar on a computer: Settings, then Import & export.","சேர்க்க கோப்பைத் திறக்கவும். கணினியில் Google Calendar: Settings, பிறகு Import & export.","జోడించడానికి ఫైల్ తెరవండి. కంప్యూటర్‌లో Google Calendar: Settings, తర్వాత Import & export.","ಸೇರಿಸಲು ಫೈಲ್ ತೆರೆಯಿರಿ. ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Google Calendar: Settings, ನಂತರ Import & export.","ചേർക്കാൻ ഫയൽ തുറക്കുക. കമ്പ്യൂട്ടറിൽ Google Calendar: Settings, പിന്നെ Import & export.","जोड़ने के लिए फ़ाइल खोलें। कंप्यूटर पर Google Calendar: Settings, फिर Import & export।"],
+expNone:["No upcoming good times to add.","சேர்க்க நல்ல நேரங்கள் இல்லை.","జోడించడానికి మంచి సమయాలు లేవు.","ಸೇರಿಸಲು ಒಳ್ಳೆಯ ಸಮಯಗಳಿಲ್ಲ.","ചേർക്കാൻ നല്ല സമയങ്ങളില്ല.","जोड़ने के लिए कोई अच्छा समय नहीं।"],
+tabToday:["Today","இன்று","ఈ రోజు","ಇಂದು","ഇന്ന്","आज"],
+tabPlan:["Calendar","நாள்காட்டி","క్యాలెండర్","ಕ್ಯಾಲೆಂಡರ್","കലണ്ടർ","कैलेंडर"],
+tabDay:["Day","நாள்","రోజు","ದಿನ","ദിനം","दिन"],
+tabLearn:["Learn","அறிய","తెలుసుకో","ತಿಳಿ","അറിയാൻ","जानें"],
+tabMe:["Me","நான்","నేను","ನಾನು","ഞാൻ","मैं"],
+textSize:["Text size","எழுத்து அளவு","అక్షరాల పరిమాణం","ಅಕ್ಷರದ ಗಾತ್ರ","അക്ഷര വലിപ്പം","अक्षर का आकार"],
+starToday:["Star today","இன்றைய நட்சத்திரம்","ఈ రోజు నక్షత్రం","ಇಂದಿನ ನಕ್ಷತ್ರ","ഇന്നത്തെ നക്ഷത്രം","आज का नक्षत्र"],
+faqT:["Common questions","பொதுவான கேள்விகள்","సాధారణ ప్రశ్నలు","ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು","സാധാരണ ചോദ്യങ്ങൾ","आम सवाल"],
+q1:["Is the “Dying” time dangerous?","“மரணம்” நேரம் ஆபத்தா?","“మరణం” సమయం ప్రమాదమా?","“ಮರಣ” ಸಮಯ ಅಪಾಯವೇ?","“മരണം” സമയം അപകടകരമാണോ?","क्या “मृत्यु” समय ख़तरनाक है?"],
+a1:["No. It only means your bird is weakest then, so it is a poor time to start big things. Use it for rest, prayer and routine work. It is not a warning of harm.","இல்லை. அந்நேரத்தில் உங்கள் பறவை மிகவும் பலவீனம் என்பதே பொருள்; பெரிய காரியங்களைத் தொடங்க ஏற்றதல்ல. ஓய்வு, வழிபாடு, வழக்கமான வேலைகளுக்குப் பயன்படுத்துங்கள். இது ஆபத்தின் எச்சரிக்கை அல்ல.","కాదు. ఆ సమయంలో మీ పక్షి అత్యంత బలహీనంగా ఉంటుందని మాత్రమే అర్థం; పెద్ద పనులు మొదలుపెట్టడానికి అనువుకాదు. విశ్రాంతి, ప్రార్థన, రోజువారీ పనులకు వాడండి. ఇది హాని హెచ్చరిక కాదు.","ಅಲ್ಲ. ಆ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಪಕ್ಷಿ ಅತ್ಯಂತ ದುರ್ಬಲ ಎಂದಷ್ಟೇ ಅರ್ಥ; ದೊಡ್ಡ ಕೆಲಸ ಆರಂಭಿಸಲು ಸೂಕ್ತವಲ್ಲ. ವಿಶ್ರಾಂತಿ, ಪ್ರಾರ್ಥನೆ, ದಿನನಿತ್ಯದ ಕೆಲಸಕ್ಕೆ ಬಳಸಿ. ಇದು ಹಾನಿಯ ಎಚ್ಚರಿಕೆಯಲ್ಲ.","അല്ല. ആ സമയത്ത് നിങ്ങളുടെ പക്ഷി ഏറ്റവും ദുർബലമാണ് എന്നേ അർത്ഥമുള്ളൂ; വലിയ കാര്യങ്ങൾ തുടങ്ങാൻ അനുയോജ്യമല്ല. വിശ്രമം, പ്രാർത്ഥന, പതിവ് ജോലികൾക്ക് ഉപയോഗിക്കുക. ഇത് ദോഷത്തിന്റെ മുന്നറിയിപ്പല്ല.","नहीं। इसका अर्थ बस इतना है कि उस समय आपका पक्षी सबसे कमज़ोर है, इसलिए बड़े काम शुरू करना ठीक नहीं। आराम, पूजा और रोज़ के काम करें। यह नुकसान की चेतावनी नहीं है।"],
+q2:["How is my bird found?","என் பறவை எப்படிக் கண்டறியப்படுகிறது?","నా పక్షిని ఎలా కనుగొంటారు?","ನನ್ನ ಪಕ್ಷಿಯನ್ನು ಹೇಗೆ ಕಂಡುಹಿಡಿಯುತ್ತಾರೆ?","എന്റെ പക്ഷിയെ എങ്ങനെ കണ്ടെത്തുന്നു?","मेरा पक्षी कैसे पता चलता है?"],
+a2:["From your birth star plus whether you were born in the waxing or waning moon. The star alone is not enough. If you do not know your star, the first sound of your name can be used.","உங்கள் பிறந்த நட்சத்திரமும், வளர்பிறையா தேய்பிறையா என்பதும் சேர்ந்து தீர்மானிக்கும். நட்சத்திரம் மட்டும் போதாது. நட்சத்திரம் தெரியாவிட்டால் பெயரின் முதல் ஒலியைப் பயன்படுத்தலாம்.","మీ జన్మ నక్షత్రం, శుక్ల లేదా కృష్ణ పక్షం కలిపి నిర్ణయిస్తాయి. నక్షత్రం ఒక్కటే చాలదు. నక్షత్రం తెలియకపోతే పేరులోని మొదటి శబ్దం వాడవచ్చు.","ನಿಮ್ಮ ಜನ್ಮ ನಕ್ಷತ್ರ ಮತ್ತು ಶುಕ್ಲ ಅಥವಾ ಕೃಷ್ಣ ಪಕ್ಷ ಸೇರಿ ನಿರ್ಧರಿಸುತ್ತವೆ. ನಕ್ಷತ್ರ ಮಾತ್ರ ಸಾಕಾಗುವುದಿಲ್ಲ. ನಕ್ಷತ್ರ ತಿಳಿಯದಿದ್ದರೆ ಹೆಸರಿನ ಮೊದಲ ಧ್ವನಿ ಬಳಸಬಹುದು.","ജന്മനക്ഷത്രവും ശുക്ലപക്ഷമോ കൃഷ്ണപക്ഷമോ എന്നതും ചേർന്ന് നിർണ്ണയിക്കുന്നു. നക്ഷത്രം മാത്രം മതിയാകില്ല. നക്ഷത്രം അറിയില്ലെങ്കിൽ പേരിന്റെ ആദ്യ ശബ്ദം ഉപയോഗിക്കാം.","जन्म नक्षत्र और शुक्ल या कृष्ण पक्ष, दोनों मिलकर तय करते हैं। केवल नक्षत्र काफ़ी नहीं। नक्षत्र न पता हो तो नाम की पहली ध्वनि से देखा जा सकता है।"],
+q3:["Is this the same as Hora or Choghadiya?","இது ஹோரை அல்லது சௌகடியா போலவா?","ఇది హోర లేదా చౌఘడియా లాంటిదేనా?","ಇದು ಹೋರಾ ಅಥವಾ ಚೌಘಡಿಯಾ ಅದೇ ಆಗಿದೆಯೇ?","ഇത് ഹോര/ചൗഘഡിയ തന്നെയാണോ?","क्या यह होरा या चौघड़िया जैसा है?"],
+a3:["No. Hora and Choghadiya are the same for everyone. Pancha Pakshi is personal: it depends on your own bird, so two people can have different good times at the same moment.","இல்லை. ஹோரை, சௌகடியா எல்லோருக்கும் ஒன்றே. பஞ்சபட்சி தனிப்பட்டது; உங்கள் பறவையைப் பொறுத்தது. எனவே ஒரே நேரத்தில் இருவருக்கு வேறு பலன் இருக்கலாம்.","కాదు. హోర, చౌఘడియా అందరికీ ఒకేలా ఉంటాయి. పంచపక్షి వ్యక్తిగతం; మీ పక్షిపై ఆధారపడుతుంది, కాబట్టి ఒకే సమయంలో ఇద్దరికి వేర్వేరు ఫలితాలు ఉండవచ్చు.","ಅಲ್ಲ. ಹೋರಾ, ಚೌಘಡಿಯಾ ಎಲ್ಲರಿಗೂ ಒಂದೇ. ಪಂಚಪಕ್ಷಿ ವೈಯಕ್ತಿಕ; ನಿಮ್ಮ ಪಕ್ಷಿಯನ್ನು ಅವಲಂಬಿಸಿದೆ, ಆದ್ದರಿಂದ ಒಂದೇ ಸಮಯದಲ್ಲಿ ಇಬ್ಬರಿಗೆ ಬೇರೆ ಫಲ ಇರಬಹುದು.","അല്ല. ഹോരയും ചൗഘഡിയയും എല്ലാവർക്കും ഒരുപോലെയാണ്. പഞ്ചപക്ഷി വ്യക്തിപരമാണ്; നിങ്ങളുടെ പക്ഷിയെ ആശ്രയിക്കുന്നു, അതിനാൽ ഒരേ സമയം രണ്ടുപേർക്ക് വ്യത്യസ്ത ഫലം ഉണ്ടാകാം.","नहीं। होरा और चौघड़िया सबके लिए एक जैसे होते हैं। पंचपक्षी व्यक्तिगत है और आपके पक्षी पर निर्भर है, इसलिए एक ही समय दो लोगों के लिए अलग हो सकता है।"],
+q4:["How exact are the times?","நேரங்கள் எவ்வளவு துல்லியம்?","సమయాలు ఎంత ఖచ్చితం?","ಸಮಯಗಳು ಎಷ್ಟು ನಿಖರ?","സമയങ്ങൾ എത്ര കൃത്യം?","समय कितने सटीक हैं?"],
+a4:["Times follow the real sunrise and sunset of your city, so pick the nearest one. They are good to a few minutes. If the app warns that your star is near a boundary, please confirm it from your horoscope.","நேரங்கள் உங்கள் நகரத்தின் உண்மையான சூரிய உதய, அஸ்தமனத்தைப் பின்பற்றுகின்றன; அருகிலுள்ள நகரைத் தேர்ந்தெடுங்கள். சில நிமிடங்கள் வரை சரியாக இருக்கும். நட்சத்திர எல்லைக்கு அருகில் என்று எச்சரித்தால் ஜாதகத்தில் உறுதிசெய்யுங்கள்.","సమయాలు మీ నగరంలోని నిజమైన సూర్యోదయ, అస్తమయాలను అనుసరిస్తాయి; దగ్గరి నగరాన్ని ఎంచుకోండి. కొన్ని నిమిషాల వరకు ఖచ్చితం. నక్షత్రం సరిహద్దులో ఉందని హెచ్చరిస్తే జాతకంలో నిర్ధారించుకోండి.","ಸಮಯಗಳು ನಿಮ್ಮ ನಗರದ ನಿಜವಾದ ಸೂರ್ಯೋದಯ, ಸೂರ್ಯಾಸ್ತವನ್ನು ಅನುಸರಿಸುತ್ತವೆ; ಹತ್ತಿರದ ನಗರ ಆರಿಸಿ. ಕೆಲವು ನಿಮಿಷಗಳವರೆಗೆ ನಿಖರ. ನಕ್ಷತ್ರ ಗಡಿಯ ಹತ್ತಿರ ಎಂದು ಎಚ್ಚರಿಸಿದರೆ ಜಾತಕದಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.","സമയങ്ങൾ നിങ്ങളുടെ നഗരത്തിലെ യഥാർത്ഥ സൂര്യോദയ-അസ്തമയത്തെ പിന്തുടരുന്നു; അടുത്ത നഗരം തിരഞ്ഞെടുക്കുക. ഏതാനും മിനിറ്റുകൾ വരെ കൃത്യം. നക്ഷത്രം അതിരിനടുത്താണെന്ന് മുന്നറിയിപ്പ് വന്നാൽ ജാതകത്തിൽ ഉറപ്പാക്കുക.","समय आपके शहर के असली सूर्योदय-सूर्यास्त पर आधारित हैं, इसलिए निकटतम शहर चुनें। ये कुछ मिनट तक सही हैं। यदि ऐप चेतावनी दे कि नक्षत्र सीमा के पास है, तो कुंडली से पुष्टि करें।"],
+q5:["Is it a guarantee?","இது உறுதிமொழியா?","ఇది హామీనా?","ಇದು ಖಾತರಿಯೇ?","ഇത് ഉറപ്പാണോ?","क्या यह गारंटी है?"],
+a5:["No. It is traditional guidance from an old book, not a promise. Use it as a gentle help for planning, and use your own judgement and good advice for big life decisions.","இல்லை. இது பழைய நூலின் பாரம்பரிய வழிகாட்டல், உறுதிமொழி அல்ல. திட்டமிட உதவும் துணையாக மட்டும் எடுங்கள்; பெரிய வாழ்க்கை முடிவுகளுக்கு உங்கள் விவேகத்தையும் நல்ல ஆலோசனையையும் நாடுங்கள்.","కాదు. ఇది పాత గ్రంథం నుండి సంప్రదాయ మార్గదర్శకం, హామీ కాదు. ప్రణాళికకు సహాయంగా వాడండి; పెద్ద జీవిత నిర్ణయాలకు మీ వివేకం, మంచి సలహా వాడండి.","ಅಲ್ಲ. ಇದು ಹಳೆಯ ಗ್ರಂಥದ ಸಾಂಪ್ರದಾಯಿಕ ಮಾರ್ಗದರ್ಶನ, ಖಾತರಿಯಲ್ಲ. ಯೋಜನೆಗೆ ಸಹಾಯವಾಗಿ ಬಳಸಿ; ದೊಡ್ಡ ಜೀವನ ನಿರ್ಧಾರಗಳಿಗೆ ನಿಮ್ಮ ವಿವೇಕ, ಒಳ್ಳೆಯ ಸಲಹೆ ಬಳಸಿ.","അല്ല. ഇത് പഴയ ഗ്രന്ഥത്തിലെ പരമ്പരാഗത മാർഗ്ഗനിർദ്ദേശമാണ്, ഉറപ്പല്ല. ആസൂത്രണത്തിന് സഹായമായി ഉപയോഗിക്കുക; വലിയ ജീവിത തീരുമാനങ്ങൾക്ക് സ്വന്തം വിവേകവും നല്ല ഉപദേശവും ഉപയോഗിക്കുക.","नहीं। यह पुरानी पुस्तक का पारंपरिक मार्गदर्शन है, वादा नहीं। इसे योजना में हल्की मदद की तरह लें और बड़े जीवन-फ़ैसलों में अपनी समझ और अच्छी सलाह का सहारा लें।"],
+chartB:["Day chart","நாள் அட்டவணை","రోజు పట్టిక","ದಿನದ ಪಟ್ಟಿ","ദിവസ പട്ടിക","दिन की तालिका"],
+gps:["📍 My location","📍 என் இருப்பிடம்","📍 నా స్థానం","📍 ನನ್ನ ಸ್ಥಳ","📍 എന്റെ സ്ഥാനം","📍 मेरा स्थान"],
+gpsFail:["Could not get your location. Please pick a city.","இருப்பிடம் கிடைக்கவில்லை. நகரைத் தேர்ந்தெடுக்கவும்.","స్థానం దొరకలేదు. నగరాన్ని ఎంచుకోండి.","ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ನಗರ ಆರಿಸಿ.","സ്ഥാനം ലഭിച്ചില്ല. നഗരം തിരഞ്ഞെടുക്കുക.","स्थान नहीं मिला। कृपया शहर चुनें।"]
+};
+const U=k=>{const a=D[k];return a?(a[li()]||a[0]):k};
+const NM={
+bird:{V:["Hawk","வல்லூறு","డేగ","ಗಿಡುಗ","പരുന്ത്","बाज़"],O:["Owl","ஆந்தை","గుడ్లగూబ","ಗೂಬೆ","മൂങ്ങ","उल्लू"],C:["Crow","காகம்","కాకి","ಕಾಗೆ","കാക്ക","कौआ"],H:["Hen","கோழி","కోడి","ಕೋಳಿ","കോഴി","मुर्गी"],P:["Peacock","மயில்","నెమలి","ನವಿಲು","മയിൽ","मोर"]},
+state:{eat:["Eating","ஊண்","భోజనం","ಆಹಾರ","ഭക്ഷണം","भोजन"],walk:["Walking","நடை","నడక","ನಡೆ","നടത്തം","चलना"],rule:["Ruling","அரசு","పాలన","ಆಳ್ವಿಕೆ","ഭരണം","राज"],sleep:["Sleeping","துயில்","నిద్ర","ನಿದ್ರೆ","ഉറക്കം","निद्रा"],die:["Dying","மரணம்","మరణం","ಮರಣ","മരണം","मृत्यु"]},
+wd:[["Sunday","ஞாயிறு","ఆదివారం","ಭಾನುವಾರ","ഞായർ","रविवार"],["Monday","திங்கள்","సోమవారం","ಸೋಮವಾರ","തിങ്കൾ","सोमवार"],["Tuesday","செவ்வாய்","మంగళవారం","ಮಂಗಳವಾರ","ചൊവ്വ","मंगलवार"],["Wednesday","புதன்","బుధవారం","ಬುಧವಾರ","ബുധൻ","बुधवार"],["Thursday","வியாழன்","గురువారం","ಗುರುವಾರ","വ്യാഴം","गुरुवार"],["Friday","வெள்ளி","శుక్రవారం","ಶುಕ್ರವಾರ","വെള്ളി","शुक्रवार"],["Saturday","சனி","శనివారం","ಶನಿವಾರ","ശനി","शनिवार"]],
+city:{Bangalore:["Bangalore","பெங்களூர்","బెంగళూరు","ಬೆಂಗಳೂರು","ബെംഗളൂരു","बेंगलुरु"],Nagercoil:["Nagercoil","நாகர்கோவில்","నాగర్‌కోయిల్","ನಾಗರಕೋಯಿಲ್","നാഗർകോവിൽ","नागरकोइल"],Chennai:["Chennai","சென்னை","చెన్నై","ಚೆನ್ನೈ","ചെന്നൈ","चेन्नई"],Madurai:["Madurai","மதுரை","మధురై","ಮಧುರೈ","മധുര","मदुरै"],Coimbatore:["Coimbatore","கோயம்புத்தூர்","కోయంబత్తూరు","ಕೊಯಮತ್ತೂರು","കോയമ്പത്തൂർ","कोयंबटूर"],Hyderabad:["Hyderabad","ஹைதராபாத்","హైదరాబాద్","ಹೈದರಾಬಾದ್","ഹൈദരാബാദ്","हैदराबाद"],Mumbai:["Mumbai","மும்பை","ముంబై","ಮುಂಬೈ","മുംബൈ","मुंबई"],Delhi:["Delhi","டெல்லி","ఢిల్లీ","ದೆಹಲಿ","ഡൽഹി","दिल्ली"]},
+star:[
+"அசுவினி|Ashwini|అశ్విని|ಅಶ್ವಿನಿ|അശ്വതി|अश्विनी","பரணி|Bharani|భరణి|ಭರಣಿ|ഭരണി|भरणी","கார்த்திகை|Krittika|కృత్తిక|ಕೃತ್ತಿಕೆ|കാർത്തിക|कृत्तिका","ரோகிணி|Rohini|రోహిణి|ರೋಹಿಣಿ|രോഹിണി|रोहिणी","மிருகசீரிடம்|Mrigashira|మృగశిర|ಮೃಗಶಿರ|മകയിരം|मृगशिरा","திருவாதிரை|Ardra|ఆరుద్ర|ಆರಿದ್ರಾ|തിരുവാതിര|आर्द्रा","புனர்பூசம்|Punarvasu|పునర్వసు|ಪುನರ್ವಸು|പുണർതം|पुनर्वसु","பூசம்|Pushya|పుష్యమి|ಪುಷ್ಯ|പൂയം|पुष्य","ஆயில்யம்|Ashlesha|ఆశ్లేష|ಆಶ್ಲೇಷ|ആയില്യം|आश्लेषा","மகம்|Magha|మఘ|ಮಘ|മകം|मघा","பூரம்|Purva Phalguni|పుబ్బ|ಪುಬ್ಬ|പൂരം|पूर्वाफाल्गुनी","உத்திரம்|Uttara Phalguni|ఉత్తర|ಉತ್ತರ|ഉത്രം|उत्तराफाल्गुनी","அஸ்தம்|Hasta|హస్త|ಹಸ್ತ|അത്തം|हस्त","சித்திரை|Chitra|చిత్త|ಚಿತ್ತಾ|ചിത്തിര|चित्रा","சுவாதி|Swati|స్వాతి|ಸ್ವಾತಿ|ചോതി|स्वाति","விசாகம்|Vishakha|విశాఖ|ವಿಶಾಖ|വിശാഖം|विशाखा","அனுஷம்|Anuradha|అనూరాధ|ಅನೂರಾಧ|അനിഴം|अनुराधा","கேட்டை|Jyeshtha|జ్యేష్ఠ|ಜ್ಯೇಷ್ಠ|തൃക്കേട്ട|ज्येष्ठा","மூலம்|Mula|మూల|ಮೂಲ|മൂലം|मूल","பூராடம்|Purva Ashadha|పూర్వాషాఢ|ಪೂರ್ವಾಷಾಢ|പൂരാടം|पूर्वाषाढ़ा","உத்திராடம்|Uttara Ashadha|ఉత్తరాషాఢ|ಉತ್ತರಾಷಾಢ|ഉത്രാടം|उत्तराषाढ़ा","திருவோணம்|Shravana|శ్రవణం|ಶ್ರವಣ|തിരുവോണം|श्रवण","அவிட்டம்|Dhanishta|ధనిష్ఠ|ಧನಿಷ್ಠ|അവിട്ടം|धनिष्ठा","சதயம்|Shatabhisha|శతభిషం|ಶತಭಿಷ|ചതയം|शतभिषा","பூரட்டாதி|Purva Bhadrapada|పూర్వాభాద్ర|ಪೂರ್ವಾಭಾದ್ರ|പൂരുരുട്ടാതി|पूर्वाभाद्रपद","உத்திரட்டாதி|Uttara Bhadrapada|ఉత్తరాభాద్ర|ಉತ್ತರಾಭಾದ್ರ|ഉത്രട്ടാതി|उत्तराभाद्रपद","ரேவதி|Revati|రేవతి|ರೇವತಿ|രേവതി|रेवती"].map(s=>{const a=s.split('|');return [a[1],a[0],a[2],a[3],a[4],a[5]]})
+};
+const nBird=b=>NM.bird[b][li()],nState=s=>NM.state[s][li()],nWd=i=>NM.wd[i][li()],nStar=i=>NM.star[i][li()],nCity=c=>NM.city[c]?NM.city[c][li()]:c;
+// secondary label: Tamil when English is chosen, English otherwise
+const secB=b=>lang==='en'?NM.bird[b][1]:NM.bird[b][0];
+// ---- Pancha Pakshi core (data from போகர் பஞ்சபட்சி சாஸ்திரம், RMRL 1934 scan) ----
+const BIRDS = {
+  V: { ta: 'வல்லூறு', en: 'Hawk', icon: '🦅' },
+  O: { ta: 'ஆந்தை', en: 'Owl', icon: '🦉' },
+  C: { ta: 'காகம்', en: 'Crow', icon: '🐦‍⬛' },
+  H: { ta: 'கோழி', en: 'Hen', icon: '🐓' },
+  P: { ta: 'மயில்', en: 'Peacock', icon: '🦚' },
+};
+const STATES = {
+  eat:   { ta: 'ஊண்',   en: 'Eating',   rank: 4 },
+  walk:  { ta: 'நடை',   en: 'Walking',  rank: 3 },
+  rule:  { ta: 'அரசு',  en: 'Ruling',   rank: 5 },
+  sleep: { ta: 'துயில்', en: 'Sleeping', rank: 2 },
+  die:   { ta: 'மரணம்', en: 'Dying',    rank: 1 },
+};
+const SUBCYCLE = ['eat', 'walk', 'rule', 'sleep', 'die'];
+
+// Column order (state of each column), bird in each column for the base row,
+// duration (nazhigai, sum = 6) of each state, and per-weekday row offset (0=Sun..6=Sat).
+// Next period's row = previous row shifted one column to the right.
+const OFF_WX = { 0: 0, 2: 0, 6: 1, 5: 2, 4: 3, 1: 4, 3: 4 };
+const CFG = {
+  wx: {
+    day:   { cols: ['eat', 'walk', 'rule', 'sleep', 'die'], base: ['V', 'O', 'C', 'H', 'P'],
+             dur: { eat: 1.5, walk: 1.25, rule: 2, sleep: 0.75, die: 0.5 }, off: OFF_WX },
+    night: { cols: ['eat', 'rule', 'die', 'walk', 'sleep'], base: ['C', 'V', 'H', 'O', 'P'],
+             dur: { eat: 1.25, walk: 1.25, rule: 1, sleep: 1, die: 1.5 }, off: { 0: 0, 2: 0, 4: 1, 6: 2, 1: 3, 3: 3, 5: 4 } },
+  },
+  wn: {
+    day:   { cols: ['eat', 'die', 'sleep', 'rule', 'walk'], base: ['P', 'C', 'V', 'H', 'O'],
+             dur: { eat: 2, walk: 1.5, rule: 0.75, sleep: 0.5, die: 1.25 }, off: { 1: 0, 6: 0, 4: 1, 0: 2, 2: 2, 5: 3, 3: 4 } },
+    night: { cols: ['eat', 'sleep', 'walk', 'die', 'rule'], base: ['H', 'C', 'O', 'V', 'P'],
+             dur: { eat: 1.75, walk: 1.75, rule: 0.75, sleep: 0.75, die: 1 }, off: { 1: 0, 6: 0, 5: 1, 0: 2, 2: 2, 3: 3, 4: 4 } },
+  },
+};
+// bird that is "dead" for the whole weekday (படுபட்சி)
+const PADU = {
+  wx: { 0: 'O', 1: 'C', 2: 'H', 3: 'P', 4: 'V', 5: 'O', 6: 'V' },
+  wn: { 0: 'C', 1: 'O', 2: 'V', 3: 'P', 4: 'H', 5: 'P', 6: 'H' },
+};
+// first-vowel -> bird, per fortnight (அக்ஷரப் பட்சிகள்)
+const LETTER = {
+  wx: { 'அ': 'V', 'ஆ': 'V', 'இ': 'O', 'ஈ': 'O', 'உ': 'C', 'ஊ': 'C', 'எ': 'H', 'ஏ': 'H', 'ஐ': 'H', 'ஒ': 'P', 'ஓ': 'P', 'ஔ': 'P' },
+  wn: { 'அ': 'H', 'ஆ': 'H', 'இ': 'V', 'ஈ': 'V', 'உ': 'O', 'ஊ': 'O', 'எ': 'P', 'ஏ': 'P', 'ஐ': 'P', 'ஒ': 'C', 'ஓ': 'C', 'ஔ': 'C' },
+};
+const WEEKDAYS = [
+  { ta: 'ஞாயிறு', en: 'Sunday' }, { ta: 'திங்கள்', en: 'Monday' }, { ta: 'செவ்வாய்', en: 'Tuesday' },
+  { ta: 'புதன்', en: 'Wednesday' }, { ta: 'வியாழன்', en: 'Thursday' }, { ta: 'வெள்ளி', en: 'Friday' }, { ta: 'சனி', en: 'Saturday' },
+];
+
+function rowFor(kind, dn, weekday, k) {
+  const c = CFG[kind][dn];
+  const idx = (c.off[weekday] + k) % 5;
+  return c.base.map((_, col) => c.base[(col - idx + 5 * 5) % 5]);
+}
+function mainState(kind, dn, weekday, k, bird) {
+  const row = rowFor(kind, dn, weekday, k);
+  return CFG[kind][dn].cols[row.indexOf(bird)];
+}
+function subSlots(kind, dn, mainSt, startMs, endMs) {
+  const dur = CFG[kind][dn].dur;
+  const total = SUBCYCLE.reduce((a, s) => a + dur[s], 0);
+  const start = SUBCYCLE.indexOf(mainSt);
+  let t = startMs;
+  const out = [];
+  for (let i = 0; i < 5; i++) {
+    const st = SUBCYCLE[(start + i) % 5];
+    const len = (endMs - startMs) * dur[st] / total;
+    out.push({ state: st, start: t, end: t + len });
+    t += len;
+  }
+  return out;
+}
+function quality(kind, mainSt, subSt) {
+  const goodMain = mainSt === 'rule' || mainSt === 'eat' || (kind === 'wn' && mainSt === 'walk');
+  if (!goodMain) return mainSt === 'walk' ? 'ok' : 'avoid';
+  return (subSt === 'rule' || subSt === 'eat') ? 'best' : 'good';
+}
+
+// ---- astronomy ----
+const RAD = Math.PI / 180;
+const jdOf = (ms) => ms / 86400000 + 2440587.5;
+function sunTimes(y, m, d, lat, lon) {
+  // returns {rise, set} in ms (UTC epoch); m is 0-based
+  const jd = Date.UTC(y, m, d, 12) / 86400000 + 2440587.5;
+  const n = Math.round(jd - 2451545.0);
+  const Jstar = n - lon / 360;
+  const M = (357.5291 + 0.98560028 * Jstar) % 360;
+  const C = 1.9148 * Math.sin(M * RAD) + 0.02 * Math.sin(2 * M * RAD) + 0.0003 * Math.sin(3 * M * RAD);
+  const lam = (M + C + 180 + 102.9372) % 360;
+  const Jt = 2451545.0 + Jstar + 0.0053 * Math.sin(M * RAD) - 0.0069 * Math.sin(2 * lam * RAD);
+  const sinDec = Math.sin(lam * RAD) * Math.sin(23.4397 * RAD);
+  const dec = Math.asin(sinDec);
+  const cosw = (Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * sinDec) / (Math.cos(lat * RAD) * Math.cos(dec));
+  const w0 = Math.acos(Math.max(-1, Math.min(1, cosw))) / RAD;
+  const toMs = (J) => (J - 2440587.5) * 86400000;
+  return { rise: toMs(Jt - w0 / 360), set: toMs(Jt + w0 / 360) };
+}
+function elongation(ms) {
+  const d = jdOf(ms) - 2451543.5;
+  const nrm = (x) => ((x % 360) + 360) % 360;
+  // sun
+  const ws = 282.9404 + 4.70935e-5 * d, es = 0.016709 - 1.151e-9 * d, Ms = nrm(356.0470 + 0.9856002585 * d);
+  const Es = Ms + (180 / Math.PI) * es * Math.sin(Ms * RAD) * (1 + es * Math.cos(Ms * RAD));
+  const xs = Math.cos(Es * RAD) - es, ys = Math.sqrt(1 - es * es) * Math.sin(Es * RAD);
+  const lonSun = nrm(Math.atan2(ys, xs) / RAD + ws);
+  const Ls = nrm(ws + Ms);
+  // moon
+  const N = nrm(125.1228 - 0.0529538083 * d), inc = 5.1454, wm = nrm(318.0634 + 0.1643573223 * d), a = 60.2666, e = 0.0549;
+  const Mm = nrm(115.3654 + 13.0649929509 * d);
+  let E = Mm + (180 / Math.PI) * e * Math.sin(Mm * RAD) * (1 + e * Math.cos(Mm * RAD));
+  for (let i = 0; i < 5; i++) E = E - (E - (180 / Math.PI) * e * Math.sin(E * RAD) - Mm) / (1 - e * Math.cos(E * RAD));
+  const xv = a * (Math.cos(E * RAD) - e), yv = a * Math.sqrt(1 - e * e) * Math.sin(E * RAD);
+  const v = Math.atan2(yv, xv) / RAD, r = Math.sqrt(xv * xv + yv * yv);
+  const xh = r * (Math.cos(N * RAD) * Math.cos((v + wm) * RAD) - Math.sin(N * RAD) * Math.sin((v + wm) * RAD) * Math.cos(inc * RAD));
+  const yh = r * (Math.sin(N * RAD) * Math.cos((v + wm) * RAD) + Math.cos(N * RAD) * Math.sin((v + wm) * RAD) * Math.cos(inc * RAD));
+  let lonMoon = Math.atan2(yh, xh) / RAD;
+  const Lm = nrm(Mm + wm + N), D = Lm - Ls, F = Lm - N, s = (x) => Math.sin(x * RAD);
+  lonMoon += -1.274 * s(Mm - 2 * D) + 0.658 * s(2 * D) - 0.186 * s(Ms) - 0.059 * s(2 * Mm - 2 * D) - 0.057 * s(Mm - 2 * D + Ms)
+    + 0.053 * s(Mm + 2 * D) + 0.046 * s(2 * D - Ms) + 0.041 * s(Mm - Ms) - 0.035 * s(D) - 0.031 * s(Mm + Ms) - 0.015 * s(2 * F - 2 * D) + 0.011 * s(Mm - 4 * D);
+  return { el: nrm(lonMoon - lonSun), sun: lonSun, moon: nrm(lonMoon) };
+}
+function tithiAt(ms) {
+  const el = elongation(ms).el;
+  const t = Math.floor(el / 12) + 1; // 1..30
+  return { n: t, waxing: t <= 15, num: t <= 15 ? t : t - 15, el };
+}
+
+// ---- day model ----
+// opts: {lat, lon, fixed:boolean, paksha:'auto'|'wx'|'wn'}
+function buildDay(nowMs, opts) {
+  const lt = (ms) => new Date(ms);
+  const dayOf = (ms, off = 0) => { const x = lt(ms); return new Date(x.getFullYear(), x.getMonth(), x.getDate() + off); };
+  const times = (dt) => {
+    if (opts.fixed) {
+      return { rise: new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 6, 0).getTime(),
+               set: new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 18, 0).getTime() };
+    }
+    return sunTimes(dt.getFullYear(), dt.getMonth(), dt.getDate(), opts.lat, opts.lon);
+  };
+  let base = dayOf(nowMs, 0);
+  if (nowMs < times(base).rise) base = dayOf(nowMs, -1);
+  const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+  const t0 = times(base), t1 = times(next);
+  const weekday = base.getDay();
+  const tith = tithiAt(t0.rise);
+  const kind = opts.paksha === 'wx' || opts.paksha === 'wn' ? opts.paksha : (tith.waxing ? 'wx' : 'wn');
+  const periods = [];
+  const mk = (dn, s, e) => {
+    for (let k = 0; k < 5; k++) {
+      const ps = s + (e - s) * k / 5, pe = s + (e - s) * (k + 1) / 5;
+      periods.push({ dn, k, start: ps, end: pe, row: rowFor(kind, dn, weekday, k) });
+    }
+  };
+  mk('day', t0.rise, t0.set);
+  mk('night', t0.set, t1.rise);
+  return { weekday, kind, tithi: tith, sunrise: t0.rise, sunset: t0.set, nextSunrise: t1.rise, periods, autoKind: tith.waxing ? 'wx' : 'wn' };
+}
+function planFor(day, bird) {
+  return day.periods.map((p) => {
+    const st = CFG[day.kind][p.dn].cols[p.row.indexOf(bird)];
+    const subs = subSlots(day.kind, p.dn, st, p.start, p.end).map((s) => ({ ...s, q: quality(day.kind, st, s.state) }));
+    return { ...p, state: st, subs, q: quality(day.kind, st, st === 'rule' || st === 'eat' ? 'rule' : 'sleep') };
+  });
+}
+
+
+// ---- birth star (நட்சத்திரம்) ----
+const NAKS = ['அசுவினி','பரணி','கார்த்திகை','ரோகிணி','மிருகசீரிடம்','திருவாதிரை','புனர்பூசம்','பூசம்','ஆயில்யம்','மகம்','பூரம்','உத்திரம்','அஸ்தம்','சித்திரை','சுவாதி','விசாகம்','அனுஷம்','கேட்டை','மூலம்','பூராடம்','உத்திராடம்','திருவோணம்','அவிட்டம்','சதயம்','பூரட்டாதி','உத்திரட்டாதி','ரேவதி'];
+const NAK_EN = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+const NAK_GROUP_END = [4, 10, 15, 20, 26]; // last index of each of the book's 5 star groups (5,6,5,5,6 stars)
+const STAR_BIRDS = { wx: ['V', 'O', 'C', 'H', 'P'], wn: ['P', 'H', 'C', 'V', 'O'] };
+function starGroup(i) { return NAK_GROUP_END.findIndex((e) => i <= e); }
+function ayanamsaLahiri(ms) { const y = 2000 + (ms - Date.UTC(2000, 0, 1, 12)) / 31557600000; return 23.853 + (y - 2000) * 0.013969; }
+function birthStar(ms) {
+  const e = elongation(ms), sid = (((e.moon - ayanamsaLahiri(ms)) % 360) + 360) % 360;
+  const w = 360 / 27, idx = Math.floor(sid / w), into = sid - idx * w;
+  const t = tithiAt(ms);
+  return { idx, sid, into, nearEdge: Math.min(into, w - into) < 1.2, waxing: t.waxing, tithi: t.num };
+}
+function starBird(idx, waxing) { return STAR_BIRDS[waxing ? 'wx' : 'wn'][starGroup(idx)]; }
+
+
+// ---- friends / enemies (சத்துரு மித்துரு), book p.159 ----
+const FOE = {
+  wx: { V: 'CH', O: 'PH', C: 'VP', H: 'VO', P: 'OC' },
+  wn: { V: 'OH', O: 'VP', C: 'PH', H: 'CV', P: 'OC' },
+};
+const FRIEND = {
+  wx: { V: 'PO', O: 'VC', C: 'OH', H: 'CP', P: 'VH' },
+  wn: { V: 'PC', O: 'HC', C: 'OV', H: 'PO', P: 'VH' },
+};
+function withCompany(day, bird, p) {
+  const cols = CFG[day.kind][p.dn].cols;
+  const f = (b) => ({ bird: b, state: cols[p.row.indexOf(b)] });
+  const foes = FOE[day.kind][bird].split('').map(f), friends = FRIEND[day.kind][bird].split('').map(f);
+  const own = STATES[p.state].rank, foeMax = Math.max(...foes.map((x) => STATES[x.state].rank));
+  return { foes, friends, foeStronger: foeMax > own, foeWeak: foeMax <= 2 };
+}
+function subCompany(day, bird, p) {
+  const cols = CFG[day.kind][p.dn].cols;
+  const foes = FOE[day.kind][bird].split('');
+  const slots = foes.map((b) => subSlots(day.kind, p.dn, cols[p.row.indexOf(b)], p.start, p.end));
+  return p.subs.map((s) => {
+    const mid = (s.start + s.end) / 2;
+    const ranks = slots.map((sl) => { const x = sl.find((z) => mid >= z.start && mid < z.end) || sl[sl.length - 1]; return STATES[x.state].rank; });
+    return Math.max(...ranks) > STATES[s.state].rank;
+  });
+}
+function lower(q) { return q === 'best' ? 'good' : q === 'good' ? 'ok' : q; }
+if (typeof module !== 'undefined') module.exports = { NAKS, NAK_EN, birthStar, starBird, starGroup, ayanamsaLahiri, BIRDS, STATES, CFG, rowFor, mainState, subSlots, quality, sunTimes, tithiAt, elongation, buildDay, planFor, FOE, FRIEND, withCompany, subCompany, lower, PADU, LETTER, WEEKDAYS };
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const CITIES={'Bangalore':[12.9716,77.5946],'Nagercoil':[8.1833,77.4119],'Chennai':[13.0827,80.2707],'Madurai':[9.9252,78.1198],'Coimbatore':[11.0168,76.9558],'Hyderabad':[17.385,78.4867],'Mumbai':[19.076,72.8777],'Delhi':[28.6139,77.209],'Kanyakumari':[8.0883,77.5385],'Tirunelveli':[8.7139,77.7567],'Trichy':[10.7905,78.7047],'Salem':[11.6643,78.146],'Tuticorin':[8.7642,78.1348],'Pondicherry':[11.9416,79.8083],'Thiruvananthapuram':[8.5241,76.9366],'Kochi':[9.9312,76.2673],'Mysore':[12.2958,76.6394],'Mangalore':[12.9141,74.856],'Visakhapatnam':[17.6868,83.2185],'Vijayawada':[16.5062,80.648],'Kolkata':[22.5726,88.3639],'Pune':[18.5204,73.8567],'Ahmedabad':[23.0225,72.5714],'Dubai':[25.2048,55.2708],'Singapore':[1.3521,103.8198],'Colombo':[6.9271,79.8612]};
+let GPS=null;
+const VOW=[['அ','அ ஆ · A'],['இ','இ ஈ · I'],['உ','உ ஊ · U'],['எ','எ ஏ ஐ · E'],['ஒ','ஒ ஓ ஔ · O']];
+const IC={"sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "home": "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "book": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "zap": "<path d=\"M13 2 3 14h9l-1 8 10-12h-9l1-8z\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "share": "<path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><path d=\"m16 6-4-4-4 4\"/><path d=\"M12 2v13\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "star": "<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "minus": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>", "xc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6M9 9l6 6\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01\"/>", "meh": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 15h8M9 9h.01M15 9h.01\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>", "left": "<path d=\"m15 18-6-6 6-6\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>", "chev": "<path d=\"m6 9 6 6 6-6\"/>", "bird": "<path d=\"M16 7h.01\"/><path d=\"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20\"/><path d=\"m20 7 2 .5-2 .5\"/><path d=\"M10 18v3M14 17.75V21\"/><path d=\"M7 18a6 6 0 0 0 3.84-10.61\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>"};
+const ic=(n,s=18)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n]}</svg>`;
+const QI={best:'star',good:'check',ok:'minus',avoid:'xc'};
+const SYM=new Proxy({},{get:(_,k)=>ic(QI[k],14)});
+const SYMT={best:'★',good:'●',ok:'◐',avoid:'✕'};
+const TABS=['today','plan','day','learn','me'];let tab='today';
+function go(n,push){if(!TABS.includes(n))n='today';tab=n;document.querySelector('main').dataset.tab=n;document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.tab===n)||0);document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.tab===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(push!==false){try{if(location.hash!=='#'+n)location.hash=n}catch(e){}}window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(TABS.includes(h)&&h!==tab)go(h,false)});
+const QN=q=>U('q_'+q);
+let vow='அ',live=true,mode='star',simple=true;
+const KEY='pakshi.v2';
+let profiles=[{label:'Me',mode:'star',bd:'',ns:'auto',nm:'',vow:'அ'}],pi=0,zoom=0;
+function readProfile(){return {label:$('lbl').value.trim()||'Me',mode,bd:$('bd').value,ns:$('ns').value,nm:$('nm').value,vow}}
+function save(){try{profiles[pi]=readProfile();localStorage.setItem(KEY,JSON.stringify({pi,profiles,city:$('city').value,pk:$('pk').value,sm:$('sm').value,lang,zoom}))}catch(e){}}
+function load(){try{const v2=JSON.parse(localStorage.getItem(KEY)||'null');if(v2)return v2;
+ const v1=JSON.parse(localStorage.getItem('pakshi.v1')||'null');if(v1)return {pi:0,profiles:[{label:'Me',mode:v1.mode,bd:v1.bd,ns:v1.ns,nm:v1.nm,vow:v1.vow}],city:v1.city,pk:v1.pk,sm:v1.sm,lang:'en',zoom:0};return null}catch(e){return null}}
+function fillWho(){$('who').innerHTML=profiles.map((p,i)=>`<option value="${i}" ${i===pi?'selected':''}>${p.label.replace(/</g,'&lt;')}</option>`).join('')+`<option value="new">${U('addPerson')}</option>`;$('delBtn').hidden=profiles.length<2}
+function applyProfile(p){setMode(p.mode||'star');$('bd').value=p.bd||'';$('ns').value=p.ns||'auto';$('nm').value=p.nm||'';vow=p.vow||'அ';$('lbl').value=p.label||'';chips()}
+// ---- static texts and selects
+function fillSelects(){
+ const keep={ns:$('ns').value,city:$('city').value,pk:$('pk').value,sm:$('sm').value};
+ $('ns').innerHTML=`<option value="auto">${U('auto')}</option>`+NAKS.map((n,i)=>`<option value="${i}">${nStar(i)}${lang==='en'?'':' · '+NM.star[i][0]}</option>`).join('');
+ $('city').innerHTML=Object.keys(CITIES).map(c=>`<option value="${c}">${nCity(c)}</option>`).join('')+`<option value="__gps">${U('gps')}</option>`;
+ $('pk').innerHTML=`<option value="auto">${U('pkAuto')}</option><option value="wx">${U('wx')}</option><option value="wn">${U('wn')}</option>`;
+ $('sm').innerHTML=`<option value="real">${U('smReal')}</option><option value="fixed">${U('smFixed')}</option>`;
+ for(const k in keep)if(keep[k]!=null&&keep[k]!=='')$(k).value=keep[k];
+}
+function applyStatic(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=U(e.dataset.i));
+ document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=U(e.dataset.ip));
+ $('langSel').value=lang;fillSelects();fillWho();chips();
+}
+// ---- name vowel detection for Tamil, Telugu, Kannada, Malayalam, Devanagari and Latin
+const BASES=[[0x0B80,0x0BFF],[0x0C00,0x0C7F],[0x0C80,0x0CFF],[0x0D00,0x0D7F],[0x0900,0x097F]];
+const IND={5:'அ',6:'ஆ',7:'இ',8:'ஈ',9:'உ',10:'ஊ',14:'எ',15:'ஏ',16:'ஐ',18:'ஒ',19:'ஓ',20:'ஔ'};
+const MAT={0x3E:'ஆ',0x3F:'இ',0x40:'ஈ',0x41:'உ',0x42:'ஊ',0x46:'எ',0x47:'ஏ',0x48:'ஐ',0x4A:'ஒ',0x4B:'ஓ',0x4C:'ஔ'};
+function detect(s){s=(s||'').trim();if(!s)return null;const cs=[...s];const c=cs[0].codePointAt(0);
+ const b=BASES.find(([a,z])=>c>=a&&c<=z);
+ if(b){const off=c-b[0];if(IND[off])return IND[off];
+  const n=cs[1]?cs[1].codePointAt(0):0;if(n>=b[0]&&n<=b[1]){const m=MAT[n-b[0]];if(m)return m}return 'அ'}
+ const m=s.toLowerCase().match(/[aeiou]/);return m?{a:'அ',e:'எ',i:'இ',o:'ஒ',u:'உ'}[m[0]]:null}
+const norm=v=>({'ஆ':'அ','ஈ':'இ','ஊ':'உ','ஏ':'எ','ஐ':'எ','ஓ':'ஒ','ஔ':'ஒ'}[v]||v);
+function chips(){$('vow').innerHTML=VOW.map(([k,l])=>`<button type="button" class="chip ${k===vow?'on':''}" data-v="${k}" aria-pressed="${k===vow}">${l}</button>`).join('')}
+$('vow').onclick=e=>{const v=e.target.dataset.v;if(v){vow=v;chips();save();run()}};
+$('nm').oninput=()=>{const d=detect($('nm').value);if(d){vow=norm(d);chips()}save();run()};
+function setMode(m){mode=m;$('md').value=m;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('starbox').hidden=m!=='star';$('namebox').hidden=m!=='name'}
+document.querySelector('.seg').onclick=e=>{const m=e.target.dataset.m;if(m){setMode(m);save();run()}};
+['bd','ns','pk','sm'].forEach(i=>$(i).onchange=()=>{save();run()});
+$('city').onchange=()=>{if($('city').value==='__gps'){if(!navigator.geolocation){alert(U('gpsFail'));$('city').value='Chennai';return}navigator.geolocation.getCurrentPosition(p=>{GPS=[p.coords.latitude,p.coords.longitude];try{localStorage.setItem('pakshi.gps',JSON.stringify(GPS))}catch(e){}Object.keys(pcache).forEach(k=>delete pcache[k]);save();run()},()=>{alert(U('gpsFail'));$('city').value='Bangalore';save();run()},{timeout:8000})}else{save();run()}};
+$('lbl').oninput=()=>{save();fillWho()};
+$('who').onchange=()=>{save();const v=$('who').value;if(v==='new'){profiles.push({label:U('newName'),mode:'star',bd:'',ns:'auto',nm:'',vow:'அ'});pi=profiles.length-1}else pi=+v;applyProfile(profiles[pi]);fillWho();save();run()};
+$('delBtn').onclick=()=>{if(profiles.length<2)return;if(!confirm(U('confirmRm')))return;profiles.splice(pi,1);pi=0;applyProfile(profiles[0]);fillWho();save();run()};
+$('langSel').onchange=()=>{lang=$('langSel').value;applyStatic();save();run()};
+function setZoom(z){zoom=z;document.body.style.zoom=[1,1.15,1.3][z];document.querySelectorAll('.tsz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z))}
+document.querySelector('.tsz').onclick=e=>{const b=e.target.closest('button');if(b){setZoom(+b.dataset.z);save()}};
+const pad=n=>String(n).padStart(2,'0');
+const toLocal=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const T=ms=>new Date(ms).toLocaleTimeString(LOC[li()],{hour:'2-digit',minute:'2-digit',hour12:true});
+const mins=ms=>{const m=Math.max(0,Math.round(ms/60000));return m>=60?`${Math.floor(m/60)} ${U('uh')} ${m%60} ${U('um')}`:`${m} ${U('um')}`};
+const stl=s=>nState(s);
+$('saveBtn').onclick=()=>{save();run();go('today')};
+// ---- activities
+const ACT=[
+ {k:'start',ic:'zap',m:{rule:3,eat:2,walk:1,sleep:0,die:0}},
+ {k:'money',ic:'wallet',m:{eat:3,rule:2,walk:1,sleep:0,die:0}},
+ {k:'travel',ic:'pin',m:{walk:3,rule:2,eat:2,sleep:0,die:0}},
+ {k:'study',ic:'book',m:{rule:3,eat:2,walk:1,sleep:1,die:0}},
+ {k:'family',ic:'users',m:{eat:3,rule:3,walk:2,sleep:1,die:0}},
+ {k:'rest',ic:'moon',m:{sleep:3,die:2,walk:2,eat:1,rule:1},plain:true}];
+const LV=['avoid','ok','good','best'],WQ={best:3,good:2,ok:1,avoid:0};
+function fitOf(a,s){const base=a.m[s.state];const lv=a.plain?base:Math.min(base,WQ[s.fq]);return LV[lv]}
+function easyHTML(c){
+ const {plan,sub,t,bird,padu}=c;
+ const subs=plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start);
+ const q=sub.fq;const icon={best:'smile',good:'smile',ok:'meh',avoid:'moon'}[q];
+ const nextGood=subs.find(s=>s.start>t&&(s.fq==='best'||s.fq==='good'));
+ const tiles=ACT.map(a=>{const nowQ=fitOf(a,sub);
+  const nx=subs.find(s=>s.start>t&&['good','best'].includes(fitOf(a,s)));
+  const goodNow=nowQ==='good'||nowQ==='best';
+  return `<div class="tile q-${nowQ}"><span class="ic" aria-hidden="true">${ic(a.ic,22)}</span><b>${U('a_'+a.k)}</b><small>${U('d_'+a.k)}</small><span class="pill q-${nowQ}">${SYM[nowQ]} ${U('l_'+nowQ)}</span><small>${goodNow?`${U('now')} · ${T(sub.start)}–${T(sub.end)}`:nx?`${U('nextW')}: ${T(nx.start)}`:U('noneShort')}</small></div>`}).join('');
+ return `<div class="card easy"><div class="tp"><div class="light q-${q}" aria-hidden="true">${ic(icon,32)}</div><div><h2>${U('title')}</h2><p class="say">${U('say_'+q)}</p></div></div>
+ <div class="nx">${nextGood?`${U('nextGood')}: <b>${T(nextGood.start)}</b> (${mins(nextGood.start-t)})`:U('none')}</div>
+ ${padu?`<div class="gentle">${ic('leaf',18)}<span>${U('padu')}</span></div>`:''}
+ <div class="tiles">${tiles}</div>
+ <div class="acts"><button class="btn sm" type="button" id="shareBtn">${ic('share',18)} ${U('share')}</button><button class="btn sm" type="button" id="cardBtn">${ic('image',18)} ${U('card')}</button><button class="btn sm" type="button" id="chartBtn">${ic('list',18)} ${U('chartB')}</button></div>
+ <p class="note">${U('actNote')}</p></div>`;
+}
+function shareText(c){const {plan,sub,t,bird}=c;
+ const subs=plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start).filter(s=>(s.fq==='best'||s.fq==='good')&&s.end>t).slice(0,3);
+ return `${BIRDS[bird].icon} ${nBird(bird)} · ${new Date(t).toLocaleDateString(LOC[li()],{weekday:'short',day:'numeric',month:'short'})}\n${U('say_'+sub.fq)}\n${subs.length?U('goodTimes')+subs.map(s=>`${T(s.start)}–${T(s.end)}`).join(', '):''}\nPancha Pakshi · பஞ்சபட்சி`}
+
+// ---- share card (PNG)
+function wrap(ctx,text,x,y,w,lh){const words=text.split(/(\s+)/);let line='',yy=y;for(const wd of words){const tt=line+wd;if(ctx.measureText(tt).width>w&&line.trim()){ctx.fillText(line.trim(),x,yy);line=wd.trimStart();yy+=lh}else line=tt}ctx.fillText(line.trim(),x,yy);return yy+lh}
+async function makeCard({plan,sub,t,bird,day}){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const q=sub.fq,col={best:['#0f6b4a','#1f9d6b'],good:['#2d6a1f','#6aa84f'],ok:['#8a5a00','#d9a21b'],avoid:['#3b4a66','#6b7fa3']}[q];
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const F='"Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",system-ui,sans-serif';
+ x.textAlign='center';x.fillStyle='#fff';
+ x.font='200px serif';x.fillText(BIRDS[bird].icon,W/2,300);
+ x.font='bold 84px '+F;x.fillText(nBird(bird),W/2,420);
+ x.font='40px '+F;x.globalAlpha=.9;x.fillText(new Date(t).toLocaleDateString(LOC[li()],{weekday:'long',day:'numeric',month:'long',year:'numeric'}),W/2,485);x.globalAlpha=1;
+ x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.roundRect(70,540,W-140,250,36);x.fill();
+ x.fillStyle='#fff';x.font='bold 50px '+F;wrap(x,U('say_'+(plan.length?q:'ok')),W/2,615,W-220,68);
+ const subs=plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start).filter(s=>(s.fq==='best'||s.fq==='good')&&s.end>t).slice(0,4);
+ x.textAlign='left';x.font='bold 44px '+F;x.fillText('✓ '+U('goodTimes').replace(/:\s*$/,''),90,890);
+ x.font='44px '+F;let y=955;if(subs.length)for(const s of subs){x.fillText(`${T(s.start)} – ${T(s.end)}`,110,y);y+=66}else x.fillText(U('noneShort'),110,y);
+ x.textAlign='center';x.globalAlpha=.85;x.font='34px '+F;x.fillText('Pancha Pakshi · பஞ்சபட்சி',W/2,H-60);x.globalAlpha=1;
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'pancha-pakshi-today.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const dl=window.claude&&await window.claude.use('downloads');if(dl){try{await dl.save({filename:file.name,data:blob})}catch(e1){await dl.save({filename:file.name,data:new Uint8Array(await blob.arrayBuffer())})}const b0=$('cardBtn');if(b0)b0.textContent='✓ '+U('cardSaved');return}}catch(e){if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e)))return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+ const b=$('cardBtn');if(b)b.textContent='✓ '+U('cardSaved');
+}
+
+async function savePNG(c,name,btnId){
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],name,{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const dl=window.claude&&await window.claude.use('downloads');if(dl){try{await dl.save({filename:name,data:blob})}catch(e1){await dl.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())})}const b0=$(btnId);if(b0)b0.textContent='✓ '+U('cardSaved');return}}catch(e){if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e)))return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+async function makeChart({plan,t,bird,day,kind,padu,foes,fr}){
+ const W=1080,rowH=92,H=520+plan.length*rowH+120,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const F='"Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",system-ui,sans-serif';
+ x.fillStyle='#fbf6ec';x.fillRect(0,0,W,H);x.fillStyle='#7a2e0e';x.fillRect(0,0,W,300);
+ x.textAlign='left';x.fillStyle='#fff';x.font='130px serif';x.fillText(BIRDS[bird].icon,60,190);
+ x.font='bold 70px '+F;x.fillText(nBird(bird),230,150);
+ x.font='36px '+F;x.globalAlpha=.9;x.fillText(new Date(t).toLocaleDateString(LOC[li()],{weekday:'long',day:'numeric',month:'long',year:'numeric'}),230,205);
+ x.fillText(`${profiles[pi].label}  ·  ${nCity($('city').value)}`,230,255);x.globalAlpha=1;
+ x.fillStyle='#3a2a1a';x.font='34px '+F;
+ x.fillText(`${U('friends')}: ${fr.map(b=>BIRDS[b].icon+' '+nBird(b)).join('  ')}`,60,360);
+ x.fillText(`${U('enemies')}: ${foes.map(b=>BIRDS[b].icon+' '+nBird(b)).join('  ')}`,60,415);
+ if(padu===bird){x.fillText('• '+U('resting'),60,470)}
+ const col={best:'#1f9d6b',good:'#7ab648',ok:'#e0a82e',avoid:'#9aa7bf'};let y=520;
+ for(const p of plan){const q=p.q0;x.fillStyle=col[q];x.beginPath();x.roundRect(50,y,W-100,rowH-14,18);x.fill();
+  x.fillStyle=(q==='ok'||q==='good')?'#2b2100':'#fff';x.font='bold 38px '+F;x.fillText((p.dn==='day'?'☀ ':'☾ ')+stl(p.state),80,y+55);
+  x.textAlign='right';x.font='36px '+F;x.fillText(`${T(p.start)} – ${T(p.end)}   ${SYMT[q]} ${QN(q)}`,W-80,y+55);x.textAlign='left';y+=rowH}
+ x.fillStyle='#7a6a55';x.textAlign='center';x.font='30px '+F;x.fillText('Pancha Pakshi · பஞ்சபட்சி',W/2,H-45);
+ await savePNG(c,'pancha-pakshi-day-chart.png','chartBtn');
+}
+// ---- calendar tab (month view + export)
+let pwin='morning',cmonth=null,csel=null,ex={slow:false,rem:true,days:30};
+const WIN={morning:[6,12,'morning','6am–12pm'],afternoon:[12,17,'afternoon','12–5pm'],evening:[17,21,'evening','5–9pm'],night:[21,29,'nightW','9pm–5am']};
+const pcache={};
+function pkey(){return [mode,$('bd').value,$('ns').value,vow,$('city').value,(GPS||[]).join(),$('pk').value,$('sm').value].join('|')}
+function dayData(date){const k='D|'+pkey()+'|'+date.getTime();if(pcache[k])return pcache[k];
+ return pcache[k]=plan_(new Date(date.getFullYear(),date.getMonth(),date.getDate(),12,0).getTime())}
+function scoreDay(date,w){
+ const k=pkey()+'|'+date.getTime()+'|'+w;if(pcache[k])return pcache[k];
+ const r=dayData(date);if(!r)return null;
+ const {day,plan,bird,kind}=r;const d0=new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime();
+ const [a,b]=WIN[w];const s0=d0+a*36e5,s1=d0+b*36e5;let sc=0,l=0,run=null;const runs=[];
+ const subs=plan.flatMap(p=>p.subs).sort((x,y)=>x.start-y.start);
+ for(const s of subs){const lo=Math.max(s0,s.start),hi=Math.min(s1,s.end);if(hi<=lo)continue;
+  sc+=WQ[s.fq]*(hi-lo);l+=hi-lo;
+  if(s.fq==='best'||s.fq==='good'){if(run&&run.e>=lo-1000){run.e=hi;if(s.fq==='best')run.top=true}else{run={s:lo,e:hi,top:s.fq==='best'};runs.push(run)}}else run=null}
+ const bestRun=runs.reduce((m,x)=>!m||x.e-x.s>m.e-m.s?x:m,null);
+ const pct=l?Math.round(100*sc/(3*l)):0;let q=pct>=45?'best':pct>=30?'good':pct>=18?'ok':'avoid';
+ const padu=PADU[kind][day.weekday]===bird;if(padu)q=q==='best'?'good':q==='good'?'ok':'avoid';
+ return pcache[k]={date,pct,q,padu,run:bestRun,runs,kind};
+}
+function renderPlanner(){
+ const el=$('planner');if(!el)return;
+ const today=new Date();today.setHours(0,0,0,0);
+ if(!cmonth){const b=new Date($('dt').value);b.setHours(0,0,0,0);cmonth=new Date(b.getFullYear(),b.getMonth(),1);csel=b}
+ const y=cmonth.getFullYear(),m=cmonth.getMonth(),dim=new Date(y,m+1,0).getDate();
+ if(csel.getFullYear()!==y||csel.getMonth()!==m)csel=new Date(y,m,Math.min(Math.max(csel.getDate(),1),dim));
+ const days=[];for(let i=1;i<=dim;i++){const x=scoreDay(new Date(y,m,i),pwin);if(x)days.push(x)}
+ if(!days.length){el.innerHTML='';return}
+ const loc=LOC[li()];const fw=d=>d.toLocaleDateString(loc,{weekday:'short'});
+ const wn=[0,1,2,3,4,5,6].map(i=>new Date(2023,0,1+i).toLocaleDateString(loc,{weekday:'narrow'}));
+ const first=new Date(y,m,1).getDay();
+ const picks=days.filter(x=>x.date>=today).sort((a,b)=>(b.q==='avoid'?-1:0)-(a.q==='avoid'?-1:0)||b.pct-a.pct||a.date-b.date).slice(0,3);
+ const sel=scoreDay(csel,pwin);
+ const selH=sel?`<div class="seld"><div class="sh"><div><b>${csel.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'})}</b><small>${U(WIN[pwin][2])} · ${WIN[pwin][3]}</small></div><span class="pill q-${sel.q}">${SYM[sel.q]} ${QN(sel.q)} · ${sel.pct}%</span></div>${sel.padu?`<div class="gentle">${ic('leaf',18)}<span>${U('padu')}</span></div>`:''}${sel.runs.length?sel.runs.map(r=>{const k=r.top?'best':'good';return `<div class="win"><span class="pill q-${k}">${SYM[k]} ${QN(k)}</span><div class="t"><b>${T(r.s)} – ${T(r.e)}</b><span>${mins(r.e-r.s)}</span></div></div>`}).join(''):`<p class="empty">${U('weakAll')}</p>`}<button class="btn" type="button" id="openDay" style="margin-top:10px;width:100%">${U('openDay')}</button></div>`:'';
+ let h=`<div class="sec"><h3>${U('calT')}</h3><span>${profiles[pi].label.replace(/</g,'&lt;')}</span></div><div class="card pl" style="margin-top:0">
+ <div class="chips" role="group" aria-label="${U('whenNeed')}">${Object.entries(WIN).map(([k,v])=>`<button type="button" class="chip ${k===pwin?'on':''}" data-w="${k}" aria-pressed="${k===pwin}">${U(v[2])}<small>${v[3]}</small></button>`).join('')}</div>
+ <div class="mhead"><button type="button" class="btn sm" id="mPrev" aria-label="${U('prevM')}">${ic('left',18)}</button><b aria-live="polite">${cmonth.toLocaleDateString(loc,{month:'long',year:'numeric'})}</b><button type="button" class="btn sm" id="mNext" aria-label="${U('nextM')}">${ic('right',18)}</button></div>
+ <div class="cal" role="grid">${wn.map(c=>`<div class="h">${c}</div>`).join('')}${Array(first).fill('<div class="cell empty"></div>').join('')}${days.map(x=>`<button type="button" class="cell q-${x.q} ${x.date.getTime()===today.getTime()?'today':''} ${x.padu?'pad':''} ${x.date.getTime()===csel.getTime()?'sel':''}" data-d="${x.date.getTime()}" aria-pressed="${x.date.getTime()===csel.getTime()}" aria-label="${x.date.toLocaleDateString(loc,{day:'numeric',month:'long',weekday:'long'})}, ${QN(x.q)}, ${x.pct}%">${x.date.getDate()}<small>${x.pct}</small></button>`).join('')}</div>
+ <div class="legend" style="margin-top:10px"><span class="q-best"><i></i>${QN('best')}</span><span class="q-good"><i></i>${QN('good')}</span><span class="q-ok"><i></i>${QN('ok')}</span><span class="q-avoid"><i></i>${QN('avoid')}</span><span>• ${U('dotNote')}</span></div></div>
+ ${selH}
+ <div class="sec"><h3>${U('bestMonth')}</h3><span>${U(WIN[pwin][2])}</span></div><div class="card" style="margin-top:0;padding:6px 16px">${picks.map(x=>`<button type="button" class="pick" data-d="${x.date.getTime()}"><div class="dt"><b>${x.date.getDate()}</b><span>${fw(x.date)}</span></div><div class="t"><b>${x.run?`${T(x.run.s)} – ${T(x.run.e)}`:U('noStrong')}</b><span>${x.run?`${mins(x.run.e-x.run.s)} · ${U('strong')}`:U('weakAll')}${x.padu?' · '+ic('leaf',12):''}</span></div><span class="pill q-${x.q}">${SYM[x.q]} ${x.pct}%</span></button>`).join('')}</div>
+ <p class="note">${U('planNote')}</p>
+ <div class="sec"><h3>${U('expT')}</h3></div><div class="card" style="margin-top:0"><p class="sub" style="margin-top:0">${U('expP')}</p>
+ <label class="chk"><input type="checkbox" id="exRem" ${ex.rem?'checked':''}><span>${U('expRem')}</span></label>
+ <label class="chk"><input type="checkbox" id="exSlow" ${ex.slow?'checked':''}><span>${U('expSlow')}</span></label>
+ <div class="seg" style="margin:10px 0" role="group" aria-label="${U('expRange')}"><button type="button" data-n="30" aria-pressed="${ex.days===30}">${U('exp30')}</button><button type="button" data-n="60" aria-pressed="${ex.days===60}">${U('exp60')}</button></div>
+ <button class="btn pri" type="button" id="exBtn" style="width:100%">${ic('cal',18)} ${U('expBtn')}</button><p class="hint" id="exMsg" role="status"></p></div>`;
+ el.innerHTML=h;
+ el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{pwin=b.dataset.w;renderPlanner()});
+ el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{csel=new Date(+b.dataset.d);renderPlanner();const s=el.querySelector('.seld');if(s)s.scrollIntoView({behavior:'smooth',block:'nearest'})});
+ $('mPrev').onclick=()=>{cmonth=new Date(y,m-1,1);renderPlanner()};$('mNext').onclick=()=>{cmonth=new Date(y,m+1,1);renderPlanner()};
+ const od=$('openDay');if(od)od.onclick=()=>{const d=new Date(csel);d.setHours(WIN[pwin][0]%24,30,0,0);live=false;$('dt').value=toLocal(d);run();go('day')};
+ $('exRem').onchange=e=>ex.rem=e.target.checked;$('exSlow').onchange=e=>ex.slow=e.target.checked;
+ el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ex.days=+b.dataset.n;el.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===ex.days))});
+ $('exBtn').onclick=exportICS;
+}
+// ---- calendar file (.ics)
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line){const enc=new TextEncoder();let out='',cur='',n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const icsT=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+async function saveBlob(blob,name,btnId){
+ const file=new File([blob],name,{type:blob.type});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+ try{const dl=window.claude&&await window.claude.use('downloads');if(dl){try{await dl.save({filename:name,data:blob})}catch(e1){await dl.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())})}return true}}catch(e){if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e)))return false}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}
+function buildICS(){
+ const prof=profiles[pi];const start=new Date();start.setHours(12,0,0,0);const L=[];let count=0;
+ L.push('BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pancha Pakshi//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsEsc('Pancha Pakshi – '+prof.label),'X-APPLE-CALENDAR-COLOR:#2E7D32');
+ const stamp=icsT(Date.now());
+ for(let i=0;i<ex.days;i++){const d=new Date(start);d.setDate(d.getDate()+i);const r=dayData(d);if(!r)continue;
+  const subs=r.plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start);let run=null;const runs=[];
+  for(const s of subs){const q=s.fq,want=q==='best'||q==='good'||(ex.slow&&q==='avoid');if(!want){run=null;continue}
+   const cls=q==='avoid'?'avoid':'good';
+   if(run&&run.cls===cls&&run.e>=s.start-1000){run.e=s.end;if(q==='best')run.top=true}else{run={s:s.start,e:s.end,cls,top:q==='best'};runs.push(run)}}
+  for(const x of runs){if(x.e<=Date.now())continue;
+   const k=x.cls==='avoid'?'avoid':(x.top?'best':'good');
+   L.push('BEGIN:VEVENT','UID:pp-'+pi+'-'+Math.round(x.s)+'-'+k+'@pancha-pakshi','DTSTAMP:'+stamp,'DTSTART:'+icsT(x.s),'DTEND:'+icsT(x.e),
+    'SUMMARY:'+icsEsc(nBird(r.bird)+': '+QN(k)),
+    'DESCRIPTION:'+icsEsc(prof.label+' · '+nBird(r.bird)+'\n'+U('disc')),
+    'TRANSP:TRANSPARENT','CATEGORIES:Pancha Pakshi','COLOR:'+(k==='avoid'?'gray':'green'));
+   if(ex.rem&&k!=='avoid')L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(nBird(r.bird)+': '+QN(k)),'TRIGGER:-PT10M','END:VALARM');
+   L.push('END:VEVENT');count++}}
+ L.push('END:VCALENDAR');
+ return {text:L.map(icsFold).join('\r\n')+'\r\n',count};
+}
+async function exportICS(){
+ const msg=$('exMsg');const {text,count}=buildICS();
+ if(!count){msg.textContent=U('expNone');return}
+ const name='pancha-pakshi-'+(profiles[pi].label.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'me')+'.ics';
+ const ok=await saveBlob(new Blob([text],{type:'text/calendar'}),name);
+ if(ok)msg.textContent=count+' · '+U('expDone')+' '+U('expHow');
+}
+// ---- core planning for any moment
+function plan_(at,pr){pr=pr||{mode,bd:$('bd').value,ns:$('ns').value,vow};
+ const [lat,lon]=$('city').value==='__gps'&&GPS?GPS:CITIES[$('city').value]||CITIES.Chennai;
+ const day=buildDay(at,{lat,lon,fixed:$('sm').value==='fixed',paksha:$('pk').value});
+ const kind=day.kind;let bird,why,info='';
+ if(pr.mode==='star'){const bt=new Date(pr.bd).getTime();if(isNaN(bt))return null;
+  const b=birthStar(bt);const idx=pr.ns==='auto'?b.idx:+pr.ns;
+  bird=starBird(idx,b.waxing);why={star:nStar(idx),fort:U(b.waxing?'bornWx':'bornWn')};
+  info=`${U('computed')}: <b>${nStar(b.idx)}</b> · ${U(b.waxing?'wx':'wn')} · ${U('tithi')} ${b.tithi} · ${b.sid.toFixed(2)}°`+(b.nearEdge&&pr.ns==='auto'?`<div class="hint warn">${U('edgeWarn')}</div>`:'')}
+ else{bird=LETTER[kind][pr.vow];why={star:`${U('mName')}: ${pr.vow}`,fort:U(kind==='wx'?'wx':'wn')}}
+ const plan=planFor(day,bird);
+ for(const p of plan){p.co=withCompany(day,bird,p);const sc=subCompany(day,bird,p);
+  p.subs.forEach((s,i)=>{s.fs=sc[i];s.fq=sc[i]?lower(s.q):s.q});
+  p.q0=p.co.foeStronger?lower(p.subs[0].q):p.subs[0].q}
+ return {day,kind,bird,why,info,plan};
+}
+
+function familyHTML(t){
+ if(profiles.length<2)return '';
+ const rows=profiles.map((p,i)=>{const r=(i===pi)?plan_(t):plan_(t,p);if(!r)return '';
+  const subs=r.plan.flatMap(x=>x.subs).sort((a,b)=>a.start-b.start);
+  const sub=subs.find(s=>t>=s.start&&t<s.end)||subs[0];
+  const nxg=subs.find(s=>s.start>t&&(s.fq==='best'||s.fq==='good'));
+  return `<button type="button" class="fam ${i===pi?'on':''}" data-pi="${i}" aria-pressed="${i===pi}"><span class="fi" aria-hidden="true">${BIRDS[r.bird].icon}</span><span class="ft"><b>${p.label.replace(/</g,'&lt;')}</b><small>${nBird(r.bird)} · ${nxg?U('nextGood')+' '+T(nxg.start):U('noneShort')}</small></span><span class="pill q-${sub.fq}">${SYM[sub.fq]} ${QN(sub.fq)}</span></button>`}).join('');
+ return `<div class="sec"><h3>${U('famT')}</h3><span>${U('famSub')}</span></div><div class="card fams" style="margin-top:0;padding:6px 10px">${rows}</div>`;
+}
+function run(){
+ const dtEl=$('dt');const at=new Date(dtEl?dtEl.value:Date.now()).getTime();
+ const t=isNaN(at)?Date.now():at;
+ const r=plan_(t);if(!r){$('view').innerHTML=['today','plan','day'].map(k=>`<div class="p p-${k}"><div class="card empty-card"><div class="big">${ic('user',30)}</div><h2>${U('pleaseEnter')}</h2><p>${U('setupSub')}</p><button class="btn pri" type="button" data-go="me">${U('tabMe')}</button></div></div>`).join('');document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('me'));return}
+ $('starinfo').innerHTML=r.info;
+ const {day,kind,bird,why,plan}=r;const B=BIRDS[bird];
+ const cur=plan.find(p=>t>=p.start&&t<p.end)||plan[0];
+ const sub=cur.subs.find(s=>t>=s.start&&t<s.end)||cur.subs[0];
+ const nx=(()=>{const all=plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start);return all.find(s=>s.start>=sub.end-1)})();
+ const padu=PADU[kind][day.weekday],PB=BIRDS[padu];
+ const foes=FOE[kind][bird].split(''),fr=FRIEND[kind][bird].split('');
+ const inside=t>=day.sunrise&&t<day.nextSunrise;
+ let h=`@@bar@@<div class="bar"><input type="datetime-local" id="dt" aria-label="Date and time" value="${toLocal(new Date(t))}"><button class="btn sm" type="button" id="prev" aria-label="${U('prevDay').replace(/[‹›]/g,'').trim()}">${ic('left',18)}${U('prevDay').replace(/[‹›]/g,'').trim()}</button><button class="btn sm" type="button" id="next" aria-label="${U('nextDay').replace(/[‹›]/g,'').trim()}">${U('nextDay').replace(/[‹›]/g,'').trim()}${ic('right',18)}</button><button class="btn sm pri" type="button" id="nowBtn">${U('now')}</button></div>`;
+ const heroH=`<div class="hero"><div class="who"><div class="ic" aria-hidden="true">${B.icon}</div><div><small>${profiles[pi].label.replace(/</g,'&lt;')} · ${U('birdW')}</small><h1>${nBird(bird)}<span>${secB(bird)}</span></h1></div></div>
+ <div class="tags"><span class="tag">${why.star}</span><span class="tag">${why.fort}</span><span class="tag">${nWd(day.weekday)}</span><span class="tag">${U('starToday')}: ${nStar(birthStar(t).idx)}</span><span class="tag">${U('tithi')} ${day.tithi.num} · ${U(day.tithi.waxing?'wx':'wn')}</span>${padu===bird?`<span class="tag">${ic('leaf',13)} ${U('resting')}</span>`:''}</div>
+ <div class="now"><div class="l"><div><small>${U('now')} (${T(t)})</small><div class="st">${stl(sub.state)} <small>${U('subW')}</small></div><div style="font-size:13px;opacity:.9;margin-top:2px">${U('mainP')}: ${stl(cur.state)} · ${T(cur.start)}–${T(cur.end)}</div></div><span class="pill q-${sub.fq}">${SYM[sub.fq]} ${QN(sub.fq)}</span></div>
+ <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100*(t-sub.start)/(sub.end-sub.start))}"><i style="width:${Math.max(2,Math.min(100,100*(t-sub.start)/(sub.end-sub.start)))}%"></i></div>
+ <div class="m"><span>${T(sub.start)} → ${T(sub.end)}${t>=sub.start&&t<sub.end?` · ${mins(sub.end-t)} ${U('left')}`:''}</span><span>${nx?`${U('nextW')}: ${stl(nx.state)} · ${QN(nx.fq)} · ${T(nx.start)}`:''}</span></div></div>
+ <div class="fr"><span><b>${U('friends')}:</b> ${fr.map(b=>BIRDS[b].icon+' '+nBird(b)).join('  ')}</span><span><b>${U('enemies')}:</b> ${foes.map(b=>BIRDS[b].icon+' '+nBird(b)).join('  ')}</span></div>
+ ${padu===bird?'':`<div class="fr" style="opacity:.8"><span>${U('weakBird')}: ${PB.icon} ${nBird(padu)}</span></div>`}
+ ${inside?'':`<div class="alert">${U('beforeSr')} ${T(day.sunrise)}</div>`}</div>`;
+ h+='@@today@@';h+=familyHTML(t);h+=easyHTML({plan,sub,t,bird,padu:padu===bird})+heroH;
+ const win=plan.flatMap(p=>p.subs.map(s=>({s,p}))).filter(x=>(x.s.fq==='best'||x.s.fq==='good')&&x.s.end>t).sort((a,b)=>a.s.start-b.s.start).slice(0,5);
+ h+=`<div class="sec"><h3>${U('bestWin')}</h3><span>${U('untilSr')}</span></div><div class="card" style="margin-top:0">`+
+  (win.length?win.map(({s,p})=>`<div class="win"><span class="pill q-${s.fq}">${SYM[s.fq]} ${QN(s.fq)}</span><div class="t"><b>${T(Math.max(s.start,t))} – ${T(s.end)} <span style="font-weight:400">(${mins(s.end-Math.max(s.start,t))})</span></b><span>${stl(s.state)} · ${stl(p.state)}${s.start<=t?' · '+U('happening'):''}</span></div></div>`).join(''):`<p class="empty">${U('none')}</p>`)+`</div>`;
+ h+=`@@plan@@<div id="planner"></div>`;
+ h+=`@@learn@@<div class="sec"><h3>${U('faqT')}</h3></div><div class="card" style="margin-top:0;padding:6px 16px">`+[1,2,3,4,5].map(i=>`<details class="faq"><summary>${U('q'+i)}</summary><p>${U('a'+i)}</p></details>`).join('')+`</div>`;
+ const FULL=true;h+='@@day@@';
+ const tl=dn=>{const ps=plan.filter(p=>p.dn===dn);const a=ps[0].start,b=ps[ps.length-1].end;const pos=(t>=a&&t<b)?100*(t-a)/(b-a):null;
+  return `<div class="tl"><h4><span>${dn==='day'?ic('sun',15)+' '+U('dayW'):ic('moon',15)+' '+U('nightW')}</span><span>${T(a)} – ${T(b)}</span></h4><div class="track">${ps.map(p=>`<button type="button" class="seg2 q-${p.q0}" style="flex-grow:${(p.end-p.start)/60000}" data-p="${p.dn}${p.k}" aria-label="${stl(p.state)}, ${T(p.start)} – ${T(p.end)}, ${QN(p.q0)}"><span>${stl(p.state)}<small>${T(p.start).replace(' ','').toLowerCase()}</small></span></button>`).join('')}${pos!==null?`<i class="mark" style="left:calc(${pos}% - 1px)"></i>`:''}</div></div>`};
+  if(FULL)h+=`<div class="sec"><h3>${U('glance')}</h3><span>${U('tapBlock')}</span></div><div class="card" style="margin-top:0">${tl('day')}${tl('night')}<div class="legend"><span class="q-best"><i></i>${QN('best')}</span><span class="q-good"><i></i>${QN('good')}</span><span class="q-ok"><i></i>${QN('ok')}</span><span class="q-avoid"><i></i>${QN('avoid')}</span></div></div>`;
+ if(FULL)h+=`<div class="sec"><h3>${U('allP')}</h3><span>${plan.length}</span></div>`;
+ const FQ=x=>`${BIRDS[x.bird].icon} ${nBird(x.bird)} (${stl(x.state)})`;
+ for(const p of (FULL?plan:[])){const isNow=p===cur;
+  h+=`<details class="per ${isNow?'now':''}" id="p-${p.dn}${p.k}" ${isNow?'open':''}><summary><div class="nm"><b>${stl(p.state)}</b><span>${p.dn==='day'?ic('sun',13):ic('moon',13)} ${T(p.start)} – ${T(p.end)}</span></div><span class="pill q-${p.q0}">${SYM[p.q0]} ${QN(p.q0)}${p.co.foeStronger?' *':''}</span></summary>
+  <div class="pb"><div class="co">${U('enemies')}: ${p.co.foes.map(FQ).join(', ')}<br>${U('friends')}: ${p.co.friends.map(FQ).join(', ')}${p.co.foeStronger?`<br><b>${U('enemyStr')}</b>`:p.co.foeWeak?`<br>${U('enemyWeak')}`:''}</div>
+  ${p.subs.map(s=>`<div class="sr q-${s.fq} ${s===sub?'cur':''}"><span class="tm">${T(s.start)}–${T(s.end)}</span><span>${stl(s.state)}${s===sub?'<span class="nowtag">'+U('now')+'</span>':''}</span><span class="pill q-${s.fq}">${SYM[s.fq]}${s.fs?' *':''}</span></div>`).join('')}</div></details>`}
+ const segs={};h.split(/@@(\w+)@@/).forEach((v,i,a)=>{if(i%2===1)segs[v]=a[i+1]});
+ const CLS={bar:'today day',today:'today',plan:'plan',day:'day',learn:'learn'};
+ $('view').innerHTML=Object.keys(CLS).map(k=>`<div class="p ${CLS[k].split(' ').map(x=>'p-'+x).join(' ')}">${segs[k]||''}</div>`).join('');renderPlanner();
+ document.querySelectorAll('.fam').forEach(b=>b.onclick=()=>{save();pi=+b.dataset.pi;applyProfile(profiles[pi]);fillWho();save();run()});
+ $('shareBtn').onclick=async()=>{const txt=shareText({plan,sub,t,bird});try{if(navigator.share){await navigator.share({text:txt})}else{await navigator.clipboard.writeText(txt);$('shareBtn').textContent='✓ '+U('copied')}}catch(e){}};
+ $('cardBtn').onclick=()=>makeCard({plan,sub,t,bird,day});
+ $('chartBtn').onclick=()=>makeChart({plan,t,bird,day,kind,padu,foes,fr});
+ $('dt').onchange=()=>{live=false;run()};
+ $('prev').onclick=()=>{live=false;$('dt').value=toLocal(new Date(new Date($('dt').value).getTime()-864e5));run()};
+ $('next').onclick=()=>{live=false;$('dt').value=toLocal(new Date(new Date($('dt').value).getTime()+864e5));run()};
+ $('nowBtn').onclick=()=>{live=true;run()};
+ document.querySelectorAll('.seg2').forEach(b=>b.onclick=()=>{const d=$('p-'+b.dataset.p);d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});
+}
+setInterval(()=>{if(live&&!document.hidden&&document.activeElement!==$('dt')&&tab!=='me'){run()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live)run()});
+const _run=run;run=function(){const keep=[...document.querySelectorAll('details.per[open]')].map(d=>d.id);const y=window.scrollY;if(live){const d=$('dt');if(d)d.value=toLocal(new Date())}_run();keep.forEach(id=>{const d=$(id);if(d)d.open=true});window.scrollTo(0,y)};
+$('notes').innerHTML=`<details><summary id="nsum"></summary><p id="nlang"></p><p>Your bird comes from your birth star (27 stars in 5 groups, with a different bird per group for people born in the waxing or waning fortnight) or, alternatively, from the first sound of your name. The calendar chart then uses today's fortnight. Day and night are each split into 5 periods (each 6 nazhigai ≈ 2h24m at 12h days). The chart gives your bird one of five states per period: <i>ruling</i> is strongest, then <i>eating</i>; <i>walking</i> is acceptable only in the waning fortnight; <i>sleeping</i> and <i>dying</i> are weak. Each period is subdivided into 5 sub-periods (சூட்சுமம்) starting from the main state. Friends and enemies (book p.159): your bird's two enemy birds and two friend birds are shown for each period; if an enemy is in a stronger state than yours (strength order: dying < sleeping < walking < eating < ruling), I lower the rating one step. (That step is my reading of the book's rule that work done while enemy birds are strong fails.) Ratings: Best = main and sub state both ruling/eating; Good = good main state; Average = walking in waxing; Avoid = sleeping or dying.</p><p>• Based on the 1934 edition's tables; some printed headers and durations contain misprints (the Sun/Tue chart headers are swapped; one waning-night chart, n48, disagrees with the book's own weekday rule). I used the book's duration table (p.158) and the rotation pattern.</p><p>• Fortnight is taken from the moon's phase at sunrise (computed, not an almanac); near a tithi boundary use the override. Sunrise/sunset are computed for the city; times are shown in this device's time zone (set to IST).</p><p>• The book prints the star-to-bird table (pp. 43 and 55) inside its question-answering (ஆரூடம்) sections; using it for the birth bird follows common practice, and the book's name-sound method is the other option. Birth star is computed from the moon's position (checked to ~0.05° against an ephemeris, Lahiri ayanamsa); near a star boundary, verify. I have not transcribed the book's results for each of the 25 sub-state combinations, so this tells you <i>when</i> your bird is strong, not detailed predictions.</p><p>• Treat this as a traditional timing aid, not medical, legal or financial advice.</p><p id="npriv"></p></details>`;
+function notesText(){$('nsum').textContent=U('notesSum');$('nlang').textContent=U('notesLang');$('npriv').textContent=U('privacy')}
+const _apply=applyStatic;applyStatic=function(){_apply();notesText();installUI()};
+
+// ---- install, share app, backup
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installUI(){const b=$('instBtn'),p=$('instP');if(!b)return;
+ if(standalone()){b.hidden=true;p.textContent=U('instDone');return}
+ if(deferred){b.hidden=false;p.textContent=U('instP');return}
+ b.hidden=true;p.textContent=isIOS?U('instIos'):U('instOther')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;installUI()});
+addEventListener('appinstalled',()=>{deferred=null;installUI()});
+$('instBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;installUI()};
+$('shareApp').onclick=async()=>{const u=location.href.split('#')[0],d={title:'Pancha Pakshi · பஞ்சபட்சி',text:U('hdrSub'),url:u};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);$('shareApp').textContent='✓ '+U('copied')}}catch(e){}};
+function backupCode(){const o={v:2,profiles,city:$('city').value,pk:$('pk').value,sm:$('sm').value,lang};return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+$('bkCopy').onclick=async()=>{save();const c=backupCode();$('bkTxt').value=c;$('bkTxt').select();try{await navigator.clipboard.writeText(c)}catch(e){}$('bkMsg').textContent=U('bkOk')};
+$('bkRestore').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bkTxt').value.trim()))));
+ if(!Array.isArray(o.profiles)||!o.profiles.length||o.profiles.some(p=>typeof p.label!=='string'))throw 0;
+ profiles=o.profiles.slice(0,20).map(p=>({label:String(p.label).slice(0,40),mode:p.mode==='name'?'name':'star',bd:String(p.bd||''),ns:String(p.ns||'auto'),nm:String(p.nm||'').slice(0,60),vow:String(p.vow||'அ')}));
+ pi=0;if(o.city&&CITIES[o.city])$('city').value=o.city;if(['auto','wx','wn'].includes(o.pk))$('pk').value=o.pk;if(['real','fixed'].includes(o.sm))$('sm').value=o.sm;
+ applyProfile(profiles[0]);fillWho();save();run();$('bkMsg').textContent=U('bkDone')}catch(e){$('bkMsg').textContent=U('bkBad')}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(function init(){
+ try{GPS=JSON.parse(localStorage.getItem('pakshi.gps')||'null')}catch(e){}
+ const s=load();
+ if(s){profiles=s.profiles&&s.profiles.length?s.profiles:profiles;pi=Math.min(s.pi||0,profiles.length-1);lang=LANGS.includes(s.lang)?s.lang:'en';zoom=s.zoom||0;}
+ else{const nl=(navigator.language||'en').slice(0,2);if(LANGS.includes(nl))lang=nl}
+ applyStatic();
+ if(s){['city','pk','sm'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}
+ applyProfile(profiles[pi]);fillWho();
+ setZoom(zoom);
+ run();
+ document.querySelectorAll('.nav a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.tab)});
+ const h0=(location.hash||'').slice(1);
+ go((!s||(!profiles[pi].bd&&profiles[pi].mode==='star'))?'me':(TABS.includes(h0)?h0:'today'),false);
+})();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>
