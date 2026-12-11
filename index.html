@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8f3d12">
 <script>try{var __t=localStorage.getItem("pakshi.theme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t}catch(e){}</script>
-<meta name="description" content="Pancha Pakshi (பஞ்சபட்சி) in Tamil, Telugu, Kannada, Malayalam, Hindi and English. Find your birth bird and the best times of the day, based on Bogar's Pancha Pakshi Sastiram.">
+<meta name="description" content="Pancha Pakshi in Tamil, Telugu, Kannada, Malayalam, Hindi and English. Find your birth bird and the best times of the day, based on Bogar's Pancha Pakshi Sastiram.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pancha Pakshi">
 <meta property="og:title" content="Pancha Pakshi"><meta property="og:description" content="Find your bird and your best times today. Six languages, works offline."><meta property="og:image" content="icons/icon-512.png"><meta property="og:type" content="website">
-<title>Pancha Pakshi Calculator (பஞ்சபட்சி)</title>
+<title>Pancha Pakshi Calculator</title>
 <style>
 :root{--bg:#f5efe3;--surf:#fffdf8;--surf2:#f9f3e7;--ink:#241b12;--mut:#6b5d4b;--line:#e3d7c2;--acc:#8f3d12;--acc2:#c2631f;--onq:#fff;
 --best:#167a43;--good:#3f7d22;--ok:#e0a526;--avoid:#5b6b86;--warn:#b42318;--shadow:0 1px 2px rgba(60,40,10,.06),0 6px 20px rgba(60,40,10,.07)}
@@ -42,7 +42,7 @@ input,select{width:100%;padding:11px 12px;min-height:46px;border:1px solid var(-
 details.adv{margin-top:12px}.lsel{width:auto;min-height:36px;padding:4px 8px;font-size:13px;border-radius:12px;font-weight:600}details.adv>summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:600;padding:6px 0}
 details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-child{border:0}details.faq summary{font-weight:700;cursor:pointer;font-size:15px}details.faq p{margin:8px 0 2px;line-height:1.55;font-size:14.5px;opacity:.8}
 </style></head><body>
-<header class="top"><div class="in"><div class="logo" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></div><div class="brand"><b>பஞ்சபட்சி</b><span data-i="hdrSub">Five-bird timing from Bogar's Sastiram</span></div>
+<header class="top"><div class="in"><div class="logo" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></div><div class="brand"><b data-i="brandName">Pancha Pakshi</b><span data-i="hdrSub">Five-bird timing from Bogar's Sastiram</span></div>
 <select id="langSel" aria-label="Language / மொழி" class="lsel"><option value="en">English</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option></select><button class="iconbtn" id="themeBtn" type="button" aria-label="Light / dark"></button></div></header>
 <main data-tab="today">
 <section class="card p p-me" id="setup">
@@ -367,6 +367,7 @@ expBtn:["Download calendar file","நாள்காட்டிக் கோப
 expDone:["events saved.","நிகழ்வுகள் சேமிக்கப்பட்டன.","ఈవెంట్‌లు సేవ్ అయ్యాయి.","ಈವೆಂಟ್‌ಗಳು ಉಳಿಸಲಾಗಿದೆ.","ഇവന്റുകൾ സേവ് ചെയ്തു.","इवेंट सहेजे गए।"],
 expHow:["Open the file to add them. In Google Calendar on a computer: Settings, then Import & export.","சேர்க்க கோப்பைத் திறக்கவும். கணினியில் Google Calendar: Settings, பிறகு Import & export.","జోడించడానికి ఫైల్ తెరవండి. కంప్యూటర్‌లో Google Calendar: Settings, తర్వాత Import & export.","ಸೇರಿಸಲು ಫೈಲ್ ತೆರೆಯಿರಿ. ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Google Calendar: Settings, ನಂತರ Import & export.","ചേർക്കാൻ ഫയൽ തുറക്കുക. കമ്പ്യൂട്ടറിൽ Google Calendar: Settings, പിന്നെ Import & export.","जोड़ने के लिए फ़ाइल खोलें। कंप्यूटर पर Google Calendar: Settings, फिर Import & export।"],
 expNone:["No upcoming good times to add.","சேர்க்க நல்ல நேரங்கள் இல்லை.","జోడించడానికి మంచి సమయాలు లేవు.","ಸೇರಿಸಲು ಒಳ್ಳೆಯ ಸಮಯಗಳಿಲ್ಲ.","ചേർക്കാൻ നല്ല സമയങ്ങളില്ല.","जोड़ने के लिए कोई अच्छा समय नहीं।"],
+brandName:["Pancha Pakshi","பஞ்சபட்சி","పంచపక్షి","ಪಂಚಪಕ್ಷಿ","പഞ്ചപക്ഷി","पंचपक्षी"],
 themeT:["Appearance","தோற்றம்","రూపం","ಸ್ವರೂಪ","രൂപം","दिखावट"],
 thAuto:["Auto","தானியங்கி","ఆటో","ಸ್ವಯಂ","സ്വയം","स्वतः"],
 thLight:["Light","பகல்","లైట్","ಲೈಟ್","ലൈറ്റ്","लाइट"],
@@ -978,7 +979,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
  try{GPS=JSON.parse(localStorage.getItem('pakshi.gps')||'null')}catch(e){}
  const s=load();
  if(s){profiles=s.profiles&&s.profiles.length?s.profiles:profiles;pi=Math.min(s.pi||0,profiles.length-1);lang=LANGS.includes(s.lang)?s.lang:'en';zoom=s.zoom||0;}
- else{const nl=(navigator.language||'en').slice(0,2);if(LANGS.includes(nl))lang=nl}
+ 
  applyStatic();
  if(s){['city','pk','sm'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}
  applyProfile(profiles[pi]);fillWho();
