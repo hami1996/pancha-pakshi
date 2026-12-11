@@ -2,6 +2,8 @@
 
 ### 👉 Open the app: **https://hami1996.github.io/pancha-pakshi/**
 
+📖 **Read the book guide (English + simple Tamil):** https://hami1996.github.io/pancha-pakshi/book.html
+
 Find your Pancha Pakshi birth bird and the best times of the day, week and month. Free, no sign-up, works offline, and can be installed on a phone, tablet or laptop.
 
 - Languages: Tamil, Telugu, Kannada, Malayalam, Hindi, English
