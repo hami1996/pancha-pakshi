@@ -19,8 +19,12 @@ h1{font-size:22px;margin:14px 0 2px}h2{font-size:18px;margin:26px 0 4px;color:va
 .sub{color:var(--mut);font-size:13px}.ref{color:var(--mut);font-size:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:5px 7px;text-align:left}
-[data-l]{display:none}body.en [data-l=en],body.ta [data-l=ta]{display:block}body.en span[data-l=en],body.ta span[data-l=ta]{display:inline}body.en th[data-l=en],body.en td[data-l=en],body.ta th[data-l=ta],body.ta td[data-l=ta]{display:table-cell}table{display:block;overflow-x:auto}
+[data-l]{display:none}body.en [data-l=en],body.ta [data-l=ta]{display:block}body.en span[data-l=en],body.ta span[data-l=ta]{display:inline}body.en th[data-l=en],body.en td[data-l=en],body.ta th[data-l=ta],body.ta td[data-l=ta]{display:table-cell}
 ul{padding-left:20px}li{margin:3px 0}
+@media(max-width:600px){main{padding:12px 10px 60px}.card{padding:10px 10px}table{font-size:12.5px;width:100%}td,th{padding:4px 5px;vertical-align:top;line-height:1.35}th{font-size:12px}.card ul,.card ol{padding-left:18px}h1{font-size:20px}h2{font-size:17px}.bar button{padding:9px 6px;font-size:14px}}
+.card p,.card li{overflow-wrap:break-word}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(to right,var(--card) 30%,rgba(0,0,0,0)),linear-gradient(to left,var(--card) 30%,rgba(0,0,0,0)) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.28),rgba(0,0,0,0)),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.28),rgba(0,0,0,0)) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+.tw table{margin:0}
 </style><script>try{var v=localStorage.getItem('pakshi.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v)}catch(e){}</script></head><body class="en"><main>
 <div class="bar"><button id="be" class="on">English</button><button id="bt">எளிய தமிழ்</button><button id="tb" type="button" aria-label="Light / dark">☾ Dark</button></div>
 <p style="margin:10px 0 0"><a href="./">← <span data-l="en">Open the Pancha Pakshi calculator</span><span data-l="ta">பஞ்சபட்சி கணிப்பானைத் திறக்கவும்</span></a></p>
@@ -226,6 +230,7 @@ ul{padding-left:20px}li{margin:3px 0}
 const b=document.body,be=document.getElementById('be'),bt=document.getElementById('bt');
 function set(l){b.className=l;be.classList.toggle('on',l==='en');bt.classList.toggle('on',l==='ta')}
 be.onclick=()=>set('en');bt.onclick=()=>set('ta');
+document.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
 const tb=document.getElementById('tb'),H=document.documentElement;
 const eff=()=>{const a=H.getAttribute('data-theme');return a||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
 function paint(){tb.textContent=eff()==='dark'?'☀ Light':'☾ Dark';tb.setAttribute('aria-label',eff()==='dark'?'Switch to light mode':'Switch to dark mode')}
