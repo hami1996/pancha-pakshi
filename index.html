@@ -114,7 +114,7 @@ details.per>summary::-webkit-details-marker{display:none}details.per>summary::af
 .pick{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .pick:first-of-type{border-top:0}.pick .dt{width:52px;flex:none;text-align:center;line-height:1.1}.pick .dt b{display:block;font-size:22px}.pick .dt span{font-size:12px;color:var(--mut)}
 .pick .t{flex:1}.pick .t b{display:block;font-size:15px}.pick .t span{font-size:13px;color:var(--mut)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.cal .h{font-size:11px;color:var(--mut);text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;width:100%;min-width:0}.cal .h{font-size:11px;color:var(--mut);text-align:center}
 .cell{aspect-ratio:1;border-radius:10px;border:0;background:var(--c);color:var(--onq);display:grid;place-items:center;font-weight:700;font-size:14px;cursor:pointer;position:relative;padding:0;min-height:40px}
 .cell.q-ok{color:#2a1d05}.cell small{position:absolute;bottom:2px;font-size:9px;font-weight:600;opacity:.9}.cell.today{outline:3px solid var(--ink);outline-offset:1px}.cell.pad::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
 .cell.empty{background:none;cursor:default}
@@ -186,7 +186,7 @@ main[data-tab=today] .p-today,main[data-tab=plan] .p-plan,main[data-tab=day] .p-
 .pl .chip{min-height:44px;border-radius:var(--r-md)}
 .chip{transition:background var(--t-fast),color var(--t-fast)}
 .pick{min-height:56px}
-.cell{min-height:44px}
+.cell{min-height:0;min-width:0;width:100%}.cal .h{overflow:hidden;text-overflow:clip;white-space:nowrap}@media(max-width:380px){.cell{font-size:13px;border-radius:8px}.cell small{font-size:8px}.cal{gap:3px}}
 .rowd{min-height:52px}
 /* period rows */
 details.per{border-radius:var(--r-md)}
@@ -214,6 +214,8 @@ textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius
 .empty-card p{color:var(--mut);margin:6px 0 16px}
 .tsz button{font-weight:700}
 @media(min-width:900px){body{background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--acc2) 14%,transparent),transparent),var(--bg)}main{max-width:720px}}
+@media(max-width:480px){.top .brand span{display:none!important}.top .brand b{white-space:nowrap;font-size:17px}.top #langSel{max-width:118px}}
+@media(max-width:360px){.top .brand b{font-size:15px}.top #langSel{max-width:108px;padding-left:8px;padding-right:20px;font-size:13px}.top .iconbtn{width:40px;height:40px}.top .logo{width:36px;height:36px}.top .in{gap:6px}}
 html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
 .iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;flex:none}.iconbtn:active{background:var(--surf2)}
 </style>
