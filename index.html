@@ -513,6 +513,9 @@ remDayT:["Power hours today ⚡", "இன்றைய பவர் நேரம�
 remHype:["Make them count 💪|Your move 🚀|Catch the wave 🌊", "பயன்படுத்திக்கோ 💪|உன் நேரம் இது 🚀|அலையைப் பிடி 🌊", "ఈ టైమ్ వాడుకో 💪|నీ టైమ్ ఇది 🚀|వేవ్ పట్టుకో 🌊", "ಈ ಸಮಯ ಬಳಸಿಕೋ 💪|ನಿನ್ನ ಸಮಯ ಇದು 🚀|ಅಲೆ ಹಿಡಿ 🌊", "ഈ സമയം ഉപയോഗിക്ക് 💪|നിന്റെ സമയം 🚀|തിര പിടിക്ക് 🌊", "इन्हें मिस मत करो 💪|तुम्हारी बारी 🚀|मौका पकड़ो 🌊"],
 togCard:["Share as picture", "படமாகப் பகிர்", "చిత్రంగా షేర్ చేయి", "ಚಿತ್ರವಾಗಿ ಹಂಚಿ", "ചിത്രമായി പങ്കിടുക", "तस्वीर के रूप में साझा करें"],
 togCardT:["Our best times together ✨", "நாம் சேர்ந்து சிறந்த நேரங்கள் ✨", "మనందరికీ ఉత్తమ సమయాలు ✨", "ನಮ್ಮೆಲ್ಲರಿಗೂ ಉತ್ತಮ ಸಮಯಗಳು ✨", "നമുക്കെല്ലാവർക്കും മികച്ച സമയങ്ങൾ ✨", "हम सबके लिए सर्वश्रेष्ठ समय ✨"],
+cardRar:["LEGENDARY|EPIC|STEADY|RECHARGE", "அபாரம்|சிறப்பு|சீராக|ஓய்வு", "అద్భుతం|సూపర్|స్టడీ|రీఛార్జ్", "ಅದ್ಭುತ|ಸೂಪರ್|ಸ್ಥಿರ|ರೀಚಾರ್ಜ್", "അതിഗംഭീരം|സൂപ്പർ|സ്ഥിരം|റീചാർജ്", "लेजेंडरी|एपिक|स्टेडी|रिचार्ज"],
+cardNow:["RIGHT NOW", "இப்போது", "ఇప్పుడు", "ಈಗ", "ഇപ്പോൾ", "अभी"],
+cardPower:["POWER HOURS TODAY", "இன்றைய பவர் நேரம்", "నేటి పవర్ అవర్స్", "ಇಂದಿನ ಪವರ್ ಅವರ್ಸ್", "ഇന്നത്തെ പവർ അവേഴ്സ്", "आज के पावर आवर्स"],
 welPriv:["No sign-up. Your details stay on this device. Only anonymous visit counts are collected.","பதிவு தேவையில்லை. உங்கள் விவரங்கள் இந்தச் சாதனத்திலேயே இருக்கும். பெயரில்லா வருகை எண்ணிக்கை மட்டும் சேகரிக்கப்படும்.","సైన్-అప్ అవసరం లేదు. మీ వివరాలు ఈ పరికరంలోనే ఉంటాయి.","ಸೈನ್-ಅಪ್ ಬೇಡ. ನಿಮ್ಮ ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.","സൈൻ-അപ്പ് വേണ്ട. നിങ്ങളുടെ വിവരങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.","साइन-अप नहीं चाहिए। आपका विवरण इसी डिवाइस पर रहता है।"],
 themeT:["Appearance","தோற்றம்","రూపం","ಸ್ವರೂಪ","രൂപം","दिखावट"],
 thAuto:["Auto","தானியங்கி","ఆటో","ಸ್ವಯಂ","സ്വയം","स्वतः"],
@@ -906,21 +909,48 @@ function shareText(c){const {plan,sub,t,bird}=c;
 
 // ---- share card (PNG)
 function wrap(ctx,text,x,y,w,lh){const words=text.split(/(\s+)/);let line='',yy=y;for(const wd of words){const tt=line+wd;if(ctx.measureText(tt).width>w&&line.trim()){ctx.fillText(line.trim(),x,yy);line=wd.trimStart();yy+=lh}else line=tt}ctx.fillText(line.trim(),x,yy);return yy+lh}
-async function makeCard({plan,sub,t,bird,day}){
- const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- const q=sub.fq,col={best:['#0f6b4a','#1f9d6b'],good:['#2d6a1f','#6aa84f'],ok:['#8a5a00','#d9a21b'],avoid:['#3b4a66','#6b7fa3']}[q];
- const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
- const F='"Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",system-ui,sans-serif';
- x.textAlign='center';x.fillStyle='#fff';
- x.font='200px serif';x.fillText(BIRDS[bird].icon,W/2,300);
- x.font='bold 84px '+F;x.fillText(nBird(bird),W/2,420);
- x.font='40px '+F;x.globalAlpha=.9;x.fillText(new Date(t).toLocaleDateString(LOC[li()],{weekday:'long',day:'numeric',month:'long',year:'numeric'}),W/2,485);x.globalAlpha=1;
- x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.roundRect(70,540,W-140,250,36);x.fill();
- x.fillStyle='#fff';x.font='bold 50px '+F;wrap(x,U('say_'+(plan.length?q:'ok')),W/2,615,W-220,68);
- const subs=plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start).filter(s=>(s.fq==='best'||s.fq==='good')&&s.end>t).slice(0,4);
- x.textAlign='left';x.font='bold 44px '+F;x.fillText('✓ '+U('goodTimes').replace(/:\s*$/,''),90,890);
- x.font='44px '+F;let y=955;if(subs.length)for(const s of subs){x.fillText(`${T(s.start)} – ${T(s.end)}`,110,y);y+=66}else x.fillText(U('noneShort'),110,y);
- x.textAlign='center';x.globalAlpha=.85;x.font='34px '+F;x.fillText('Pancha Pakshi · பஞ்சபட்சி',W/2,H-60);x.globalAlpha=1;
+async function makeCard({plan,sub,t,bird,day,why,kind}){
+ const W=1080,H=1720,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const q=sub.fq,F='"Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",system-ui,sans-serif';
+ const th={best:['#ffe28a','#f5a524','#ff6b3d','#2a1450','#4a1d6e'],good:['#b9f6c8','#34c38f','#12805f','#0e2a3d','#14506a'],ok:['#ffe9b0','#e0a82e','#a56a0a','#2b2230','#4a3a2a'],avoid:['#d6e4ff','#8aa6d6','#566b94','#141a30','#26324f']}[q];
+ // background
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[3]);g.addColorStop(1,th[4]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalAlpha=.07;x.fillStyle='#fff';for(let yy=20;yy<H;yy+=44)for(let xx=(yy/44%2)*22+10;xx<W;xx+=44){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}x.globalAlpha=1;
+ // holo shine
+ g=x.createLinearGradient(0,H*.1,W,H*.7);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // frame
+ g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(.5,th[1]);g.addColorStop(1,th[2]);x.strokeStyle=g;x.lineWidth=14;x.beginPath();x.roundRect(22,22,W-44,H-44,56);x.stroke();
+ x.textAlign='center';x.textBaseline='alphabetic';
+ // rarity ribbon
+ const rar=U('cardRar').split('|')[['best','good','ok','avoid'].indexOf(q)]||'';
+ x.font='bold 34px '+F;const rw=x.measureText(rar).width+90;g=x.createLinearGradient(W/2-rw/2,0,W/2+rw/2,0);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.beginPath();x.roundRect(W/2-rw/2,70,rw,64,32);x.fill();x.fillStyle='#1a1030';x.fillText((q==='best'?'⚡ ':q==='avoid'?'🔋 ':'✦ ')+rar,W/2,115);
+ // bird medallion
+ const cx=W/2,cy=370;let rg=x.createRadialGradient(cx,cy,40,cx,cy,260);rg.addColorStop(0,th[1]+'cc');rg.addColorStop(1,th[1]+'00');x.fillStyle=rg;x.beginPath();x.arc(cx,cy,260,0,7);x.fill();
+ x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(cx,cy,150,0,7);x.fill();g=x.createLinearGradient(cx-150,cy-150,cx+150,cy+150);g.addColorStop(0,th[0]);g.addColorStop(1,th[2]);x.strokeStyle=g;x.lineWidth=10;x.stroke();
+ x.font='190px serif';x.fillStyle='#fff';x.fillText(BIRDS[bird].icon,cx,cy+62);
+ x.font='bold 96px '+F;x.fillText(nBird(bird),cx,610);
+ const who=profiles[pi].label;x.font='38px '+F;x.globalAlpha=.85;x.fillText((who&&who!=='Me'?who+' · ':'')+new Date(t).toLocaleDateString(LOC[li()],{weekday:'long',day:'numeric',month:'long'}),cx,665);x.globalAlpha=1;
+ // chips
+ const chips=[why&&why.star,why&&why.fort].filter(Boolean);x.font='bold 32px '+F;let cw=chips.map(s=>x.measureText(s).width+56),tot=cw.reduce((a,b)=>a+b,0)+20*(chips.length-1),px=W/2-tot/2;
+ chips.forEach((s,i)=>{x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect(px,700,cw[i],62,31);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(s,px+28,742);px+=cw[i]+20});x.textAlign='center';
+ // right now panel
+ x.fillStyle='rgba(255,255,255,.10)';x.beginPath();x.roundRect(60,800,W-120,210,36);x.fill();
+ x.textAlign='left';x.fillStyle=th[0];x.font='bold 28px '+F;x.fillText(U('cardNow'),100,850);
+ x.fillStyle='#fff';x.font='bold 54px '+F;x.fillText(stl(sub.state)+'  '+(q==='best'?'🔥':q==='good'?'✨':q==='ok'?'🙂':'😴'),100,918);
+ x.font='34px '+F;x.globalAlpha=.9;x.fillText(remRng(sub.start,sub.end)+' · '+QN(q),100,968);x.globalAlpha=1;
+ const pr=Math.max(0,Math.min(1,(t-sub.start)/(sub.end-sub.start)));x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.roundRect(100,984,W-200,12,6);x.fill();g=x.createLinearGradient(100,0,W-100,0);g.addColorStop(0,th[0]);g.addColorStop(1,th[2]);x.fillStyle=g;x.beginPath();x.roundRect(100,984,Math.max(14,(W-200)*pr),12,6);x.fill();
+ // stats
+ const fr=(FRIEND[kind]||{})[bird]||'',fo=(FOE[kind]||{})[bird]||'';
+ const rows=[['🎨',U('bdColour'),COLS[BCOL[bird]][li()]],['🫀',U('bdBody'),BODY[bird][li()]],['🤝',U('friends'),fr.split('').map(b=>BIRDS[b].icon).join(' ')],['⚔️',U('enemies'),fo.split('').map(b=>BIRDS[b].icon).join(' ')]];
+ x.fillStyle='rgba(255,255,255,.10)';x.beginPath();x.roundRect(60,1040,W-120,rows.length*66+30,36);x.fill();
+ rows.forEach((r,i)=>{const y=1100+i*66;x.textAlign='left';x.font='38px serif';x.fillStyle='#fff';x.fillText(r[0],96,y);x.font='30px '+F;x.globalAlpha=.8;x.fillText(r[1],160,y);x.globalAlpha=1;x.textAlign='right';x.font='bold 36px '+F;x.fillText(r[2],W-100,y)});
+ // power hours
+ const y1=1040+rows.length*66+60;x.textAlign='left';x.fillStyle=th[0];x.font='bold 28px '+F;x.fillText(U('cardPower'),100,y1+20);
+ const subs=plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start),runs=[];subs.forEach(s=>{const gd=s.fq==='best'||s.fq==='good';if(!gd)return;const L=runs[runs.length-1];if(L&&L.e>=s.start-1000){L.e=s.end;if(s.fq==='best')L.top=true}else runs.push({s:s.start,e:s.end,top:s.fq==='best'})});
+ const pw=runs.filter(r=>r.e>t&&new Date(r.s).getHours()>=5&&new Date(r.s).getHours()<22).slice(0,3);x.fillStyle='#fff';x.font='bold 44px '+F;
+ if(pw.length)pw.forEach((r,i)=>x.fillText((r.top?'🔥 ':'✨ ')+remRng(r.s,r.e),100,y1+80+i*64));else{x.font='36px '+F;x.fillText(U('noneShort'),100,y1+80)}
+ // footer
+ x.textAlign='center';x.fillStyle='#fff';x.globalAlpha=.9;x.font='bold 34px '+F;x.fillText('🦉 Pancha Pakshi · பஞ்சபட்சி',W/2,H-86);x.font='28px '+F;x.globalAlpha=.65;x.fillText('hami1996.github.io/pancha-pakshi',W/2,H-44);x.globalAlpha=1;
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'pancha-pakshi-today.png',{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const dl=window.claude&&await window.claude.use('downloads');if(dl){try{await dl.save({filename:file.name,data:blob})}catch(e1){await dl.save({filename:file.name,data:new Uint8Array(await blob.arrayBuffer())})}const b0=$('cardBtn');if(b0)b0.textContent='✓ '+U('cardSaved');return}}catch(e){if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e)))return}
@@ -1216,7 +1246,7 @@ function run(){
  const ap=$('addP');if(ap)ap.onclick=openAdd;
  document.querySelectorAll('.fam').forEach(b=>b.onclick=()=>{save();pi=+b.dataset.pi;applyProfile(profiles[pi]);fillWho();save();run()});
  $('shareBtn').onclick=async()=>{const txt=shareText({plan,sub,t,bird});try{if(navigator.share){await navigator.share({text:txt})}else{await navigator.clipboard.writeText(txt);$('shareBtn').textContent='✓ '+U('copied')}}catch(e){}};
- $('cardBtn').onclick=()=>makeCard({plan,sub,t,bird,day});
+ $('cardBtn').onclick=()=>makeCard({plan,sub,t,bird,day,why,kind});
  $('chartBtn').onclick=()=>makeChart({plan,t,bird,day,kind,padu,foes,fr});
  $('dt').onchange=()=>{live=false;run()};
  $('prev').onclick=()=>{live=false;$('dt').value=toLocal(new Date(new Date($('dt').value).getTime()-864e5));run()};
