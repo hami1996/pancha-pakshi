@@ -95,7 +95,7 @@ details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-chil
 <label id="tszl" data-i="textSize">Text size</label><div class="seg tsz" role="group" aria-labelledby="tszl"><button type="button" data-z="0" aria-pressed="true" style="font-size:14px">A</button><button type="button" data-z="1" aria-pressed="false" style="font-size:17px">A</button><button type="button" data-z="2" aria-pressed="false" style="font-size:21px">A</button></div>
 </div></details>
 </section>
-<section class="card p p-me" id="rem"><h2 data-i="remT">Reminders</h2><p class="sub" id="remP" data-i="remP"></p><div class="acts"><button class="btn pri" id="remBtn" type="button"></button></div><p class="sub" id="remMsg" role="status"></p></section><section class="card p p-me" id="install"><h2 data-i="instT">Install the app</h2><p class="sub" id="instP"></p><div class="acts"><button class="btn pri" id="instBtn" type="button" hidden data-i="instBtn">Install</button><button class="btn" id="shareApp" type="button" data-i="shareApp">Share this app</button></div></section>
+<section class="card p p-me" id="rem"><h2 data-i="remT">Reminders</h2><p class="sub" id="remP" data-i="remP"></p><div class="acts"><button class="btn pri" id="remBtn" type="button"></button><button class="btn" id="remTest" type="button" hidden></button></div><p class="sub" id="remMsg" role="status"></p></section><section class="card p p-me" id="install"><h2 data-i="instT">Install the app</h2><p class="sub" id="instP"></p><div class="acts"><button class="btn pri" id="instBtn" type="button" hidden data-i="instBtn">Install</button><button class="btn" id="shareApp" type="button" data-i="shareApp">Share this app</button></div></section>
 <section class="card p p-me" id="backup"><h2 data-i="bkT">Save and move your names</h2><p class="sub" data-i="bkP"></p><textarea id="bkTxt" rows="3" spellcheck="false" aria-label="Backup code"></textarea><div class="acts"><button class="btn" id="bkCopy" type="button" data-i="bkCopy">Make backup code</button><button class="btn" id="bkRestore" type="button" data-i="bkRestore">Restore from code</button></div><p class="hint" id="bkMsg" role="status"></p></section>
 <section id="view" aria-live="polite"></section>
 <div class="card p p-learn" id="notes"></div>
@@ -504,6 +504,9 @@ remOff:["Reminders on · tap to turn off", "நினைவூட்டல் �
 remDenied:["Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.", "இந்தத் தளத்துக்கு அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி அல்லது தொலைபேசி அமைப்பில் அனுமதித்து மீண்டும் முயற்சிக்கவும்.", "ఈ సైట్‌కు నోటిఫికేషన్లు బ్లాక్ చేయబడ్డాయి. బ్రౌజర్ లేదా ఫోన్ సెట్టింగ్స్‌లో అనుమతించి మళ్లీ ప్రయత్నించండి.", "ಈ ಸೈಟ್‌ಗೆ ಅಧಿಸೂಚನೆಗಳು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಅಥವಾ ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", "ഈ സൈറ്റിന് അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ അല്ലെങ്കിൽ ഫോൺ ക്രമീകരണത്തിൽ അനുവദിച്ച് വീണ്ടും ശ്രമിക്കുക.", "इस साइट के लिए सूचनाएँ बंद हैं। ब्राउज़र या फ़ोन सेटिंग में अनुमति देकर फिर कोशिश करें."],
 remNo:["This browser does not support notifications.", "இந்த உலாவி அறிவிப்புகளை ஆதரிக்கவில்லை.", "ఈ బ్రౌజర్ నోటిఫికేషన్లకు మద్దతు ఇవ్వదు.", "ಈ ಬ್ರೌಸರ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.", "ഈ ബ്രൗസർ അറിയിപ്പുകളെ പിന്തുണയ്ക്കുന്നില്ല.", "यह ब्राउज़र सूचनाओं का समर्थन नहीं करता।"],
 remMsg:["starts in 10 minutes", "10 நிமிடத்தில் தொடங்குகிறது", "10 నిమిషాల్లో మొదలవుతుంది", "10 ನಿಮಿಷದಲ್ಲಿ ಆರಂಭ", "10 മിനിറ്റിൽ തുടങ്ങുന്നു", "10 मिनट में शुरू"],
+remTest:["Send a test notification", "சோதனை அறிவிப்பை அனுப்பு", "టెస్ట్ నోటిఫికేషన్ పంపు", "ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ ಕಳುಹಿಸಿ", "ടെസ്റ്റ് അറിയിപ്പ് അയയ്ക്കുക", "टेस्ट सूचना भेजें"],
+remNext:["Next reminder", "அடுத்த நினைவூட்டல்", "తదుపరి రిమైండర్", "ಮುಂದಿನ ಜ್ಞಾಪನೆ", "അടുത്ത ഓർമ്മപ്പെടുത്തൽ", "अगला रिमाइंडर"],
+remTestMsg:["Test: reminders work on this device.", "சோதனை: இந்தச் சாதனத்தில் நினைவூட்டல்கள் வேலை செய்கின்றன.", "టెస్ట్: ఈ పరికరంలో రిమైండర్లు పనిచేస్తున్నాయి.", "ಪರೀಕ್ಷೆ: ಈ ಸಾಧನದಲ್ಲಿ ಜ್ಞಾಪನೆಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.", "ടെസ്റ്റ്: ഈ ഉപകരണത്തിൽ ഓർമ്മപ്പെടുത്തലുകൾ പ്രവർത്തിക്കുന്നു.", "टेस्ट: इस डिवाइस पर रिमाइंडर काम करते हैं."],
 welPriv:["No sign-up. Your details stay on this device. Only anonymous visit counts are collected.","பதிவு தேவையில்லை. உங்கள் விவரங்கள் இந்தச் சாதனத்திலேயே இருக்கும். பெயரில்லா வருகை எண்ணிக்கை மட்டும் சேகரிக்கப்படும்.","సైన్-అప్ అవసరం లేదు. మీ వివరాలు ఈ పరికరంలోనే ఉంటాయి.","ಸೈನ್-ಅಪ್ ಬೇಡ. ನಿಮ್ಮ ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.","സൈൻ-അപ്പ് വേണ്ട. നിങ്ങളുടെ വിവരങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.","साइन-अप नहीं चाहिए। आपका विवरण इसी डिवाइस पर रहता है।"],
 themeT:["Appearance","தோற்றம்","రూపం","ಸ್ವರೂಪ","രൂപം","दिखावट"],
 thAuto:["Auto","தானியங்கி","ఆటో","ಸ್ವಯಂ","സ്വയം","स्वतः"],
@@ -1280,7 +1283,11 @@ function coachHTML(){let x=null;try{x=localStorage.getItem('pakshi.coach')}catch
 document.addEventListener('click',e=>{if(e.target.closest('[data-guide]'))openGuide();const x=e.target.closest('[data-coachx]');if(x){try{localStorage.setItem('pakshi.coach','x')}catch(e){}x.closest('.coach').remove()}});
 // ---- reminders (installed app or browser tab)
 const remOn=()=>{try{return localStorage.getItem('pakshi.rem')==='1'}catch(e){return false}};
-function remUI(){const b=$('remBtn');if(!b)return;b.textContent=remOn()&&'Notification' in window&&Notification.permission==='granted'?U('remOff'):U('remOn');if(!('Notification' in window))$('remMsg').textContent=U('remNo')}
+function remNext(){let best=null;const now=Date.now();for(const off of [0,864e5]){const r=plan_(nowF()+off);if(!r)continue;const subs=r.plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start);
+  subs.forEach((s,i)=>{const g=q=>q==='best'||q==='good';if(!g(s.fq))return;const hh=new Date(s.start).getHours();if(hh<5||hh>=22)return;if(i>0&&g(subs[i-1].fq)&&subs[i-1].end>=s.start-1000)return;const rt=toReal(s.start)-600000;if(rt>now&&(!best||rt<best.rt))best={rt,s}})}return best}
+function remUI(){const b=$('remBtn');if(!b)return;const on=remOn()&&'Notification' in window&&Notification.permission==='granted';b.textContent=on?U('remOff'):U('remOn');
+ const tb=$('remTest');tb.hidden=!on;tb.textContent=U('remTest');
+ if(!('Notification' in window))$('remMsg').textContent=U('remNo');else if(on){const n=remNext();$('remMsg').textContent=n?U('remNext')+': '+new Date(n.s.start).toLocaleDateString(LOC[li()],{weekday:'short',day:'numeric',month:'short'})+' · '+T(n.s.start-600000):''}else $('remMsg').textContent=''}
 async function remToggle(){const m=$('remMsg');m.textContent='';
  if(!('Notification' in window)){m.textContent=U('remNo');return}
  if(remOn()){try{localStorage.setItem('pakshi.rem','0')}catch(e){}remUI();return}
@@ -1298,7 +1305,7 @@ function remTick(){if(!remOn()||!('Notification' in window)||Notification.permis
    const dt=toReal(s.start)-now;if(dt>0&&dt<=600000){const key=profiles[pi].label+'|'+Math.round(s.start);if(done[key])return;done[key]=now;
     remShow(nBird(r.bird)+' · '+QN(s.fq),T(s.start)+' – '+T(s.end)+' · '+U('remMsg'),key)}})}
  try{localStorage.setItem('pakshi.remdone',JSON.stringify(done))}catch(e){}}
-$('remBtn').onclick=remToggle;setInterval(remTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remTick()});
+$('remBtn').onclick=remToggle;$('remTest').onclick=()=>remShow('Pancha Pakshi',U('remTestMsg'),'test');setInterval(remTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remTick()});
 // ---- install, share app, backup
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
