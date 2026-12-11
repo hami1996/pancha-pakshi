@@ -503,7 +503,7 @@ remOn:["Turn on reminders", "நினைவூட்டல்களை இய�
 remOff:["Reminders on · tap to turn off", "நினைவூட்டல் இயக்கத்தில் · நிறுத்த தட்டவும்", "రిమైండర్లు ఆన్ · ఆఫ్ చేయడానికి నొక్కండి", "ಜ್ಞಾಪನೆ ಆನ್ · ಆಫ್ ಮಾಡಲು ಒತ್ತಿ", "ഓർമ്മപ്പെടുത്തൽ ഓൺ · ഓഫാക്കാൻ തൊടുക", "रिमाइंडर चालू · बंद करने के लिए टैप करें"],
 remDenied:["Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.", "இந்தத் தளத்துக்கு அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி அல்லது தொலைபேசி அமைப்பில் அனுமதித்து மீண்டும் முயற்சிக்கவும்.", "ఈ సైట్‌కు నోటిఫికేషన్లు బ్లాక్ చేయబడ్డాయి. బ్రౌజర్ లేదా ఫోన్ సెట్టింగ్స్‌లో అనుమతించి మళ్లీ ప్రయత్నించండి.", "ಈ ಸೈಟ್‌ಗೆ ಅಧಿಸೂಚನೆಗಳು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಅಥವಾ ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", "ഈ സൈറ്റിന് അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ അല്ലെങ്കിൽ ഫോൺ ക്രമീകരണത്തിൽ അനുവദിച്ച് വീണ്ടും ശ്രമിക്കുക.", "इस साइट के लिए सूचनाएँ बंद हैं। ब्राउज़र या फ़ोन सेटिंग में अनुमति देकर फिर कोशिश करें."],
 remNo:["This browser does not support notifications.", "இந்த உலாவி அறிவிப்புகளை ஆதரிக்கவில்லை.", "ఈ బ్రౌజర్ నోటిఫికేషన్లకు మద్దతు ఇవ్వదు.", "ಈ ಬ್ರೌಸರ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.", "ഈ ബ്രൗസർ അറിയിപ്പുകളെ പിന്തുണയ്ക്കുന്നില്ല.", "यह ब्राउज़र सूचनाओं का समर्थन नहीं करता।"],
-remMsg:["starts in 10 minutes", "10 நிமிடத்தில் தொடங்குகிறது", "10 నిమిషాల్లో మొదలవుతుంది", "10 ನಿಮಿಷದಲ್ಲಿ ಆರಂಭ", "10 മിനിറ്റിൽ തുടങ്ങുന്നു", "10 मिनट में शुरू"],
+remMsg:["in 10 min", "10 நிமிடத்தில்", "10 నిమిషాల్లో", "10 ನಿಮಿಷದಲ್ಲಿ", "10 മിനിറ്റിൽ", "10 मिनट में"],
 remTest:["Send a test notification", "சோதனை அறிவிப்பை அனுப்பு", "టెస్ట్ నోటిఫికేషన్ పంపు", "ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ ಕಳುಹಿಸಿ", "ടെസ്റ്റ് അറിയിപ്പ് അയയ്ക്കുക", "टेस्ट सूचना भेजें"],
 remNext:["Next reminder", "அடுத்த நினைவூட்டல்", "తదుపరి రిమైండర్", "ಮುಂದಿನ ಜ್ಞಾಪನೆ", "അടുത്ത ഓർമ്മപ്പെടുത്തൽ", "अगला रिमाइंडर"],
 remTestMsg:["Test: reminders work on this device.", "சோதனை: இந்தச் சாதனத்தில் நினைவூட்டல்கள் வேலை செய்கின்றன.", "టెస్ట్: ఈ పరికరంలో రిమైండర్లు పనిచేస్తున్నాయి.", "ಪರೀಕ್ಷೆ: ಈ ಸಾಧನದಲ್ಲಿ ಜ್ಞಾಪನೆಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.", "ടെസ്റ്റ്: ഈ ഉപകരണത്തിൽ ഓർമ്മപ്പെടുത്തലുകൾ പ്രവർത്തിക്കുന്നു.", "टेस्ट: इस डिवाइस पर रिमाइंडर काम करते हैं."],
@@ -1299,6 +1299,7 @@ async function remToggle(){const m=$('remMsg');m.textContent='';
  if(p!=='granted'){m.textContent=U('remDenied');return}
  try{localStorage.setItem('pakshi.rem','1')}catch(e){}remUI();remTick()}
 async function remShow(title,body,tag){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'});return}}catch(e){}try{new Notification(title,{body,tag,icon:'icons/icon-192.png'})}catch(e){}}
+const remRng=(a,b)=>{const f=ms=>T(ms).replace(/^0(?=\d)/,'');let x=f(a),y=f(b);const m=y.match(/\s*[^\d\s:.]+\.?$/),n=x.match(/\s*[^\d\s:.]+\.?$/);if(m&&n&&m[0]===n[0])x=x.slice(0,-n[0].length);return x+'–'+y};
 const remDoneToday=()=>{try{return localStorage.getItem('pakshi.remday')===profiles[pi].label+'|'+new Date(nowF()).toDateString()}catch(e){return false}};
 function remDaily(){const nf=nowF(),d=new Date(nf);if(d.getHours()<6||remDoneToday())return;
  const r=plan_(nf);if(!r)return;const day0=d.toDateString();
@@ -1307,7 +1308,7 @@ function remDaily(){const nf=nowF(),d=new Date(nf);if(d.getHours()<6||remDoneTod
  const pick=runs.filter(x=>x.e>nf&&new Date(x.s).toDateString()===day0&&new Date(x.s).getHours()>=5&&new Date(x.s).getHours()<22).sort((a,b)=>(b.top-a.top)||a.s-b.s).slice(0,3).sort((a,b)=>a.s-b.s);
  try{localStorage.setItem('pakshi.remday',profiles[pi].label+'|'+day0)}catch(e){}
  if(!pick.length)return;
- remShow(nBird(r.bird)+' · '+U('remDayT'),pick.map(x=>T(x.s)+' – '+T(x.e)).join('  ·  '),'day')}
+ remShow(BIRDS[r.bird].icon+' '+nBird(r.bird)+' · '+U('remDayT'),pick.map(x=>(x.top?'★':'✓')+' '+remRng(x.s,x.e)).join('\n'),'day')}
 function remTick(){if(!remOn()||!('Notification' in window)||Notification.permission!=='granted')return;
  if(remF()==='daily'){remDaily();return}
  let done={};try{done=JSON.parse(localStorage.getItem('pakshi.remdone')||'{}')}catch(e){}
@@ -1317,7 +1318,7 @@ function remTick(){if(!remOn()||!('Notification' in window)||Notification.permis
   const subs=r.plan.flatMap(p=>p.subs).sort((a,b)=>a.start-b.start);
   subs.forEach((s,i)=>{const g=q=>q==='best'||q==='good';if(!g(s.fq))return;const hh=new Date(s.start).getHours();if(hh<5||hh>=22)return;if(i>0&&g(subs[i-1].fq)&&subs[i-1].end>=s.start-1000)return;
    const dt=toReal(s.start)-now;if(dt>0&&dt<=600000){const key=profiles[pi].label+'|'+Math.round(s.start);if(done[key])return;done[key]=now;
-    remShow(nBird(r.bird)+' · '+QN(s.fq),T(s.start)+' – '+T(s.end)+' · '+U('remMsg'),key)}})}
+    remShow(BIRDS[r.bird].icon+' '+QN(s.fq)+' · '+U('remMsg'),remRng(s.start,s.end)+' · '+stl(s.state),key)}})}
  try{localStorage.setItem('pakshi.remdone',JSON.stringify(done))}catch(e){}}
 $('remFreq').onclick=e=>{const c=e.target.closest('[data-rf]');if(!c)return;try{localStorage.setItem('pakshi.remf',c.dataset.rf)}catch(e2){}remUI();remTick()};$('remBtn').onclick=remToggle;$('remTest').onclick=()=>remShow('Pancha Pakshi',U('remTestMsg'),'test');setInterval(remTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remTick()});
 // ---- install, share app, backup
