@@ -121,6 +121,7 @@ details.faq{border-bottom:1px solid #e6dccb;padding:10px 0}details.faq:last-chil
 <p class="hint warn" id="setErr" role="alert" hidden></p>
 <details class="adv"><summary data-i="adv">Advanced settings</summary><div class="advin">
 <div class="row"><div><label for="pk" data-i="pkL">Fortnight</label><select id="pk"><option value="auto">Auto (from the moon)</option><option value="wx">Waxing · பூர்வபட்சம்</option><option value="wn">Waning · அமரபட்சம்</option></select></div>
+<div><label for="bt" data-i="btL">Birth bird table</label><select id="bt"><option value="book">Bogar book (1934)</option><option value="common">Common almanac</option></select></div>
 <div><label for="sm" data-i="smL">Day length</label><select id="sm"><option value="real">Real sunrise–sunset</option><option value="fixed">Book's fixed 6:00–18:00</option></select></div></div><label id="thl" data-i="themeT">Appearance</label><div class="seg thm" role="group" aria-labelledby="thl"><button type="button" data-th="auto" aria-pressed="true" data-i="thAuto">Auto</button><button type="button" data-th="light" aria-pressed="false" data-i="thLight">Light</button><button type="button" data-th="dark" aria-pressed="false" data-i="thDark">Dark</button></div>
 <label id="tszl" data-i="textSize">Text size</label><div class="seg tsz" role="group" aria-labelledby="tszl"><button type="button" data-z="0" aria-pressed="true" style="font-size:14px">A</button><button type="button" data-z="1" aria-pressed="false" style="font-size:17px">A</button><button type="button" data-z="2" aria-pressed="false" style="font-size:21px">A</button></div>
 </div></details>
@@ -318,6 +319,9 @@ nextDay:["Day ›","நாள் ›","రోజు ›","ದಿನ ›","ദി
 now:["Now","இப்போது","ఇప్పుడు","ಈಗ","ഇപ്പോൾ","अभी"],
 birdW:["Bird","பறவை","పక్షి","ಪಕ್ಷಿ","പക്ഷി","पक्षी"],
 bornWx:["Born in waxing moon","வளர்பிறையில் பிறந்தவர்","శుక్ల పక్షంలో జననం","ಶುಕ್ಲ ಪಕ್ಷದಲ್ಲಿ ಜನನ","ശുക്ലപക്ഷത്തിൽ ജനനം","शुक्ल पक्ष में जन्म"],
+btL:["Birth bird table","பிறவிப் பறவை அட்டவணை","జన్మ పక్షి పట్టిక","ಜನ್ಮ ಪಕ್ಷಿ ಕೋಷ್ಟಕ","ജന്മ പക്ഷി പട്ടിക","जन्म पक्षी तालिका"],
+btBook:["Bogar book (1934)","போகர் நூல் (1934)","బోగర్ గ్రంథం (1934)","ಬೋಗರ್ ಗ್ರಂಥ (1934)","ഭോഗർ ഗ്രന്ഥം (1934)","बोगर ग्रंथ (1934)"],
+btCommon:["Common almanac","வழக்கில் உள்ள பஞ்சாங்க முறை","ప్రచలిత పంచాంగ పద్ధతి","ಪ್ರಚಲಿತ ಪಂಚಾಂಗ ಪದ್ಧತಿ","പ്രചാരത്തിലുള്ള പഞ്ചാംഗ രീതി","प्रचलित पंचांग पद्धति"],
 bornWn:["Born in waning moon","தேய்பிறையில் பிறந்தவர்","కృష్ణ పక్షంలో జననం","ಕೃಷ್ಣ ಪಕ್ಷದಲ್ಲಿ ಜನನ","കൃഷ്ണപക്ഷത്തിൽ ജനനം","कृष्ण पक्ष में जन्म"],
 tithi:["Tithi","திதி","తిథి","ತಿಥಿ","തിഥി","तिथि"],
 resting:["Resting day","ஓய்வு நாள்","విశ్రాంతి రోజు","ವಿಶ್ರಾಂತಿ ದಿನ","വിശ്രമ ദിവസം","विश्राम का दिन"],
@@ -774,7 +778,9 @@ function birthStar(ms) {
   const t = tithiAt(ms);
   return { idx, sid, into, nearEdge: Math.min(into, w - into) < 1.2, waxing: t.waxing, tithi: t.num };
 }
-function starBird(idx, waxing) { return STAR_BIRDS[waxing ? 'wx' : 'wn'][starGroup(idx)]; }
+// Many current almanacs swap the last two waning-moon birds compared with Bogar p.55.
+const STAR_BIRDS_COMMON = { wx: STAR_BIRDS.wx, wn: ['P', 'H', 'C', 'O', 'V'] };
+function starBird(idx, waxing, table) { return (table === 'common' ? STAR_BIRDS_COMMON : STAR_BIRDS)[waxing ? 'wx' : 'wn'][starGroup(idx)]; }
 
 
 // ---- friends / enemies (சத்துரு மித்துரு), book p.159 ----
@@ -855,17 +861,18 @@ let vow='அ',live=true,mode='star',simple=true;
 const KEY='pakshi.v2';
 let profiles=[{label:'Me',mode:'star',bd:'',ns:'auto',nm:'',vow:'அ'}],pi=0,zoom=0;
 function readProfile(){return {label:$('lbl').value.trim()||'Me',mode,bd:$('bd').value,btz:$('btz').value,ns:$('ns').value,nm:$('nm').value,vow}}
-function save(){try{profiles[pi]=readProfile();localStorage.setItem(KEY,JSON.stringify({pi,profiles,city:$('city').value,pk:$('pk').value,sm:$('sm').value,lang,zoom}))}catch(e){}}
+function save(){try{profiles[pi]=readProfile();localStorage.setItem(KEY,JSON.stringify({pi,profiles,city:$('city').value,pk:$('pk').value,sm:$('sm').value,bt:$('bt').value,lang,zoom}))}catch(e){}}
 function load(){try{const v2=JSON.parse(localStorage.getItem(KEY)||'null');if(v2)return v2;
  const v1=JSON.parse(localStorage.getItem('pakshi.v1')||'null');if(v1)return {pi:0,profiles:[{label:'Me',mode:v1.mode,bd:v1.bd,ns:v1.ns,nm:v1.nm,vow:v1.vow}],city:v1.city,pk:v1.pk,sm:v1.sm,lang:'en',zoom:0};return null}catch(e){return null}}
 function fillWho(){$('who').innerHTML=profiles.map((p,i)=>`<option value="${i}" ${i===pi?'selected':''}>${p.label.replace(/</g,'&lt;')}</option>`).join('')+`<option value="new">${U('addPerson')}</option>`;$('delBtn').hidden=profiles.length<2}
 function applyProfile(p){setMode(p.mode||'star');$('bd').value=p.bd||'';if(p.btz)$('btz').value=p.btz;else $('btz').value=DEVTZ;$('ns').value=p.ns||'auto';$('nm').value=p.nm||'';vow=p.vow||'அ';$('lbl').value=p.label||'';chips()}
 // ---- static texts and selects
 function fillSelects(){
- const keep={ns:$('ns').value,city:$('city').value,pk:$('pk').value,sm:$('sm').value,btz:$('btz').value};
+ const keep={ns:$('ns').value,city:$('city').value,pk:$('pk').value,sm:$('sm').value,bt:$('bt').value,btz:$('btz').value};
  $('ns').innerHTML=`<option value="auto">${U('auto')}</option>`+NAKS.map((n,i)=>`<option value="${i}">${nStar(i)}${lang==='en'?'':' · '+NM.star[i][0]}</option>`).join('');
  fillCity($('city'),keep.city,true);fillBtz($('btz'),keep.btz);
  $('pk').innerHTML=`<option value="auto">${U('pkAuto')}</option><option value="wx">${U('wx')}</option><option value="wn">${U('wn')}</option>`;
+ $('bt').innerHTML=`<option value="book">${U('btBook')}</option><option value="common">${U('btCommon')}</option>`;
  $('sm').innerHTML=`<option value="real">${U('smReal')}</option><option value="fixed">${U('smFixed')}</option>`;
  for(const k in keep)if(keep[k]!=null&&keep[k]!=='')$(k).value=keep[k];
 }
@@ -890,7 +897,7 @@ $('vow').onclick=e=>{const v=e.target.dataset.v;if(v){vow=v;chips();save();run()
 $('nm').oninput=()=>{const d=detect($('nm').value);if(d){vow=norm(d);chips()}save();run()};
 function setMode(m){mode=m;$('md').value=m;document.querySelectorAll('#setup .seg button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('starbox').hidden=m!=='star';$('namebox').hidden=m!=='name'}
 document.querySelector('#setup .seg').onclick=e=>{const m=e.target.dataset.m;if(m){setMode(m);save();run()}};
-['bd','ns','pk','sm'].forEach(i=>$(i).onchange=()=>{save();run()});
+['bd','ns','pk','sm','bt'].forEach(i=>$(i).onchange=()=>{save();run()});
 $('city').onchange=()=>{updTzNote();Object.keys(pcache).forEach(k=>delete pcache[k]);if($('city').value==='__gps'){if(!navigator.geolocation){alert(U('gpsFail'));$('city').value='Chennai';return}navigator.geolocation.getCurrentPosition(p=>{GPS=[p.coords.latitude,p.coords.longitude];try{localStorage.setItem('pakshi.gps',JSON.stringify(GPS))}catch(e){}Object.keys(pcache).forEach(k=>delete pcache[k]);save();run()},()=>{alert(U('gpsFail'));$('city').value='Bangalore';save();run()},{timeout:8000})}else{save();run()}};
 $('lbl').oninput=()=>{save();fillWho()};
 $('who').onchange=()=>{save();const v=$('who').value;if(v==='new'){$('who').value=pi;openAdd();return}else pi=+v;applyProfile(profiles[pi]);fillWho();save();run()};
@@ -1019,7 +1026,7 @@ async function makeChart({plan,t,bird,day,kind,padu,foes,fr}){
 let pwin='morning',cmonth=null,csel=null,ex={slow:false,rem:true,days:30};
 const WIN={morning:[6,12,'morning','6am–12pm'],afternoon:[12,17,'afternoon','12–5pm'],evening:[17,21,'evening','5–9pm'],night:[21,29,'nightW','9pm–5am']};
 const pcache={};
-function pkey(){return [mode,$('bd').value,$('btz').value,$('ns').value,vow,$('city').value,(GPS||[]).join(),$('pk').value,$('sm').value].join('|')}
+function pkey(){return [mode,$('bd').value,$('btz').value,$('ns').value,vow,$('city').value,(GPS||[]).join(),$('pk').value,$('sm').value,$('bt').value].join('|')}
 function dayData(date){const k='D|'+pkey()+'|'+date.getTime();if(pcache[k])return pcache[k];
  return pcache[k]=plan_(new Date(date.getFullYear(),date.getMonth(),date.getDate(),12,0).getTime())}
 function scoreDay(date,w){
@@ -1115,7 +1122,9 @@ function plan_(at,pr){pr=pr||{mode,bd:$('bd').value,btz:$('btz').value,ns:$('ns'
  const kind=day.kind;let bird,why,info='';
  if(pr.mode==='star'){const bt=birthMs(pr);if(isNaN(bt))return null;
   const b=birthStar(bt);const idx=pr.ns==='auto'?b.idx:+pr.ns;
-  bird=starBird(idx,b.waxing);why={star:nStar(idx),fort:U(b.waxing?'bornWx':'bornWn')};
+  bird=starBird(idx,b.waxing,$('bt').value);why={star:nStar(idx),fort:U(b.waxing?'bornWx':'bornWn')};
+  const other=$('bt').value==='common'?'book':'common',alt=starBird(idx,b.waxing,other);
+  if(alt!==bird)why.fort+=` · ${U(other==='book'?'btBook':'btCommon')}: ${nBird(alt)}`;
   info=`${U('computed')}: <b>${nStar(b.idx)}</b> · ${U(b.waxing?'wx':'wn')} · ${U('tithi')} ${b.tithi} · ${b.sid.toFixed(2)}°`+(b.nearEdge&&pr.ns==='auto'?`<div class="hint warn">${U('edgeWarn')}</div>`:'')}
  else{bird=LETTER[kind][pr.vow];why={star:`${U('mName')}: ${pr.vow}`,fort:U(kind==='wx'?'wx':'wn')}}
  const plan=planFor(day,bird);
@@ -1440,12 +1449,12 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install
 addEventListener('appinstalled',()=>{deferred=null;installUI()});
 $('instBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;installUI()};
 $('shareApp').onclick=async()=>{const u=location.href.split('#')[0],d={title:'Pancha Pakshi · பஞ்சபட்சி',text:U('hdrSub'),url:u};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);$('shareApp').textContent='✓ '+U('copied')}}catch(e){}};
-function backupCode(){const o={v:2,profiles,city:$('city').value,pk:$('pk').value,sm:$('sm').value,lang};return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function backupCode(){const o={v:2,profiles,city:$('city').value,pk:$('pk').value,sm:$('sm').value,bt:$('bt').value,lang};return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 $('bkCopy').onclick=async()=>{save();const c=backupCode();$('bkTxt').value=c;$('bkTxt').select();try{await navigator.clipboard.writeText(c)}catch(e){}$('bkMsg').textContent=U('bkOk')};
 $('bkRestore').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bkTxt').value.trim()))));
  if(!Array.isArray(o.profiles)||!o.profiles.length||o.profiles.some(p=>typeof p.label!=='string'))throw 0;
  profiles=o.profiles.slice(0,20).map(p=>({label:String(p.label).slice(0,40),mode:p.mode==='name'?'name':'star',bd:String(p.bd||''),ns:String(p.ns||'auto'),nm:String(p.nm||'').slice(0,60),vow:String(p.vow||'அ'),btz:String(p.btz||'')}));
- pi=0;if(o.city&&CITIES[o.city]){ensureOpt($('city'),o.city);$('city').value=o.city}if(['auto','wx','wn'].includes(o.pk))$('pk').value=o.pk;if(['real','fixed'].includes(o.sm))$('sm').value=o.sm;
+ pi=0;if(o.city&&CITIES[o.city]){ensureOpt($('city'),o.city);$('city').value=o.city}if(['auto','wx','wn'].includes(o.pk))$('pk').value=o.pk;if(['real','fixed'].includes(o.sm))$('sm').value=o.sm;if(['book','common'].includes(o.bt))$('bt').value=o.bt;
  applyProfile(profiles[0]);fillWho();save();run();$('bkMsg').textContent=U('bkDone')}catch(e){$('bkMsg').textContent=U('bkBad')}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 (function init(){
@@ -1454,7 +1463,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
  if(s){profiles=s.profiles&&s.profiles.length?s.profiles:profiles;pi=Math.min(s.pi||0,profiles.length-1);lang=LANGS.includes(s.lang)?s.lang:'en';zoom=s.zoom||0;}
  
  applyStatic();
- if(s){if(s.city&&CITIES[s.city])ensureOpt($('city'),s.city);['city','pk','sm'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}else{ensureOpt($('city'),defaultCity());$('city').value=defaultCity()}
+ if(s){if(s.city&&CITIES[s.city])ensureOpt($('city'),s.city);['city','pk','sm','bt'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}else{ensureOpt($('city'),defaultCity());$('city').value=defaultCity()}
  applyProfile(profiles[pi]);fillWho();
  setZoom(zoom);
  // ---- intro splash
